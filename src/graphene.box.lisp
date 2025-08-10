@@ -340,7 +340,7 @@
  "@version{2025-08-09}
   @argument[a]{a @sym{graphene:box-t} instance}
   @argument[b]{a @sym{graphene:box-t} instance}
-  @return{@em{True} if the boxes are equal, otherwise @em{false}}
+  @return{@em{True} if the boxes are equal, otherwise @em{false}.}
   @begin{short}
     Checks whether the two given boxes are equal.
   @end{short}

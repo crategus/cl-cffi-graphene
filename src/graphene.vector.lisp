@@ -2299,8 +2299,9 @@
   @argument[v2]{a @sym{graphene:vec4-t} instance}
   @argument[epsilon]{a number coerced to a single float for the treshold
     between the two vectors}
-  @return{@em{True} if the two vectors are near each other, and @em{false}
-    otherwise.}
+  @begin{return}
+    @em{True} if the two vectors are near each other, and @em{false} otherwise.
+  @end{return}
   @begin{short}
     Compares the two given vectors and checks whether their values are within
     the given @arg{epsilon}.
