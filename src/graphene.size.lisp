@@ -51,31 +51,31 @@
 
 (defmacro with-size ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-09}
   @syntax{(graphene:with-size (s) body) => result}
   @syntax{(graphene:with-size (s s1) body) => result}
   @syntax{(graphene:with-size (s width height) body) => result}
-  @argument[s]{a @symbol{graphene:size-t} instance to create and initialize}
-  @argument[s1]{a @symbol{graphene:size-t} instance to use for initialization}
+  @argument[s]{a @sym{graphene:size-t} instance to create and initialize}
+  @argument[s1]{a @sym{graphene:size-t} instance to use for initialization}
   @argument[width]{a number coerced to a single float for the width component}
   @argument[height]{a number coerced to a single float for the height component}
   @begin{short}
-    The @fun{graphene:with-size} macro allocates a new
-    @symbol{graphene:size-t} instance, initializes the @symbol{graphene:size-t}
-    instance with the given values and executes the body that uses the size.
+    The @fun{graphene:with-size} macro allocates a new @sym{graphene:size-t}
+    instance, initializes the @sym{graphene:size-t} instance with the given
+    values and executes the body that uses the size.
   @end{short}
   After execution of the body the allocated memory for the size is released.
 
-  If no argument is given, the components of the @symbol{graphene:size-t}
-  instance are initialized to zero. The initialization with two single floats
-  uses the @fun{graphene:size-init} function. The initialization from another
-  size is done with the @fun{graphene:size-init-from-size} function.
+  If no argument is given, the components of the @sym{graphene:size-t} instance
+  are initialized to zero. The initialization with two single floats uses the
+  @fun{graphene:size-init} function. The initialization from another size is
+  done with the @fun{graphene:size-init-from-size} function.
   @begin[Notes]{dictionary}
     The memory is allocated with the @fun{graphene:size-alloc} function and
     released with the @fun{graphene:size-free} function.
   @end{dictionary}
   @begin[Examples]{dictionary}
-    Initialize a @symbol{graphene:size-t} instance with no value and two float
+    Initialize a @sym{graphene:size-t} instance with no value and two float
     values.
     @begin{pre}
 (graphene:with-size (s)
@@ -86,7 +86,7 @@
 => (1.5 1.7)
     @end{pre}
     This examples uses the @fun{graphene:with-sizes} macro to
-    initialize two @symbol{graphene:size-t} instances. The second instance is
+    initialize two @sym{graphene:size-t} instances. The second instance is
     intialized with the values from the first instance.
     @begin{pre}
 (graphene:with-sizes ((s1 0.3 0.5) (s2 s1))
@@ -137,9 +137,9 @@
 
 (defmacro with-sizes (vars &body body)
  #+liber-documentation
- "@version{2025-4-3}
+ "@version{2025-08-09}
   @syntax{(graphene:with-sizes (s1 s2 s3 ... sn) body) => result}
-  @argument[s1 ... sn]{newly created @symbol{graphene:size-t} instances}
+  @argument[s1 ... sn]{newly created @sym{graphene:size-t} instances}
   @argument[body]{a body that uses the bindings @arg{s1 ... sn}}
   @begin{short}
     The @fun{graphene:with-sizes} macro creates new variable bindings
@@ -182,21 +182,21 @@
 (setf (liber:alias-for-symbol 'size-t)
       "CStruct"
       (liber:symbol-documentation 'size-t)
- "@version{2025-4-3}
+ "@version{2025-08-09}
   @begin{declaration}
 (cffi:defcstruct size-t
   (width :float)
   (height :float))
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:size-t} structure is a data structure capable of
+    The @sym{graphene:size-t} structure is a data structure capable of
     describing a size with two components width and height of type float.
   @end{short}
 
   Access the coordinates with the @fun{graphene:size-width} and
   @fun{graphene:size-height} functions. Use the @fun{graphene:with-size}
   and @fun{graphene:with-sizes} macros to allocate a new
-  @symbol{graphene:size-t} instance and initialize the size with values.
+  @sym{graphene:size-t} instance and initialize the size with values.
   @see-slot{graphene:size-width}
   @see-slot{graphene:size-height}
   @see-symbol{graphene:size-t}
@@ -220,13 +220,14 @@
 (setf (liber:alias-for-function 'size-width)
       "Accessor"
       (documentation 'size-width 'function)
- "@version{2025-4-3}
+ "@version{2025-08-09}
   @syntax{(graphene:size-width size) => width}
   @syntax{(setf (graphene:size-width size) width)}
-  @argument[size]{a @symbol{graphene:size-t} instance}
+  @argument[size]{a @sym{graphene:size-t} instance}
   @argument[width]{a number coerced to a single float for the width component}
   @begin{short}
-    Accessor of the @code{width} slot of the @symbol{graphene:size-t} structure.
+    The accessor for the @val[graphene:size-t]{width} slot of the
+    @sym{graphene:size-t} structure gets or sets the width.
   @end{short}
   @see-symbol{graphene:size-t}")
 
@@ -245,14 +246,14 @@
 (setf (liber:alias-for-function 'size-height)
       "Accessor"
       (documentation 'size-height 'function)
- "@version{2025-4-3}
+ "@version{2025-08-09}
   @syntax{(graphene:size-height size) => height}
   @syntax{(setf (graphene:size-height size) height)}
-  @argument[size]{a @symbol{graphene:size-t} instance}
+  @argument[size]{a @sym{graphene:size-t} instance}
   @argument[width]{a number coerced to a single float for the height component}
   @begin{short}
-    Accessor of the @code{height} slot of the @symbol{graphene:size-t}
-    structure.
+    The accessor for the @val[graphene:size-t]{height} slot of the
+    @sym{graphene:size-t} structure gets or sets the height.
   @end{short}
   @see-symbol{graphene:size-t}")
 
@@ -264,14 +265,14 @@
 
 (cffi:defcfun ("graphene_size_alloc" size-alloc) (:pointer (:struct size-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @return{The newly allocated @symbol{graphene:size-t} instance.}
+ "@version{2025-08-09}
+  @return{The newly allocated @sym{graphene:size-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:size-t} instance.
+    Allocates a new @sym{graphene:size-t} instance.
   @end{short}
-  The components of the returned @symbol{graphene:size-t} instance are
-  initialized to zero. Use the @fun{graphene:size-free} function to free the
-  resources allocated by this function.
+  The components of the returned @sym{graphene:size-t} instance are initialized
+  to zero. Use the @fun{graphene:size-free} function to free the resources
+  allocated by this function.
   @see-symbol{graphene:size-t}
   @see-function{graphene:size-free}")
 
@@ -283,8 +284,8 @@
 
 (cffi:defcfun ("graphene_size_free" size-free) :void
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[size]{a @symbol{graphene:size-t} instance}
+ "@version{2025-08-09}
+  @argument[size]{a @sym{graphene:size-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:size-alloc} function.
   @end{short}
@@ -300,11 +301,10 @@
 
 (cffi:defcfun ("graphene_size_zero" size-zero) (:pointer (:struct size-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @return{The @symbol{graphene:size-t} instance with a zero size.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:size-t} instance for a zero size.}
   @begin{short}
-    Returns a @symbol{graphene:size-t} instance with the two components set to
-    zero.
+    Returns a @sym{graphene:size-t} instance for the two components set to zero.
   @end{short}
   @begin[Examples]{dictionary}
     @begin{pre}
@@ -323,15 +323,15 @@
 ;;; ----------------------------------------------------------------------------
 
 (defun size-init (size width height)
- "@version{2025-4-3}
-  @argument[size]{a @symbol{graphene:size-t} instance}
+ "@version{2025-08-09}
+  @argument[size]{a @sym{graphene:size-t} instance}
   @argument[width]{a number coerced to a single float for the width component}
   @argument[height]{a number coerced to a single float for the height
     component}
-  @return{The initialized @symbol{graphene:size-t} instance.}
+  @return{The initialized @sym{graphene:size-t} instance.}
   @begin{short}
-    Initializes the @symbol{graphene:size-t} instance to the given @arg{width}
-    and @arg{height} values.
+    Initializes the @sym{graphene:size-t} instance to the given @arg{width} and
+    @arg{height} values.
   @end{short}
   It is safe to call this function multiple times.
   @see-symbol{graphene:size-t}"
@@ -350,12 +350,12 @@
 (cffi:defcfun ("graphene_size_init_from_size" size-init-from-size)
     (:pointer (:struct size-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[size]{a @symbol{graphene:size-t} instance}
-  @argument[source]{a @symbol{graphene:size-t} instance to use}
-  @return{The initialized @symbol{graphene:size-t} instance.}
+ "@version{2025-08-09}
+  @argument[size]{a @sym{graphene:size-t} instance}
+  @argument[source]{a @sym{graphene:size-t} instance to use}
+  @return{The initialized @sym{graphene:size-t} instance.}
   @begin{short}
-    Initializes the @symbol{graphene:size-t} instance using the values of
+    Initializes the @sym{graphene:size-t} instance using the values of
     @arg{source}.
   @end{short}
   @see-symbol{graphene:size-t}"
@@ -370,15 +370,15 @@
 
 (cffi:defcfun ("graphene_size_equal" size-equal) :bool
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[a]{a @symbol{graphene:size-t} instance}
-  @argument[b]{a @symbol{graphene:size-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:size-t} instance}
+  @argument[b]{a @sym{graphene:size-t} instance}
   @begin{return}
-    @em{True}, if the @symbol{graphene:size-t} instances have the same
-    components, otherwise @em{false}.
+    @em{True}, if the @sym{graphene:size-t} instances have the same components,
+    otherwise @em{false}.
   @end{return}
   @begin{short}
-    Checks whether two given @symbol{graphene:size-t} instances are equal.
+    Checks whether two given @sym{graphene:size-t} instances are equal.
   @end{short}
   @see-symbol{graphene:size-t}"
   (a (:pointer (:struct size-t)))
@@ -392,14 +392,13 @@
 
 (defun size-interpolate (a b factor result)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[a]{a @symbol{graphene:size-t} instance}
-  @argument[b]{a @symbol{graphene:size-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:size-t} instance}
+  @argument[b]{a @sym{graphene:size-t} instance}
   @argument[factor]{a number coerced to a double float for the linear
     interpolation factor}
-  @argument[result]{a @symbol{graphene:size-t} instance for the interpolated
-    size}
-  @return{The @symbol{graphene:size-t} instance with the interpolated size.}
+  @argument[result]{a @sym{graphene:size-t} instance for the interpolated size}
+  @return{The @sym{graphene:size-t} instance for the interpolated size.}
   @begin{short}
     Linearly interpolates the components of @arg{a} and @arg{b} using the
     given @arg{factor}.
@@ -421,13 +420,13 @@
 
 (defun size-scale (size factor result)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[size]{a @symbol{graphene:size-t} instance}
+ "@version{2025-08-09}
+  @argument[size]{a @sym{graphene:size-t} instance}
   @argument[factor]{a number coerced to a single float for the scaling factor}
-  @argument[result]{a @symbol{graphene:size-t} instance for the scaled size}
-  @return{The @symbol{graphene:size-t} instance with the scaled size.}
+  @argument[result]{a @sym{graphene:size-t} instance for the scaled size}
+  @return{The @sym{graphene:size-t} instance for the scaled size.}
   @begin{short}
-    Scales the components of the given @symbol{graphene:size-t} instance by the
+    Scales the components of the given @sym{graphene:size-t} instance by the
     given factor.
   @end{short}
   @see-symbol{graphene:size-t}"

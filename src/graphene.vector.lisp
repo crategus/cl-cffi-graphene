@@ -150,12 +150,12 @@
   @syntax{(graphene:with-vec2 (v) body) => result}
   @syntax{(graphene:with-vec2 (v v1) body) => result}
   @syntax{(graphene:with-vec2 (v x y) body) => result}
-  @argument[v]{a @symbol{graphene:vec2-t} instance to create and initialize}
-  @argument[v1]{a @symbol{graphene:vec2-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec2-t} instance to create and initialize}
+  @argument[v1]{a @sym{graphene:vec2-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x component}
   @argument[y]{a number coerced to a single float for the y component}
   @begin{short}
-    The @fun{graphene:with-vec2} macro allocates a new @symbol{graphene:vec2-t}
+    The @fun{graphene:with-vec2} macro allocates a new @sym{graphene:vec2-t}
     instance, initializes the vector with the given values and executes the body
     that uses the vector.
   @end{short}
@@ -212,9 +212,9 @@
 
 (defmacro with-vec2s (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-vec2s (v1 v2 v3 ... vn) body) => result}
-  @argument[v1 ... vn]{newly created @symbol{graphene:vec2-t} instances}
+  @argument[v1 ... vn]{newly created @sym{graphene:vec2-t} instances}
   @argument[body]{a body that uses the bindings @arg{v1 ... vn}}
   @begin{short}
     The @fun{graphene:with-vec2s} macro creates new variable bindings and
@@ -244,13 +244,13 @@
   @syntax{(graphene:with-vec3 (v) body) => result}
   @syntax{(graphene:with-vec3 (v v1) body) => result}
   @syntax{(graphene:with-vec3 (v x y z) body) => result}
-  @argument[v]{a @symbol{graphene:vec3-t} instance to create and initialize}
-  @argument[v1]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec3-t} instance to create and initialize}
+  @argument[v1]{a @sym{graphene:vec3-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x component}
   @argument[y]{a number coerced to a single float for the y component}
   @argument[z]{a number coerced to a single float for the z component}
   @begin{short}
-    The @fun{graphene:with-vec3} macro allocates a new @symbol{graphene:vec3-t}
+    The @fun{graphene:with-vec3} macro allocates a new @sym{graphene:vec3-t}
     instance, initializes the vector with the given values and executes the body
     that uses the vector.
   @end{short}
@@ -308,9 +308,9 @@
 
 (defmacro with-vec3s (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-vec3s (v1 v2 v3 ... vn) body) => result}
-  @argument[v1 ... vn]{newly created @symbol{graphene:vec3-t} instances}
+  @argument[v1 ... vn]{newly created @sym{graphene:vec3-t} instances}
   @argument[body]{a body that uses the bindings @arg{v1 ... vn}}
   @begin{short}
     The @fun{graphene:with-vec3s} macro creates new variable bindings and
@@ -342,16 +342,16 @@
   @syntax{(graphene:with-vec4 (v v2 w) body) => result}
   @syntax{(graphene:with-vec4 (v v3 z w) body) => result}
   @syntax{(graphene:with-vec4 (v x y z w) body) => result}
-  @argument[v]{a @symbol{graphene:vec4-t} instance to create and initialize}
-  @argument[v1]{a @symbol{graphene:vec4-t} instance to use for initialization}
-  @argument[v2]{a @symbol{graphene:vec3-t} instance to use for initialization}
-  @argument[v3]{a @symbol{graphene:vec2-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec4-t} instance to create and initialize}
+  @argument[v1]{a @sym{graphene:vec4-t} instance to use for initialization}
+  @argument[v2]{a @sym{graphene:vec3-t} instance to use for initialization}
+  @argument[v3]{a @sym{graphene:vec2-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x component}
   @argument[y]{a number coerced to a single float for the y component}
   @argument[z]{a number coerced to a single float for the z component}
   @argument[w]{a number coerced to a single float for the w component}
   @begin{short}
-    The @fun{graphene:with-vec4} macro allocates a new @symbol{graphene:vec4-t}
+    The @fun{graphene:with-vec4} macro allocates a new @sym{graphene:vec4-t}
     instance, initializes the vector with the given values and executes the body
     that uses the vector.
   @end{short}
@@ -449,9 +449,9 @@
 
 (defmacro with-vec4s (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-vec4s (v1 v2 v3 ... vn) body) => result}
-  @argument[v1 ... vn]{newly created @symbol{graphene:vec4-t} instances}
+  @argument[v1 ... vn]{newly created @sym{graphene:vec4-t} instances}
   @argument[body]{a body that uses the bindings @arg{v1 ... vn}}
   @begin{short}
     The @fun{graphene:with-vec4s} macro creates new variable bindings and
@@ -482,10 +482,10 @@
 
 (defconstant +vec2-len+ 2
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @variable-value{2}
   @begin{short}
-    Evaluates to the number of components of a @symbol{graphene:vec2-t}
+    Evaluates to the number of components of a @sym{graphene:vec2-t}
     structure.
   @end{short}
   @see-symbol{graphene:vec2-t}")
@@ -503,13 +503,13 @@
 (setf (liber:alias-for-symbol 'vec2-t)
       "CStruct"
       (liber:symbol-documentation 'vec2-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct vec2-t
   (value :float :count 4)) ; place for 4 single floats
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:vec2-t} structure is capable of holding a vector with
+    The @sym{graphene:vec2-t} structure is capable of holding a vector with
     two dimensions x and y.
   @end{short}
   Use the @fun{graphene:vec2-x} and @fun{graphene:vec2-y} functions to get the
@@ -528,10 +528,10 @@
 
 (defconstant +vec3-len+ 3
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @variable-value{3}
   @begin{short}
-    Evaluates to the number of components of a @symbol{graphene:vec3-t}
+    Evaluates to the number of components of a @sym{graphene:vec3-t}
     structure.
   @end{short}
   @see-symbol{graphene:vec3-t}")
@@ -549,13 +549,13 @@
 (setf (liber:alias-for-symbol 'vec3-t)
       "CStruct"
       (liber:symbol-documentation 'vec3-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct vec3-t
   (value :float :count 4)) ; place for 4 single floats
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:vec3-t} structure is capable of holding a vector with
+    The @sym{graphene:vec3-t} structure is capable of holding a vector with
     three dimensions x, y, and z.
   @end{short}
   Use the @fun{graphene:vec3-x}, @fun{graphene:vec3-y}, and
@@ -576,10 +576,10 @@
 
 (defconstant +vec4-len+ 4
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @variable-value{4}
   @begin{short}
-    Evaluates to the number of components of a @symbol{graphene:vec4-t}
+    Evaluates to the number of components of a @sym{graphene:vec4-t}
     structure.
   @end{short}
   @see-symbol{graphene:vec4-t}")
@@ -597,13 +597,13 @@
 (setf (liber:alias-for-symbol 'vec4-t)
       "CStruct"
       (liber:symbol-documentation 'vec4-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct vec4-t
   (value :float :count 4)) ; place for 4 single floats
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:vec4-t} structure is capable of holding a vector with
+    The @sym{graphene:vec4-t} structure is capable of holding a vector with
     four dimensions x, y, z and w.
   @end{short}
   Use the @fun{graphene:vec4-x}, @fun{graphene:vec4-y}, @fun{graphene:vec4-z},
@@ -622,10 +622,10 @@
 
 (cffi:defcfun ("graphene_vec2_alloc" vec2-alloc) (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:vec2-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:vec2-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:vec2-t} instance.
+    Allocates a new @sym{graphene:vec2-t} instance.
   @end{short}
   Use the @fun{graphene:vec2-free} function to free the resources allocated by
   this function.
@@ -640,8 +640,8 @@
 
 (cffi:defcfun ("graphene_vec2_free" vec2-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @short{Frees the resources allocated by @arg{v}.}
   @see-symbol{graphene:vec2-t}
   @see-function{graphene:vec2-alloc}"
@@ -655,13 +655,13 @@
 
 (defun vec2-init (v x y)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @argument[x]{a number coerced to a single float for the x field of the vector}
   @argument[y]{a number coerced to a single float for the y field of the vector}
-  @return{The initialized @symbol{graphene:vec2-t} instance.}
+  @return{The initialized @sym{graphene:vec2-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec2-t} instance using the given values.
+    Initializes a @sym{graphene:vec2-t} instance using the given values.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec2-t}"
@@ -680,13 +680,13 @@
 (cffi:defcfun ("graphene_vec2_init_from_vec2" vec2-init-from-vec2)
     (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @argument[source]{a @symbol{graphene:vec2-t} instance}
-  @return{The initialized @symbol{graphene:vec2-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @argument[source]{a @sym{graphene:vec2-t} instance}
+  @return{The initialized @sym{graphene:vec2-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec2-t} instance using another
-    @symbol{graphene:vec2-t} instance.
+    Initializes a @sym{graphene:vec2-t} instance using another
+    @sym{graphene:vec2-t} instance.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec2-t}"
@@ -701,10 +701,10 @@
 
 (defun vec2-init-from-float (v arg)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @argument[arg]{a list with two numbers coerced to single floats}
-  @return{The initialized @symbol{graphene:vec2-t} instance.}
+  @return{The initialized @sym{graphene:vec2-t} instance.}
   @short{Initializes @arg{v} with the contents of the given list.}
   @begin[Notes]{dictionary}
     The Lisp implementation does not use the C function, but calls the
@@ -730,8 +730,8 @@
 
 (defun vec2-to-float (v)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @return{The list with the single floats for the components of @arg{v}.}
   @begin{short}
     Stores the components of @arg{v} into a list.
@@ -756,11 +756,11 @@
 
 (defun vec2-add (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Adds each component of the two passed vectors and places each result into
     the components of @arg{result}.
@@ -781,11 +781,11 @@
 
 (defun vec2-subtract (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Subtracts from each component of the first operand @arg{a} the corresponding
     component of the second operand @arg{b} and places each result into the
@@ -807,11 +807,11 @@
 
 (defun vec2-multiply (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Multiplies each component of the two passed vectors and places each result
     into the components of @arg{result}.
@@ -834,11 +834,11 @@
 
 (defun vec2-divide (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Divides each component of the first operand @arg{a} by the corresponding
     component of the second operand @arg{b}, and places the results into the
@@ -857,10 +857,10 @@
 
 (cffi:defcfun ("graphene_vec2_dot" vec2-dot) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @return{The single float with the dot product of the vectors.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @return{The single float for the dot product of the vectors.}
   @begin{short}
     Computes the dot product of the two given vectors.
   @end{short}
@@ -876,11 +876,11 @@
 
 (defun vec2-scale (v factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @argument[factor]{a number coerced to a single float for the scale factor}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result vector.}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result vector.}
   @begin{short}
     Multiplies all components of the given vector with the given scalar factor.
   @end{short}
@@ -900,9 +900,9 @@
 
 (cffi:defcfun ("graphene_vec2_length" vec2-length) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @return{The single float with the length of the vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @return{The single float for the length of the vector.}
   @begin{short}
     Computes the length of the given vector.
   @end{short}
@@ -917,10 +917,10 @@
 
 (defun vec2-normalize (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the normalized vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the normalized vector.}
   @begin{short}
     Computes the normalized vector for the given vector.
   @end{short}
@@ -939,10 +939,10 @@
 
 (defun vec2-negate (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the negated vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the negated vector.}
   @begin{short}
     Negates the given vector.
   @end{short}
@@ -961,9 +961,9 @@
 
 (cffi:defcfun ("graphene_vec2_equal" vec2-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec2-t} instance}
-  @argument[v2]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec2-t} instance}
+  @argument[v2]{a @sym{graphene:vec2-t} instance}
   @return{@em{True} if the two vectors are equal, and @em{false} otherwise}
   @begin{short}
     Checks whether the two given vectors are equal.
@@ -982,9 +982,9 @@
 
 (defun vec2-near (v1 v2 epsilon)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec2-t} instance}
-  @argument[v2]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec2-t} instance}
+  @argument[v2]{a @sym{graphene:vec2-t} instance}
   @argument[epsilon]{a number coerced to a single float for the treshold
     between the two vectors}
   @begin{return}
@@ -1009,11 +1009,11 @@
 
 (defun vec2-min (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the minimum values of each
     component into @arg{result}.
@@ -1034,11 +1034,11 @@
 
 (defun vec2-max (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec2-t} instance}
-  @argument[b]{a @symbol{graphene:vec2-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec2-t} instance}
+  @argument[b]{a @sym{graphene:vec2-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the maximum values of each
     component into @arg{result}.
@@ -1059,13 +1059,13 @@
 
 (defun vec2-interpolate (v1 v2 factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec2-t} instance}
-  @argument[v2]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-09}
+  @argument[v1]{a @sym{graphene:vec2-t} instance}
+  @argument[v2]{a @sym{graphene:vec2-t} instance}
   @argument[factor]{a number coerced to a double float for the interpolation
     factor}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the result}
-  @return{The @symbol{graphene:vec2-t} instance with the interpolated vector.}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the result}
+  @return{The @sym{graphene:vec2-t} instance for the interpolated vector.}
   @begin{short}
     Linearly interpolates @arg{v1} and @arg{v2} using the given factor.
   @end{short}
@@ -1086,9 +1086,9 @@
 
 (cffi:defcfun ("graphene_vec2_get_x" vec2-x) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @return{The single float with the value of the x component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @return{The single float for the value of the x component.}
   @short{Retrieves the x component of the vector.}
   @see-symbol{graphene:vec2-t}"
   (v (:pointer (:struct vec2-t))))
@@ -1101,9 +1101,9 @@
 
 (cffi:defcfun ("graphene_vec2_get_y" vec2-y) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
-  @return{The single float with the value of the y component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
+  @return{The single float for the value of the y component.}
   @short{Retrieves the y component of the vector.}
   @see-symbol{graphene:vec2-t}"
   (v (:pointer (:struct vec2-t))))
@@ -1116,8 +1116,8 @@
 
 (cffi:defcfun ("graphene_vec2_zero" vec2-zero) (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec2-t} instance with (0.0, 0.0) components.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec2-t} instance for (0.0, 0.0) components.}
   @short{Retrieves a constant zero vector.}
   @see-symbol{graphene:vec2-t}")
 
@@ -1129,8 +1129,8 @@
 
 (cffi:defcfun ("graphene_vec2_one" vec2-one) (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec2-t} instance with (1.0, 1.0) components.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec2-t} instance for (1.0, 1.0) components.}
   @short{Retrieves a constant one vector.}
   @see-symbol{graphene:vec2-t}")
 
@@ -1142,8 +1142,8 @@
 
 (cffi:defcfun ("graphene_vec2_x_axis" vec2-x-axis) (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec2-t} instance with the X axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec2-t} instance for the X axis vector.}
   @short{Retrieves a constant vector with (1.0, 0.0) components.}
   @see-symbol{graphene:vec2-t}")
 
@@ -1155,8 +1155,8 @@
 
 (cffi:defcfun ("graphene_vec2_y_axis" vec2-y-axis) (:pointer (:struct vec2-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec2-t} instance with the Y axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec2-t} instance for the Y axis vector.}
   @short{Retrieves a constant vector with (0.0, 1.0) components.}
   @see-symbol{graphene:vec2-t}")
 
@@ -1168,10 +1168,10 @@
 
 (cffi:defcfun ("graphene_vec3_alloc" vec3-alloc) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:vec3-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:vec3-t} instance.
+    Allocates a new @sym{graphene:vec3-t} instance.
   @end{short}
   Use the @fun{graphene:vec3-free} function to free the resources allocated by
   this function.
@@ -1186,8 +1186,8 @@
 
 (cffi:defcfun ("graphene_vec3_free" vec3-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @short{Frees the resources allocated by @arg{v}.}
   @see-symbol{graphene:vec3-t}
   @see-function{graphene:vec3-alloc}"
@@ -1201,14 +1201,14 @@
 
 (defun vec3-init (v x y z)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @argument[x]{a number coerced to a single float for the x field of the vector}
   @argument[y]{a number coerced to a single float for the y field of the vector}
   @argument[z]{a number coerced to a single float for the z field of the vector}
-  @return{The initialized @symbol{graphene:vec3-t} instance.}
+  @return{The initialized @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec3-t} instance using the given values.
+    Initializes a @sym{graphene:vec3-t} instance using the given values.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec3-t}"
@@ -1228,13 +1228,13 @@
 (cffi:defcfun ("graphene_vec3_init_from_vec3" vec3-init-from-vec3)
     (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @argument[source]{a @symbol{graphene:vec3-t} instance}
-  @return{The initialized @symbol{graphene:vec3-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @argument[source]{a @sym{graphene:vec3-t} instance}
+  @return{The initialized @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec3-t} instance using another
-    @symbol{graphene:vec3-t} instance.
+    Initializes a @sym{graphene:vec3-t} instance using another
+    @sym{graphene:vec3-t} instance.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec3-t}"
@@ -1249,10 +1249,10 @@
 
 (defun vec3-init-from-float (v arg)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @argument[arg]{a list with three numbers coerced to single floats}
-  @return{The initialized @symbol{graphene:vec3-t} instance.}
+  @return{The initialized @sym{graphene:vec3-t} instance.}
   @short{Initializes @arg{v} with the contents of the given list.}
   @begin[Notes]{dictionary}
     The Lisp implementation does not use the C function, but calls the
@@ -1278,8 +1278,8 @@
 
 (defun vec3-to-float (v)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @return{The list with the single floats of the components of @arg{v}.}
   @begin{short}
     Stores the components of @arg{v} into a list.
@@ -1298,11 +1298,11 @@
 
 (defun vec3-add (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Adds each component of the two passed vectors and places each result into
     the components of @arg{result}.
@@ -1323,11 +1323,11 @@
 
 (defun vec3-subtract (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Subtracts from each component of the first operand @arg{a} the corresponding
     component of the second operand @arg{b} and places each result into the
@@ -1349,11 +1349,11 @@
 
 (defun vec3-multiply (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Multiplies each component of the two passed vectors and places each result
     into the components of @arg{result}.
@@ -1376,11 +1376,11 @@
 
 (defun vec3-divide (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Divides each component of the first operand @arg{a} by the corresponding
     component of the second operand @arg{b}, and places the results into the
@@ -1399,10 +1399,10 @@
 
 (defun vec3-cross (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Computes the cross product of the two given vectors.
   @end{short}
@@ -1422,10 +1422,10 @@
 
 (cffi:defcfun ("graphene_vec3_dot" vec3-dot) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @return{The single float with the dot product of the vectors.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @return{The single float for the dot product of the vectors.}
   @begin{short}
     Computes the dot product of the two given vectors.
   @end{short}
@@ -1441,11 +1441,11 @@
 
 (defun vec3-scale (v factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @argument[factor]{a number coerced to a single float for the scale factor}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result vector.}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result vector.}
   @begin{short}
     Multiplies all components of the given vector with the given scalar factor.
   @end{short}
@@ -1465,9 +1465,9 @@
 
 (cffi:defcfun ("graphene_vec3_length" vec3-length) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The single float with the length of the vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The single float for the length of the vector.}
   @begin{short}
     Computes the length of the given vector.
   @end{short}
@@ -1482,10 +1482,10 @@
 
 (defun vec3-normalize (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the normalized vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the normalized vector.}
   @begin{short}
     Computes the normalized vector for the given vector.
   @end{short}
@@ -1504,10 +1504,10 @@
 
 (defun vec3-negate (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the negated vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the negated vector.}
   @begin{short}
     Negates the given vector.
   @end{short}
@@ -1526,9 +1526,9 @@
 
 (cffi:defcfun ("graphene_vec3_equal" vec3-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec3-t} instance}
-  @argument[v2]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec3-t} instance}
+  @argument[v2]{a @sym{graphene:vec3-t} instance}
   @return{@em{True} if the two vectors are equal, and @em{false} otherwise}
   @begin{short}
     Checks whether the two given vectors are equal.
@@ -1545,9 +1545,9 @@
 
 (defun vec3-near (v1 v2 epsilon)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec3-t} instance}
-  @argument[v2]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec3-t} instance}
+  @argument[v2]{a @sym{graphene:vec3-t} instance}
   @argument[epsilon]{a number coerced to a single float for the treshold
     between the two vectors}
   @begin{return}
@@ -1572,11 +1572,11 @@
 
 (defun vec3-min (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the minimum values of each
     component into @arg{result}.
@@ -1597,11 +1597,11 @@
 
 (defun vec3-max (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{2025-ß9-09}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the maximum values of each
     component into @arg{result}.
@@ -1622,13 +1622,13 @@
 
 (defun vec3-interpolate (v1 v2 factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec3-t} instance}
-  @argument[v2]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-09}
+  @argument[v1]{a @sym{graphene:vec3-t} instance}
+  @argument[v2]{a @sym{graphene:vec3-t} instance}
   @argument[factor]{a number coerced to a double float for the interpolation
     factor}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the result}
-  @return{The @symbol{graphene:vec3-t} instance with the interpolated vector.}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the result}
+  @return{The @sym{graphene:vec3-t} instance for the interpolated vector.}
   @begin{short}
     Linearly interpolates @arg{v1} and @arg{v2} using the given factor.
   @end{short}
@@ -1649,9 +1649,9 @@
 
 (cffi:defcfun ("graphene_vec3_get_x" vec3-x) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The single float with the value of the x component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The single float for the value of the x component.}
   @short{Retrieves the x component of the vector.}
   @see-symbol{graphene:vec3-t}"
   (v (:pointer (:struct vec3-t))))
@@ -1664,9 +1664,9 @@
 
 (cffi:defcfun ("graphene_vec3_get_y" vec3-y) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The single float with the value of the y component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The single float for the value of the y component.}
   @short{Retrieves the y component of the vector.}
   @see-symbol{graphene:vec3-t}"
   (v (:pointer (:struct vec3-t))))
@@ -1679,9 +1679,9 @@
 
 (cffi:defcfun ("graphene_vec3_get_z" vec3-z) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The single float with the value of the z component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The single float for the value of the z component.}
   @short{Retrieves the z component of the vector.}
   @see-symbol{graphene:vec3-t}"
   (v (:pointer (:struct vec3-t))))
@@ -1694,11 +1694,11 @@
 
 (defun vec3-xy (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec2-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec2-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec2-t} instance that contains the first two
+    Returns a @sym{graphene:vec2-t} instance that contains the first two
     components of the given vector.
   @end{short}
   @see-symbol{graphene:vec3-t}
@@ -1717,11 +1717,11 @@
 
 (defun vec3-xy0 (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec3-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec3-t} instance that contains the first two
+    Returns a @sym{graphene:vec3-t} instance that contains the first two
     components of the given vector, and the third component set to 0.0.
   @end{short}
   @see-symbol{graphene:vec3-t}"
@@ -1739,11 +1739,11 @@
 
 (defun vec3-xyz0 (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec4-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec4-t} instance that contains the first three
+    Returns a @sym{graphene:vec4-t} instance that contains the first three
     components of the given vector, and the fourth component set to 0.0.
   @end{short}
   @see-symbol{graphene:vec3-t}
@@ -1762,11 +1762,11 @@
 
 (defun vec3-xyz1 (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec4-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec4-t} instance that contains the first three
+    Returns a @sym{graphene:vec4-t} instance that contains the first three
     components of the given vector, and the fourth component set to 1.0.
   @end{short}
   @see-symbol{graphene:vec3-t}
@@ -1785,13 +1785,13 @@
 
 (defun vec3-xyzw (v w result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @argument[w]{a number coerced to a single float for the value of the fourth
     component}
-  @return{The @symbol{graphene:vec4-t} instance.}
+  @return{The @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec4-t} instance that contains the first three
+    Returns a @sym{graphene:vec4-t} instance that contains the first three
     components of the given vector, and the fourth component set to @arg{w}.
   @end{short}
   @see-symbol{graphene:vec3-t}
@@ -1811,10 +1811,9 @@
 
 (cffi:defcfun ("graphene_vec3_zero" vec3-zero) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @begin{return}
-    The @symbol{graphene:vec3-t} instance with three components, all sets
-    to 0.0.
+    The @sym{graphene:vec3-t} instance for three components, all sets to 0.0.
   @end{return}
   @short{Retrieves a constant zero vector.}
   @see-symbol{graphene:vec3-t}")
@@ -1827,10 +1826,9 @@
 
 (cffi:defcfun ("graphene_vec3_one" vec3-one) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @begin{return}
-    The @symbol{graphene:vec3-t} instance with three components, all sets
-    to 1.0.
+    The @sym{graphene:vec3-t} instance for three components, all sets to 1.0.
   @end{return}
   @short{Retrieves a constant one vector.}
   @see-symbol{graphene:vec3-t}")
@@ -1843,8 +1841,8 @@
 
 (cffi:defcfun ("graphene_vec3_x_axis" vec3-x-axis) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec3-t} instance with the X axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec3-t} instance for the X axis vector.}
   @short{Retrieves a constant vector with (1.0, 0.0, 0.0) components.}
   @see-symbol{graphene:vec3-t}")
 
@@ -1856,8 +1854,8 @@
 
 (cffi:defcfun ("graphene_vec3_y_axis" vec3-y-axis) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec3-t} instance with the Y axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec3-t} instance for the Y axis vector.}
   @short{Retrieves a constant vector with (0.0, 1.0, 0.0) components.}
   @see-symbol{graphene:vec3-t}")
 
@@ -1869,8 +1867,8 @@
 
 (cffi:defcfun ("graphene_vec3_z_axis" vec3-z-axis) (:pointer (:struct vec3-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec3-t} instance with the Z axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec3-t} instance for the Z axis vector.}
   @short{Retrieves a constant vector with (0.0, 0.0, 1.0) components.}
   @see-symbol{graphene:vec3-t}")
 
@@ -1882,10 +1880,10 @@
 
 (cffi:defcfun ("graphene_vec4_alloc" vec4-alloc) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:vec4-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:vec4-t} instance.
+    Allocates a new @sym{graphene:vec4-t} instance.
   @end{short}
   Use the @fun{graphene:vec4-free} function to free the resources allocated by
   this function.
@@ -1900,8 +1898,8 @@
 
 (cffi:defcfun ("graphene_vec4_free" vec4-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec3-4} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec3-4} instance}
   @short{Frees the resources allocated by @arg{v}.}
   @see-symbol{graphene:vec4-t}
   @see-function{graphene:vec4-alloc}"
@@ -1915,15 +1913,15 @@
 
 (defun vec4-init (v x y z w)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
   @argument[x]{a number coerced to a single float for the x field of the vector}
   @argument[y]{a number coerced to a single float for the y field of the vector}
   @argument[z]{a number coerced to a single float for the z field of the vector}
   @argument[w]{a number coerced to a sindle float for the w field of the vector}
-  @return{The initialized @symbol{graphene:vec4-t} instance.}
+  @return{The initialized @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec4-t} instance using the given values.
+    Initializes a @sym{graphene:vec4-t} instance using the given values.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec4-t}"
@@ -1944,13 +1942,13 @@
 (cffi:defcfun ("graphene_vec4_init_from_vec4" vec4-init-from-vec4)
     (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @argument[source]{a @symbol{graphene:vec4-t} instance}
-  @return{The initialized @symbol{graphene:vec4-t} instance.}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @argument[source]{a @sym{graphene:vec4-t} instance}
+  @return{The initialized @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec4-t} instance using another
-    @symbol{graphene:vec4-t} instance.
+    Initializes a @sym{graphene:vec4-t} instance using another
+    @sym{graphene:vec4-t} instance.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec4-t}"
@@ -1965,15 +1963,15 @@
 
 (defun vec4-init-from-vec3 (v src w)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @argument[source]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @argument[source]{a @sym{graphene:vec4-t} instance}
   @argument[w]{a number coerced to a single float for the value of the fourth
     component of @arg{v}}
-  @return{The initialized @symbol{graphene:vec4-t} instance.}
+  @return{The initialized @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec4-t} instance using another
-    @symbol{graphene:vec3-t} instance and the value of @arg{w}.
+    Initializes a @sym{graphene:vec4-t} instance using another
+    @sym{graphene:vec3-t} instance and the value of @arg{w}.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec4-t}
@@ -1992,17 +1990,17 @@
 
 (defun vec4-init-from-vec2 (v src z w)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @argument[source]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @argument[source]{a @sym{graphene:vec2-t} instance}
   @argument[z]{a number coerced to a single float for the value of the third
     component of @arg{v}}
   @argument[w]{a number coerced to a single float for the value of the fourth
     component of @arg{v}}
-  @return{The initialized @symbol{graphene:vec4-t} instance.}
+  @return{The initialized @sym{graphene:vec4-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:vec4-t} instance using another
-    @symbol{graphene:vec2-t} instance and the values of @arg{z} and @arg{w}.
+    Initializes a @sym{graphene:vec4-t} instance using another
+    @sym{graphene:vec2-t} instance and the values of @arg{z} and @arg{w}.
   @end{short}
   This function can be called multiple times.
   @see-symbol{graphene:vec4-t}
@@ -2022,10 +2020,10 @@
 
 (defun vec4-init-from-float (v arg)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
   @argument[arg]{a list with four numbers coerced to single floats}
-  @return{The initialized @symbol{graphene:vec4-t} instance.}
+  @return{The initialized @sym{graphene:vec4-t} instance.}
   @short{Initializes @arg{v} with the contents of the given list.}
   @begin[Notes]{dictionary}
     The Lisp implementation does not use the C function, but calls the
@@ -2051,8 +2049,8 @@
 
 (defun vec4-to-float (v)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
   @return{The list with the single floats of the components of @arg{v}.}
   @begin{short}
     Stores the components of @arg{v} into a list.
@@ -2071,11 +2069,11 @@
 
 (defun vec4-add (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Adds each component of the two passed vectors and places each result into
     the components of @arg{result}.
@@ -2096,11 +2094,11 @@
 
 (defun vec4-subtract (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Subtracts from each component of the first operand @arg{a} the corresponding
     component of the second operand @arg{b} and places each result into the
@@ -2122,11 +2120,11 @@
 
 (defun vec4-multiply (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Multiplies each component of the two passed vectors and places each result
     into the components of @arg{result}.
@@ -2147,11 +2145,11 @@
 
 (defun vec4-divide (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Divides each component of the first operand @arg{a} by the corresponding
     component of the second operand @arg{b}, and places the results into the
@@ -2173,10 +2171,10 @@
 
 (cffi:defcfun ("graphene_vec4_dot" vec4-dot) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the dot product of the vectors.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the dot product of the vectors.}
   @begin{short}
     Computes the dot product of the two given vectors.
   @end{short}
@@ -2192,11 +2190,11 @@
 
 (defun vec4-scale (v factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
   @argument[factor]{a number coerced to a single float for the scale factor}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result vector.}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result vector.}
   @begin{short}
     Multiplies all components of the given vector with the given scalar factor.
   @end{short}
@@ -2216,9 +2214,9 @@
 
 (cffi:defcfun ("graphene_vec4_length" vec4-length) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the length of the vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the length of the vector.}
   @begin{short}
     Computes the length of the given vector.
   @end{short}
@@ -2233,10 +2231,10 @@
 
 (defun vec4-normalize (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the normalized vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the normalized vector.}
   @begin{short}
     Computes the normalized vector for the given vector.
   @end{short}
@@ -2255,10 +2253,10 @@
 
 (defun vec4-negate (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the negated vector.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the negated vector.}
   @begin{short}
     Negates the given vector.
   @end{short}
@@ -2277,9 +2275,9 @@
 
 (cffi:defcfun ("graphene_vec4_equal" vec4-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec4-t} instance}
-  @argument[v2]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec4-t} instance}
+  @argument[v2]{a @sym{graphene:vec4-t} instance}
   @return{@em{True} if the two vectors are equal, and @em{false} otherwise}
   @begin{short}
     Checks whether the two given vectors are equal.
@@ -2296,9 +2294,9 @@
 
 (defun vec4-near (v1 v2 epsilon)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec4-t} instance}
-  @argument[v2]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-10}
+  @argument[v1]{a @sym{graphene:vec4-t} instance}
+  @argument[v2]{a @sym{graphene:vec4-t} instance}
   @argument[epsilon]{a number coerced to a single float for the treshold
     between the two vectors}
   @return{@em{True} if the two vectors are near each other, and @em{false}
@@ -2322,11 +2320,11 @@
 
 (defun vec4-min (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the minimum values of each
     component into @arg{result}.
@@ -2347,11 +2345,11 @@
 
 (defun vec4-max (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:vec4-t} instance}
-  @argument[b]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:vec4-t} instance}
+  @argument[b]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @begin{short}
     Compares the two given vectors and places the maximum values of each
     component into @arg{result}.
@@ -2372,13 +2370,13 @@
 
 (defun vec4-interpolate (v1 v2 factor result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v1]{a @symbol{graphene:vec4-t} instance}
-  @argument[v2]{a @symbol{graphene:vec4-t} instance}
+ "@version{2025-08-09}
+  @argument[v1]{a @sym{graphene:vec4-t} instance}
+  @argument[v2]{a @sym{graphene:vec4-t} instance}
   @argument[factor]{a number coerced to a double float for the interpolation
     factor}
-  @argument[result]{a @symbol{graphene:vec4-t} instance for the result}
-  @return{The @symbol{graphene:vec4-t} instance with the interpolated vector.}
+  @argument[result]{a @sym{graphene:vec4-t} instance for the result}
+  @return{The @sym{graphene:vec4-t} instance for the interpolated vector.}
   @begin{short}
     Linearly interpolates @arg{v1} and @arg{v2} using the given factor.
   @end{short}
@@ -2399,9 +2397,9 @@
 
 (cffi:defcfun ("graphene_vec4_get_x" vec4-x) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the value of the x component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the value of the x component.}
   @short{Retrieves the x component of the vector.}
   @see-symbol{graphene:vec4-t}"
   (v (:pointer (:struct vec4-t))))
@@ -2414,9 +2412,9 @@
 
 (cffi:defcfun ("graphene_vec4_get_y" vec4-y) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the value of the y component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the value of the y component.}
   @short{Retrieves the y component of the vector.}
   @see-symbol{graphene:vec4-t}"
   (v (:pointer (:struct vec4-t))))
@@ -2429,9 +2427,9 @@
 
 (cffi:defcfun ("graphene_vec4_get_z" vec4-z) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the value of the z component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the value of the z component.}
   @short{Retrieves the z component of the vector.}
   @see-symbol{graphene:vec4-t}"
   (v (:pointer (:struct vec4-t))))
@@ -2444,9 +2442,9 @@
 
 (cffi:defcfun ("graphene_vec4_get_w" vec4-w) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The single float with the value of the fourth component.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The single float for the value of the fourth component.}
   @short{Retrieves the fourth component of the vector.}
   @see-symbol{graphene:vec4-t}"
   (v (:pointer (:struct vec4-t))))
@@ -2459,11 +2457,11 @@
 
 (defun vec4-xy (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The @symbol{graphene:vec2-t} instance.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The @sym{graphene:vec2-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec2-t} instance that contains the first two
+    Returns a @sym{graphene:vec2-t} instance that contains the first two
     components of the given vector.
   @end{short}
   @see-symbol{graphene:vec4-t}
@@ -2482,11 +2480,11 @@
 
 (defun vec4-xyz (v result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[v]{a @symbol{graphene:vec4-t} instance}
-  @return{The @symbol{graphene:vec3-t} instance.}
+ "@version{2025-08-09}
+  @argument[v]{a @sym{graphene:vec4-t} instance}
+  @return{The @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Returns a @symbol{graphene:vec3-t} instance that contains the first three
+    Returns a @sym{graphene:vec3-t} instance that contains the first three
     components of the given vector.
   @end{short}
   @see-symbol{graphene:vec4-t}
@@ -2505,10 +2503,9 @@
 
 (cffi:defcfun ("graphene_vec4_zero" vec4-zero) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @begin{return}
-    The @symbol{graphene:vec4-t} instance with three components, all
-    sets to 0.0.
+    The @sym{graphene:vec4-t} instance for three components, all sets to 0.0.
   @end{return}
   @short{Retrieves a constant zero vector.}
   @see-symbol{graphene:vec4-t}")
@@ -2521,10 +2518,9 @@
 
 (cffi:defcfun ("graphene_vec4_one" vec4-one) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @begin{return}
-    The @symbol{graphene:vec4-t} instance with three components, all
-    sets to 1.0.
+    The @sym{graphene:vec4-t} instance for three components, all sets to 1.0.
   @end{return}
   @short{Retrieves a constant one vector.}
   @see-symbol{graphene:vec4-t}")
@@ -2537,8 +2533,8 @@
 
 (cffi:defcfun ("graphene_vec4_x_axis" vec4-x-axis) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec4-t} instance with the X axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec4-t} instance for the X axis vector.}
   @short{Retrieves a constant vector with (1.0, 0.0, 0.0, 0.0) components.}
   @see-symbol{graphene:vec4-t}")
 
@@ -2550,8 +2546,8 @@
 
 (cffi:defcfun ("graphene_vec4_y_axis" vec4-y-axis) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec4-t} instance with the Y axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec4-t} instance for the Y axis vector.}
   @short{Retrieves a constant vector with (0.0, 1.0, 0.0, 0.0) components.}
   @see-symbol{graphene:vec4-t}")
 
@@ -2563,8 +2559,8 @@
 
 (cffi:defcfun ("graphene_vec4_z_axis" vec4-z-axis) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec4-t} instance with the Z axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec4-t} instance for the Z axis vector.}
   @short{Retrieves a constant vector with (0.0, 0.0, 1.0, 0.0) components.}
   @see-symbol{graphene:vec4-t}")
 
@@ -2576,8 +2572,8 @@
 
 (cffi:defcfun ("graphene_vec4_w_axis" vec4-w-axis) (:pointer (:struct vec4-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:vec4-t} instance with the w axis vector.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:vec4-t} instance for the w axis vector.}
   @short{Retrieves a constant vector with (0.0, 0.0, 0.0, 1.0) components.}
   @see-symbol{graphene:vec4-t}")
 

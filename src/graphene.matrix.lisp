@@ -110,7 +110,7 @@
 
 (defmacro with-matrix ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-4-6}
+ "@version{2025-08-10}
   @syntax{(graphene:with-matrix (m) body) => result}
   @syntax{(graphene:with-matrix (m m1) body) => result}
   @syntax{(graphene:with-matrix (m (p graphene:point3d-t)) body) => result}
@@ -128,17 +128,17 @@
   @syntax{(graphene:with-matrix (m (xx :double) yx xy yy x0 y0) body)
     => result}
   @syntax{(graphene:with-matrix (m &rest args) body) => result}
-  @argument[m]{a @symbol{graphene:matrix-t} instance to create and initialize}
-  @argument[m1]{a @symbol{graphene:matrix-t} instance to use for initialization}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
-  @argument[axis, eye, center, up]{a @symbol{graphene:vec3-t} instance}
-  @argument[v0,v1,v2,v3]{a @symbol{graphene:vec4-t} instance}
+  @argument[m]{a @sym{graphene:matrix-t} instance to create and initialize}
+  @argument[m1]{a @sym{graphene:matrix-t} instance to use for initialization}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
+  @argument[axis, eye, center, up]{a @sym{graphene:vec3-t} instance}
+  @argument[v0,v1,v2,v3]{a @sym{graphene:vec4-t} instance}
   @argument[xx, yx, xy, yy, x0, y0]{a double float}
   @argument[other values]{a single float}
   @begin{short}
-    The @fun{graphene:with-matrix} macro allocates a new
-    @symbol{graphene:matrix-t} instance, initializes the matrix with the given
-    values and executes the body that uses the matrix.
+    The @fun{graphene:with-matrix} macro allocates a new @sym{graphene:matrix-t}
+    instance, initializes the matrix with the given values and executes the body
+    that uses the matrix.
   @end{short}
   After execution of the body the allocated memory for the matrix is released.
 
@@ -287,9 +287,9 @@
 
 (defmacro with-matrices (vars &body body)
  #+liber-documentation
- "@version{2025-4-6}
+ "@version{2025-08-10}
   @syntax{(graphene:with-matrices (matrix1 ... matrixn) body) => result}
-  @argument[matrix1 ... matrixn]{newly created @symbol{graphene:matrix-t}
+  @argument[matrix1 ... matrixn]{newly created @sym{graphene:matrix-t}
     instances}
   @argument[body]{a body that uses the bindings @arg{matrix1 ... matrixn}}
   @begin{short}
@@ -322,13 +322,13 @@
 (setf (liber:alias-for-symbol 'matrix-t)
       "CStruct"
       (liber:symbol-documentation 'matrix-t)
- "@version{2025-4-6}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct matrix-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:matrix-t} structure is a type that provides a 4x4
-    square matrix, useful for representing 3D transformations.
+    The @sym{graphene:matrix-t} structure is a type that provides a 4x4 square
+    matrix, useful for representing 3D transformations.
   @end{short}
   The matrix is treated as row-major, that is, it has four vectors @code{x},
   @code{y}, @code{z}, and @code{w} representing rows, and elements of each
@@ -339,12 +339,12 @@
 ⎜ m.z ⎟      ⎜ z.x  z.y  z.z  z.w ⎟
 ⎣ m.w ⎦      ⎝ w.x  w.y  w.z  w.w ⎠
   @end{pre}
-  It is possible to easily convert a @symbol{graphene:matrix-t} instance to and
+  It is possible to easily convert a @sym{graphene:matrix-t} instance to and
   from an array of floating point values that can be used with other libraries.
 
-  The contents of a @symbol{graphene:matrix-t} instance are private, and direct
+  The contents of a @sym{graphene:matrix-t} instance are private, and direct
   access is not possible. You can modify and read the contents of a
-  @symbol{graphene:matrix-t} instance only through the provided API.
+  @sym{graphene:matrix-t} instance only through the provided API.
 
   @subheading{Conventions}
   Graphene uses left-multiplication for all its operations on vectors and
@@ -377,10 +377,10 @@ res = ⎡ A.x × B ⎤
 (cffi:defcfun ("graphene_matrix_alloc" matrix-alloc)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{2025-4-6}
-  @return{The newly allocated @symbol{graphene:matrix-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:matrix-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:matrix-t} instance.
+    Allocates a new @sym{graphene:matrix-t} instance.
   @end{short}
   The contents of the returned structure are undefined.
   @see-symbol{graphene:matrix-t}
@@ -394,8 +394,8 @@ res = ⎡ A.x × B ⎤
 
 (cffi:defcfun ("graphene_matrix_free" matrix-free) :void
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:matrix-alloc} function.
   @end{short}
@@ -412,9 +412,9 @@ res = ⎡ A.x × B ⎤
 (cffi:defcfun ("graphene_matrix_init_identity" matrix-init-identity)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+ "@version{2025-09-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with the identity matrix.}
   @see-symbol{graphene:matrix-t}"
   (matrix (:pointer (:struct matrix-t))))
@@ -432,10 +432,10 @@ res = ⎡ A.x × B ⎤
 
 (defun matrix-init-from-float (matrix &rest args)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[values]{16 numbers coerced to single floats}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with the given numbers.}
   @see-symbol{graphene:matrix-t}"
   (assert (<= 16 (length args)))
@@ -456,13 +456,13 @@ res = ⎡ A.x × B ⎤
 (cffi:defcfun ("graphene_matrix_init_from_vec4" matrix-init-from-vec4)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[m]{a @symbol{graphene:matrix-t} instance}
-  @argument[v0]{a @symbol{graphene:vec4-t} instance for a row vector}
-  @argument[v1]{a @symbol{graphene:vec4-t} instance for a row vector}
-  @argument[v2]{a @symbol{graphene:vec4-t} instance for a row vector}
-  @argument[v3]{a @symbol{graphene:vec4-t} instance for a row vector}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+ "@version{2025-08-10}
+  @argument[m]{a @sym{graphene:matrix-t} instance}
+  @argument[v0]{a @sym{graphene:vec4-t} instance for a row vector}
+  @argument[v1]{a @sym{graphene:vec4-t} instance for a row vector}
+  @argument[v2]{a @sym{graphene:vec4-t} instance for a row vector}
+  @argument[v3]{a @sym{graphene:vec4-t} instance for a row vector}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with the given four row vectors.}
   @see-symbol{graphene:matrix-t}
   @see-symbol{graphene:vec4-t}"
@@ -481,10 +481,10 @@ res = ⎡ A.x × B ⎤
 (cffi:defcfun ("graphene_matrix_init_from_matrix" matrix-init-from-matrix)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[source]{a @symbol{graphene:matrix-t} instance}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[source]{a @sym{graphene:matrix-t} instance}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix using the values of the given matrix.}
   @see-symbol{graphene:matrix-t}"
   (matrix (:pointer (:struct matrix-t)))
@@ -498,15 +498,15 @@ res = ⎡ A.x × B ⎤
 
 (defun matrix-init-from-2d (matrix xx yx xy yy x0 y0)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[xx]{a number for the xx member}
   @argument[yx]{a number for the yx member}
   @argument[xy]{a number for the xy member}
   @argument[yy]{a number for the yy member}
   @argument[x0]{a number for the x0 member}
   @argument[y0]{a number for the y0 member}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix from the values of an affine transformation matrix.
   @end{short}
@@ -517,7 +517,7 @@ res = ⎡ A.x × B ⎤
 ⎝ x0  y0 ⎠   ⎝ tx  ty  1 ⎠
   @end{pre}
   This function can be used to convert between an affine matrix type from
-  other libraries and a @symbol{graphene:matrix-t} instance.
+  other libraries and a @sym{graphene:matrix-t} instance.
   @begin[Notes]{dictionary}
     All numbers are coerced to double floats before being passed to the
     foreign C function.
@@ -541,13 +541,13 @@ res = ⎡ A.x × B ⎤
 
 (defun matrix-init-perspective (matrix fovy aspect znear zfar)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[fovy]{a number for the field of view angle, in degrees}
   @argument[aspect]{a number for the aspect value}
   @argument[znear]{a number for the near z plane}
   @argument[zfar]{a number for the far z plane}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix with a perspective projection.
   @end{short}
@@ -572,15 +572,15 @@ res = ⎡ A.x × B ⎤
 
 (defun matrix-init-ortho (matrix left right top bottom znear zfar)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[left]{a number for the left edge of the clipping plane}
   @argument[right]{a number for the right edge of the clipping plane}
   @argument[top]{a number for the top edge of the clipping plane}
   @argument[bottom]{a number for the bottom edge of the clipping plane}
   @argument[znear]{a number for the distance of the near clipping plane}
   @argument[zfar]{a number for the distance of the far clipping plane}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with an orthographic projection.}
   @begin[Notes]{dictionary}
     All numbers are coerced to single floats before being passed to the
@@ -606,16 +606,16 @@ res = ⎡ A.x × B ⎤
 (cffi:defcfun ("graphene_matrix_init_look_at" matrix-init-look-at)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[eye]{a @symbol{graphene:vec3-t} instance for the vector describing
-    the position to look from}
-  @argument[center]{a @symbol{graphene:vec3-t} instance for the vector
-    describing the position at}
-  @argument[up]{a @symbol{graphene:vec3-t} instance for the vector describing
-    the world's upward direction, usually, this is the Y axis vector returned
-    from the @fun{graphene:vec3-y-axis} function}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[eye]{a @sym{graphene:vec3-t} instance for the vector describing the
+    position to look from}
+  @argument[center]{a @sym{graphene:vec3-t} instance for the vector describing
+    the position at}
+  @argument[up]{a @sym{graphene:vec3-t} instance for the vector describing the
+    world's upward direction, usually, this is the Y axis vector returned from
+    the @fun{graphene:vec3-y-axis} function}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix so that it positions the \"camera\" at the given eye
     coordinates towards an object at the center coordinates.
@@ -647,15 +647,15 @@ res = ⎡ A.x × B ⎤
 
 (defun matrix-init-frustum (matrix left right bottom top znear zfar)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[left]{a number for the left edge of the clipping plane}
   @argument[right]{a number for the right edge of the clipping plane}
   @argument[top]{a number for the top edge of the clipping plane}
   @argument[bottom]{a number for the bottom edge of the clipping plane}
   @argument[znear]{a number for the distance of the near clipping plane}
   @argument[zfar]{a number for the distance of the far clipping plane}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix compatible with a frustum.
   @end{short}
@@ -692,12 +692,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-init-scale (matrix x y z)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[x]{a number for the scale factor on the X axis}
   @argument[y]{a number for the scale factor on the Y axis}
   @argument[z]{a number for the scale factor on the Z axis}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with the given scaling factors.}
   @begin[Notes]{dictionary}
     All numbers are coerced to single floats before being passed to the
@@ -720,11 +720,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 (cffi:defcfun ("graphene_matrix_init_translate" matrix-init-translate)
     (:pointer (:struct matrix-t))
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance for the translation
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance for the translation
     coordinates}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @short{Initializes the matrix with a translation to given coordinates.}
   @see-symbol{graphene:matrix-t}"
   (matrix (:pointer (:struct matrix-t)))
@@ -738,11 +738,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-init-rotate (matrix angle axis)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[angle]{a number for the rotation angle, in degrees}
-  @argument[axis]{a @symbol{graphene:vec3-t} instance for the axis vector}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @argument[axis]{a @sym{graphene:vec3-t} instance for the axis vector}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix to represent a rotation of angle degrees on the axis
     represented by the axis vector.
@@ -766,11 +766,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-init-skew (matrix xskew yskew)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[xskew]{a number for the skew factor, in radians, on the X axis}
   @argument[yskew]{a number for the skew factor, in radians, on the Y axis}
-  @return{The initialized @symbol{graphene:matrix-t} instance.}
+  @return{The initialized @sym{graphene:matrix-t} instance.}
   @begin{short}
     Initializes the matrix with a skew transformation with the given factors.
   @end{short}
@@ -793,8 +793,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_is_identity" matrix-is-identity) :bool
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @return{@em{True} if @arg{matrix} is the identity matrix.}
   @short{Checks whether the given matrix is the identity matrix.}
   @see-symbol{graphene:matrix-t}"
@@ -808,8 +808,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_is_2d" matrix-is-2d) :bool
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @begin{return}
     @em{True} if @arg{matrix} is compatible with an affine transformation
     matrix.
@@ -830,8 +830,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 (cffi:defcfun ("graphene_matrix_is_backface_visible" matrix-is-backface-visible)
     :bool
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @return{@em{True} if the back face of @arg{matrix} is visible.}
   @short{Checks whether the matrix has a visible back face.}
   @see-symbol{graphene:matrix-t}"
@@ -845,8 +845,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_is_singular" matrix-is-singular) :bool
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @return{@em{True} if @arg{matrix} is singular.}
   @short{Checks whether the matrix is singular.}
   @see-symbol{graphene:matrix-t}"
@@ -864,8 +864,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-to-float (matrix)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @return{The list with the single floats.}
   @begin{short}
     Converts the matrix to a list of floating point values.
@@ -893,9 +893,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-to-2d (matrix)
  #+liber-documentation
- "@version{2025-4-6}
+ "@version{2025-08-10}
   @syntax{(graphene:matrix-to-2d matrix) => (list xx yx xy yy x0 y0)}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[xx]{a double float for the xx member}
   @argument[yx]{a double float for the yx member}
   @argument[xy]{a double float for the xy member}
@@ -916,7 +916,7 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 ⎜ xy  yy ⎟ = ⎜  c   d  0 ⎟
 ⎝ x0  y0 ⎠   ⎝ tx  ty  1 ⎠
   @end{pre}
-  This function can be used to convert between a @symbol{graphene:matrix-t}
+  This function can be used to convert between a @sym{graphene:matrix-t}
   instance and an affine matrix type from other libraries.
   @see-symbol{graphene:matrix-t}"
   (cffi:with-foreign-objects ((xx :double)
@@ -941,11 +941,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-row (matrix index result)
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[index]{an unsigned integer for the index of the row vector}
-  @argument[result]{a @symbol{graphene:vec4-t} instance}
-  @return{The @symbol{graphene:vec4-t} instance  with the row vector.}
+  @argument[result]{a @sym{graphene:vec4-t} instance}
+  @return{The @sym{graphene:vec4-t} instance  with the row vector.}
   @begin{short}
     Retrieves the given row vector at @arg{index} inside the matrix.
   @end{short}
@@ -965,8 +965,8 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_value" matrix-value) :float
  #+liber-documentation
- "@version{2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[row]{an unsigned integer for the row index}
   @argument[col]{an unsigned integer for the column index}
   @return{The single float at the given indices.}
@@ -986,11 +986,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-multiply (a b result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[a]{a @symbol{graphene:matrix-t} instance}
-  @argument[b]{a @symbol{graphene:matrix-t} instance}
-  @argument[result]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance with the matrix result.}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:matrix-t} instance}
+  @argument[b]{a @sym{graphene:matrix-t} instance}
+  @argument[result]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance for the matrix result.}
   @begin{short}
     Multiplies two matrices.
   @end{short}
@@ -1012,9 +1012,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_determinant" matrix-determinant) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the value of the determinat.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the value of the determinat.}
   @begin{short}
     Computes the determinant of the given matrix.
   @end{short}
@@ -1029,11 +1029,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-vec4 (matrix vector result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[vector]{a @symbol{graphene:vec4-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance}
-  @return{The @symbol{graphene:vec4-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[vector]{a @sym{graphene:vec4-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance}
+  @return{The @sym{graphene:vec4-t} instance for the result.}
   @short{Transforms the given vector using the given matrix.}
   @see-symbol{graphene:matrix-t}
   @see-symbol{graphene:vec4-t}"
@@ -1052,11 +1052,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-vec3 (matrix vector result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[vector]{a @symbol{graphene:vec3-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec3-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[vector]{a @sym{graphene:vec3-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec3-t} instance for the result.}
   @begin{short}
     Transforms the given vector using the given matrix.
   @end{short}
@@ -1080,11 +1080,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-point (matrix point result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @argument[result]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @argument[result]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance for the result.}
   @begin{short}
     Transforms the given point using the given matrix.
   @end{short}
@@ -1109,11 +1109,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-point3d (matrix point result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance}
-  @return{The @symbol{graphene:point3d-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance}
+  @return{The @sym{graphene:point3d-t} instance for the result.}
   @begin{short}
     Transforms the given point using the given matrix.
   @end{short}
@@ -1138,11 +1138,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-rect (matrix rect result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:quad-t} instance}
-  @return{The @symbol{graphene:quad-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:quad-t} instance}
+  @return{The @sym{graphene:quad-t} instance for the result.}
   @begin{short}
     Transforms each corner of the rectangle using the given matrix.
   @end{short}
@@ -1166,12 +1166,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-bounds (matrix rect result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
   @begin{return}
-    The @symbol{graphene:rect-t} instance with the bounds of the transformed
+    The @sym{graphene:rect-t} instance for the bounds of the transformed
     rectangle.
   @end{return}
   @begin{short}
@@ -1197,12 +1197,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-box (matrix box result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[result]{a @symbol{graphene:box-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[result]{a @sym{graphene:box-t} instance}
   @begin{return}
-    The @symbol{graphene:box-t} instance with the bounds the transformed box.
+    The @sym{graphene:box-t} instance for the bounds the transformed box.
   @end{return}
   @begin{short}
     Transforms the vertices of the box using the given matrix.
@@ -1226,13 +1226,13 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-sphere (matrix sphere result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[result]{a @symbol{graphene:sphere-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[result]{a @sym{graphene:sphere-t} instance}
   @begin{return}
-    The @symbol{graphene:sphere-t} instance with the bounds of the
-    transformed sphere.
+    The @sym{graphene:sphere-t} instance for the bounds of the transformed
+    sphere.
   @end{return}
   @begin{short}
     Transforms the sphere using the given matrix.
@@ -1255,11 +1255,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transform-ray (matrix ray result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[result]{a @symbol{graphene:ray-t} instance}
-  @return{The @symbol{graphene:ray-t} instance with the transformed ray.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[result]{a @sym{graphene:ray-t} instance}
+  @return{The @sym{graphene:ray-t} instance for the transformed ray.}
   @begin{short}
     Transforms the ray using the given matrix.
   @end{short}
@@ -1280,11 +1280,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-project-point (matrix point result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @argument[result]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance with the projected point.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @argument[result]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance for the projected point.}
   @begin{short}
     Projects the point using the given matrix.
   @end{short}
@@ -1305,11 +1305,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-project-rect-bounds (matrix rect result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
-  @return{The @symbol{graphene:rect-t} instance with the projected rectangle.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
+  @return{The @sym{graphene:rect-t} instance for the projected rectangle.}
   @begin{short}
     Projects the rectangle using the given matrix.
   @end{short}
@@ -1332,11 +1332,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-project-rect (matrix rect result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:quad-t} instance}
-  @return{The @symbol{graphene:quad-t} instance with the projected rectangle.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:quad-t} instance}
+  @return{The @sym{graphene:quad-t} instance for the projected rectangle.}
   @begin{short}
     Projects all corners of the rectangle using the given matrix.
   @end{short}
@@ -1360,14 +1360,14 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-untransform-point (matrix point bounds result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @argument[bounds]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:point-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @argument[bounds]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:point-t} instance}
   @begin{return}
-    The @symbol{graphene:point-t} instance with the untransformed point,
-    if sucessfully, otherwise @code{nil}.
+    The @sym{graphene:point-t} instance for the untransformed point, if
+    sucessfully, otherwise @code{nil}.
   @end{return}
   @begin{short}
     Undoes the transformation of the point using the given matrix, within the
@@ -1392,13 +1392,13 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-untransform-bounds (matrix rect bounds result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[bounds]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[bounds]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
   @begin{return}
-    The @symbol{graphene:rect-t} instance with the untransformed rectangle.
+    The @sym{graphene:rect-t} instance for the untransformed rectangle.
   @end{return}
   @begin{short}
     Undoes the transformation on the corners of the rectangle using the given
@@ -1422,12 +1422,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-unproject-point3d (projection modelview point result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[projection]{a @symbol{graphene:matrix-t} instance}
-  @argument[modelview]{a @symbol{graphene:matrix-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance}
-  @return{The @symbol{graphene:point3d-t} instance with the unprojected point.}
+ "@version{#2025-08-09}
+  @argument[projection]{a @sym{graphene:matrix-t} instance}
+  @argument[modelview]{a @sym{graphene:matrix-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance}
+  @return{The @sym{graphene:point3d-t} instance for the unprojected point.}
   @begin{short}
     Unprojects the given point using the projection matrix and a modelview
     matrix.
@@ -1450,10 +1450,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-translate (matrix pos)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[pos]{a @symbol{graphene:point3d-t} instance}
-  @return{The @symbol{graphene:matrix} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[pos]{a @sym{graphene:point3d-t} instance}
+  @return{The @sym{graphene:matrix} instance for the result.}
   @begin{short}
     Adds a translation transformation to the matrix using the coordinates of
     the given point.
@@ -1477,11 +1477,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate (matrix angle axis)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[angle]{a number for the rotation angle, in degrees}
-  @argument[axis]{a @symbol{graphene:vec3-t} instance with rotation axis}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @argument[axis]{a @sym{graphene:vec3-t} instance for the rotation axis}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a rotation transformation to the matrix, using the given angle and
     axis vector.
@@ -1510,10 +1510,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate-x (matrix angle)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[angle]{a number for the rotation angle, in degrees}
-  @return{The @symbol{graphene:matrix} instance with the result.}
+  @return{The @sym{graphene:matrix} instance for the result.}
   @begin{short}
     Adds a rotation transformation around the X axis to the matrix, using the
     given angle.
@@ -1539,10 +1539,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate-y (matrix angle)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[angle]{a number for the rotation angle, in degrees}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a rotation transformation around the Y axis to the matrix, using the
     given angle.
@@ -1568,10 +1568,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate-z (matrix angle)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[angle]{a number for the rotation angle, in degrees}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a rotation transformation around the Z axis to the matrix, using the
     given angle.
@@ -1596,9 +1596,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate-quaternion (matrix quaternion)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+ "@version{#2025-08-10}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @begin{short}
     Adds a rotation transformation to the matrix, using the given quaternion.
   @end{short}
@@ -1622,10 +1622,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-rotate-euler (matrix euler)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a rotation transformation to the matrix, using the given euler
     angles.
@@ -1646,12 +1646,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-scale (matrix xfactor yfactor zfactor)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[xfactor]{a number for the scaling factor on the X axis}
   @argument[yfactor]{a number for the scaling factor on the Y axis}
   @argument[zfactor]{a number for the scaling factor on the Z axis}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a scaling transformation to the matrix, using the three given factors.
   @end{short}
@@ -1679,10 +1679,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-skew-xy (matrix factor)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[factor]{a number for the skew factor}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @short{Adds a skew of @arg{factor} on the X and Y axis to the given matrix.}
   @begin[Notes]{dictionary}
     The @arg{factor} argument is coerced to a single float before being
@@ -1703,10 +1703,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-skew-xz (matrix factor)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[factor]{a number for the skew factor}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a skew of @arg{factor} on the X and Z axis to the given matrix.
   @end{short}
@@ -1729,10 +1729,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-skew-yz (matrix factor)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[factor]{a number for the skew factor}
-  @return{The @symbol{graphene:matrix-t} instance with the result.}
+  @return{The @sym{graphene:matrix-t} instance for the result.}
   @begin{short}
     Adds a skew of @arg{factor} on the Y and Z axis to the given matrix.
   @end{short}
@@ -1755,10 +1755,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-transpose (matrix result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[result]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance with the transposed matrix.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[result]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance for the transposed matrix.}
   @begin{short}
     Transposes the given matrix.
   @end{short}
@@ -1777,11 +1777,11 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-inverse (matrix result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @begin{return}
-    The @symbol{graphene:matrix-t} instance with the inversed matrix,
-    @code{nil} if the matrix is not invertible.
+    The @sym{graphene:matrix-t} instance for the inversed matrix, @code{nil} if
+    the matrix is not invertible.
   @end{return}
   @short{Inverts the given matrix.}
   @see-symbol{graphene:matrix-t}"
@@ -1799,10 +1799,10 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-perspective (matrix depth result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
   @argument[depth]{a number for the depth of the perspective}
-  @return{The @symbol{graphene:matrix-t} instance with the perpective matrix.}
+  @return{The @sym{graphene:matrix-t} instance for the perpective matrix.}
   @short{Applies a perspective of depth to the matrix.}
   @begin[Notes]{dictionary}
     The @arg{depth} argument ist coerced to a single float before being
@@ -1824,9 +1824,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-normalize (matrix result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance with the normalized matrix.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance for the normalized matrix.}
   @short{Normalizes the given matrix.}
   @see-symbol{graphene:matrix-t}"
   (cffi:foreign-funcall "graphene_matrix_normalize"
@@ -1843,9 +1843,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_x_translation" matrix-x-translation) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the translation component.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the translation component.}
   @begin{short}
     Retrieves the translation component on the X axis from the given matrix.
   @end{short}
@@ -1860,9 +1860,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_y_translation" matrix-y-translation) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the translation component.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the translation component.}
   @begin{short}
     Retrieves the translation component on the Y axis from the given matrix.
   @end{short}
@@ -1877,9 +1877,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_z_translation" matrix-z-translation) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the translation component.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the translation component.}
   @begin{short}
     Retrieves the translation component on the Z axis from the given matrix.
   @end{short}
@@ -1894,9 +1894,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_x_scale" matrix-x-scale) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the scaling factor.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the scaling factor.}
   @begin{short}
     Retrieves the scaling factor on the X axis in the given matrix.
   @end{short}
@@ -1911,9 +1911,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_y_scale" matrix-y-scale) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the scaling factor.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the scaling factor.}
   @begin{short}
     Retrieves the scaling factor on the Y axis in the given matrix.
   @end{short}
@@ -1928,9 +1928,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_get_z_scale" matrix-z-scale) :float
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The single float with the scaling factor.}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The single float for the scaling factor.}
   @short{Retrieves the scaling factor on the Z axis in the given matrix.}
   @see-symbol{graphene:matrix-t}"
   (matrix (:pointer (:struct matrix-t))))
@@ -1943,13 +1943,13 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_decompose" matrix-decompose) :bool
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[translate]{a @symbol{graphene:vec3-t} instance}
-  @argument[scale]{a @symbol{graphene:vec3-t} instance}
-  @argument[rotate]{a @symbol{graphene:quaternion-t} instance}
-  @argument[shear]{a @symbol{graphene:vec3-t} instance}
-  @argument[perspective]{a @symbol{graphene:vec4-t} instance}
+ "@version{#2025-08-09}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[translate]{a @sym{graphene:vec3-t} instance}
+  @argument[scale]{a @sym{graphene:vec3-t} instance}
+  @argument[rotate]{a @sym{graphene:quaternion-t} instance}
+  @argument[shear]{a @sym{graphene:vec3-t} instance}
+  @argument[perspective]{a @sym{graphene:vec4-t} instance}
   @return{@em{True} if the matrix could be composed.}
   @begin{short}
     Decomposes a transformation matrix into its component transformations.
@@ -1978,12 +1978,12 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (defun matrix-interpolate (a b factor result)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[a]{a @symbol{graphene:matrix-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:matrix-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
   @argument[factor]{a number for the linear interpolation factor}
-  @argument[result]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance with the interpolated matrix.}
+  @argument[result]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance for the interpolated matrix.}
   @begin{short}
     Linearly interpolates the two given matrices by interpolating the decomposed
     transformations separately.
@@ -2013,9 +2013,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_equal" matrix-equal) :bool
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[a]{a @symbol{graphene:matrix-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:matrix-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
   @return{@em{True} if the two matrices are equal, @em{false} otherwise.}
   @short{Checks whether the two given matrices are equal.}
   @see-symbol{graphene:matrix-t}"
@@ -2032,9 +2032,9 @@ l = left, r = right, b = bottom, t = top, n = znear, f = zfar
 
 (cffi:defcfun ("graphene_matrix_equal_fast" matrix-equal-fast) :bool
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[a]{a @symbol{graphene:matrix-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:matrix-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
   @return{@em{True} if the two matrices are equal, @em{false} otherwise.}
   @begin{short}
     Checks whether the two given matrices are byte-by-byte equal.
@@ -2073,9 +2073,9 @@ else
 
 (defun matrix-near (a b epsilon)
  #+liber-documentation
- "@version{#2025-4-6}
-  @argument[a]{a @symbol{graphene:matrix-t} instance}
-  @argument[b]{a @symbol{graphene:matrix-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:matrix-t} instance}
+  @argument[b]{a @sym{graphene:matrix-t} instance}
   @argument[epsilon]{a single float for the threshold between the two matrices}
   @return{@em{True} if the two matrices are near each other, @em{false}
     otherwise.}

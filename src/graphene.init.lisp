@@ -58,7 +58,7 @@
 
 (defmacro with-object ((var type &rest args) &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-object (obj type &rest args) body) => result}
   @argument[obj]{a Graphene instance to create and initialize}
   @argument[type]{a symbol for a Graphene type}
@@ -73,7 +73,7 @@
 
   The @arg{type} argument can have one of the following values to
   create and initialize a corresponding Graphene instance:
-  @begin[code]{table}
+  @begin[code]{simple-table}
     @entry[graphene:point-t]{See the @fun{graphene:with-point} macro.}
     @entry[graphene:point3d-t]{See the @fun{graphene:with-point3d} macro.}
     @entry[graphene:size-t]{See the @fun{graphene:with-size} macro.}
@@ -91,9 +91,9 @@
     @entry[graphene:quaternion-t]{See the @fun{graphene:with-quaternion} macro.}
     @entry[graphene:plane-t]{See the @fun{graphene:with-plane} macro.}
     @entry[graphene:ray-t]{See the @fun{graphene:with-ray} macro.}
-  @end{table}
+  @end{simple-table}
   @begin[Examples]{dictionary}
-    Initalize a @symbol{graphene:point-t} instance with default values:
+    Initalize a @sym{graphene:point-t} instance with default values:
     @begin{pre}
 * (macroexpand '(graphene:with-object (p graphene:point-t) p))
 (LET ((P (GRAPHENE:POINT-ALLOC)))
@@ -101,7 +101,7 @@
   (UNWIND-PROTECT (PROGN P) (GRAPHENE:POINT-FREE P)))
 T
     @end{pre}
-    Initialize a @symbol{graphene:with-point} instance with two values:
+    Initialize a @sym{graphene:with-point} instance with two values:
     @begin{pre}
 * (macroexpand '(graphene:with-object (p graphene:point-t 1 2) p))
 (LET ((P (GRAPHENE:POINT-ALLOC)))
@@ -152,7 +152,7 @@ T
 
 (defmacro with-objects (vars &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-objects (obj1 ... objn) body) => result}
   @argument[obj1 ... objn]{newly created Graphene instances}
   @argument[body]{a body that uses the bindings @arg{obj1 ... objn}}

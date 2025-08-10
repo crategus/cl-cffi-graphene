@@ -65,7 +65,7 @@
 
 (defmacro with-euler ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-10}
   @syntax{(graphene:with-euler (euler) body) => result}
   @syntax{(graphene:with-euler (euler euler1) body) => result}
   @syntax{(graphene:with-euler (euler (mat graphene:matrix-t)) body) => result}
@@ -82,21 +82,18 @@
   @syntax{(graphene:with-euler (euler x y z order) body) => result}
   @syntax{(graphene:with-euler (euler (x :rad) y z) body) => result}
   @syntax{(graphene:with-euler (euler (x :rad) y z order) body) => result}
-  @argument[euler]{a @symbol{graphene:euler-t} instance to create and
-    initialize}
-  @argument[euler1]{a @symbol{graphene:euler-t} instance to use for
+  @argument[euler]{a @sym{graphene:euler-t} instance to create and initialize}
+  @argument[euler1]{a @sym{graphene:euler-t} instance to use for initialization}
+  @argument[mat]{a @sym{graphene:matrix-t} instance to use for initialization}
+  @argument[quat]{a @sym{graphene:quaternion-t} instance to use for
     initialization}
-  @argument[mat]{a @symbol{graphene:matrix-t} instance to use for
-    initialization}
-  @argument[quat]{a @symbol{graphene:quaternion-t} instance to use for
-    initialization}
-  @argument[vec]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[vec]{a @sym{graphene:vec3-t} instance to use for initialization}
   @argument[x, y, z]{a number coerced to a single float}
-  @argument[order]{a @symbol{graphene:euler-order-t} value}
+  @argument[order]{a @sym{graphene:euler-order-t} value}
   @begin{short}
-    The @fun{graphene:with-euler} macro allocates a new
-    @symbol{graphene:euler-t} instance, initializes the Euler vector with the
-    given values and executes the body that uses the Euler vector.
+    The @fun{graphene:with-euler} macro allocates a new @sym{graphene:euler-t}
+    instance, initializes the Euler vector with the given values and executes
+    the body that uses the Euler vector.
   @end{short}
   After execution of the body the allocated memory for the instance is released.
 
@@ -204,10 +201,9 @@
 
 (defmacro with-eulers (vars &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-euler (euler1 ... eulern) body) => result}
-  @argument[euler1 ... eulern]{newly created @symbol{graphene:euler-t}
-    instances}
+  @argument[euler1 ... eulern]{newly created @sym{graphene:euler-t} instances}
   @argument[body]{a body that uses the bindings @arg{euler1 ... eulern}}
   @begin{short}
     The @fun{graphene:with-eulers} macro creates new variable bindings and
@@ -247,7 +243,7 @@
 (setf (liber:alias-for-symbol 'euler-order-t)
       "CEnum"
       (liber:symbol-documentation 'euler-order-t)
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcenum euler-order-t
   :default
@@ -263,21 +259,21 @@
   :RYXZ :RZXZ :RXYZ :RZYZ)
   @end{declaration}
   @begin{values}
-    @begin[code]{table}
+    @begin[code]{simple-table}
       @entry[:default]{Rotate in the default order. The default order is one of
         the following enumeration values.}
       @entry[:XYZ]{Rotate in the X, Y, and Z order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SXYZ}.}
+        it is an alias for @val[graphene:euler-order-t]{:SXYZ}.}
       @entry[:YZX]{Rotate in the Y, Z, and X order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SYZX}.}
+        it is an alias for @val[graphene:euler-order-t]{:SYZX}.}
       @entry[:ZXY]{Rotate in the Z, X, and Y order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SZXY}.}
+        it is an alias for @val[graphene:euler-order-t]{:SZXY}.}
       @entry[:XZY]{Rotate in the X, Z, and Y order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SXZY}.}
+        it is an alias for @val[graphene:euler-order-t]{:SXZY}.}
       @entry[:YXZ]{Rotate in the Y, X, and Z order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SYXZ}.}
+        it is an alias for @val[graphene:euler-order-t]{:SYXZ}.}
       @entry[:ZYX]{Rotate in the Z, Y, and X order. Deprecated in Graphene 1.10,
-        it is an alias for @code{:SZYX}.}
+        it is an alias for @val[graphene:euler-order-t]{:SZYX}.}
       @entry[:SXYZ]{Defines a static rotation along the X, Y, and Z axes.}
       @entry[:SXYX]{Defines a static rotation along the X, Y, and X axes.}
       @entry[:SXZY]{Defines a static rotation along the X, Z, and Y axes.}
@@ -302,13 +298,13 @@
       @entry[:RZXZ]{Defines a relative rotation along the Z, X, and Z axes.}
       @entry[:RXYZ]{Defines a relative rotation along the X, Y, and Z axes.}
       @entry[:RZYZ]{Defines a relative rotation along the Z, Y, and Z axes.}
-    @end{table}
+    @end{simple-table}
   @end{values}
   @begin{short}
     Specify the order of the rotations on each axis.
   @end{short}
-  The @code{:default} value is special, and is used as an alias for one of the
-  other orders.
+  The @val[graphene:euler-order-t]{:default} value is special, and is used as
+  an alias for one of the other orders.
   @see-symbol{graphene:euler-t}")
 
 (export 'euler-order-t)
@@ -323,12 +319,12 @@
 (setf (liber:alias-for-symbol 'euler-t)
       "CStruct"
       (liber:symbol-documentation 'euler-t)
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct euler-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:euler-t} structure defines a rotation along three axes
+    The @sym{graphene:euler-t} structure defines a rotation along three axes
     using three angles.
   @end{short}
   It also optionally can describe the order of the rotations.
@@ -370,9 +366,9 @@ G × B × A = R
   Rotations described by Euler angles are typically immediately understandable,
   compared to rotations expressed using quaternions, but they are susceptible of
   \"Gimbal lock\" - the loss of one degree of freedom caused by two axis on the
-  same plane. You typically should use the @symbol{graphene:euler-t} structure
-  to expose rotation angles in your API, or to store them, but use the
-  @symbol{graphene:quaternion-t} structure to apply rotations to modelview
+  same plane. You typically should use the @sym{graphene:euler-t} structure to
+  expose rotation angles in your API, or to store them, but use the
+  @sym{graphene:quaternion-t} structure to apply rotations to modelview
   matrices, or interpolate between initial and final rotation transformations.
 
   For more information, see:
@@ -398,9 +394,9 @@ G × B × A = R
 (cffi:defcfun ("graphene_euler_alloc" euler-alloc)
     (:pointer (:struct euler-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @return{The newly allocated @symbol{graphene:euler-t} instance.}
-  @short{Allocates a new @symbol{graphene:euler-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:euler-t} instance.}
+  @short{Allocates a new @sym{graphene:euler-t} instance.}
   The contents of the returned structure are undefined.
   @see-symbol{graphene:euler-t}
   @see-function{graphene:euler-free}")
@@ -413,8 +409,8 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_free" euler-free) :void
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:euler-alloc} function.
   @end{short}
@@ -431,20 +427,21 @@ G × B × A = R
 
 (defun euler-init (euler x y z &optional (order :default))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @argument[x]{a number coerced to a single float for the rotation angle on the
     X axis, in degrees}
   @argument[y]{a number coerced to a single float for the rotation angle on the
     Y axis, in degrees}
   @argument[z]{a number coerced to a single float for the rotation angle on the
     Z axis, in degrees}
-  @argument[order]{an optional @symbol{graphene:euler-order-t} value with the
-    order used to apply the rotations, the default value is @code{:default}}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+  @argument[order]{an optional @sym{graphene:euler-order-t} value with the order
+    used to apply the rotations, the default value is
+    @val[graphene:euler-order-t]{:default}}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the given angles
-    and the given order.
+    Initializes a @sym{graphene:euler-t} instance using the given angles and
+    the given order.
   @end{short}
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:euler-order-t}"
@@ -464,18 +461,18 @@ G × B × A = R
 
 (defun euler-init-from-matrix (euler matrix &optional (order :default))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance for the rotation
-    matrix}
-  @argument[order]{an optional @symbol{graphene:euler-order-t} value for the
-    order used to apply the rotations, the default value is @code{:default}}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance for the rotation matrix}
+  @argument[order]{an optional @sym{graphene:euler-order-t} value for the order
+    used to apply the rotations, the default value is
+    @val[graphene:euler-order-t]{:default}}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the given rotation
+    Initializes a @sym{graphene:euler-t} instance using the given rotation
     matrix.
   @end{short}
-  If the @arg{matrix} argument is @code{nil}, the @symbol{graphene:euler-t}
+  If the @arg{matrix} argument is @code{nil}, the @sym{graphene:euler-t}
   instance will be initialized with all angles set to 0.
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:matrix-t}
@@ -495,17 +492,18 @@ G × B × A = R
 
 (defun euler-init-from-quaternion (euler quaternion &optional (order :default))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[quaternion]{a normalized @symbol{graphene:quaternion-t} instance}
-  @argument[order]{an optional @symbol{graphene:euler-order-t} value for the
-    order used to apply the rotations, the default value is @code{:default}}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[quaternion]{a normalized @sym{graphene:quaternion-t} instance}
+  @argument[order]{an optional @sym{graphene:euler-order-t} value for the order
+    used to apply the rotations, the default value is
+    @val[graphene:euler-order-t]{:default}}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the given normalized
+    Initializes a @sym{graphene:euler-t} instance using the given normalized
     quaternion.
   @end{short}
-  If the @arg{quaternion} argument is @code{nil}, the @symbol{graphene:euler-t}
+  If the @arg{quaternion} argument is @code{nil}, the @sym{graphene:euler-t}
   instance will be initialized with all angles set to 0.
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:quaternion-t}
@@ -525,18 +523,19 @@ G × B × A = R
 
 (defun euler-init-from-vec3 (euler vector &optional (order :default))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[vector]{a @symbol{graphene:vec3-t} instance containing the rotation
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[vector]{a @sym{graphene:vec3-t} instance containing the rotation
     angles in degrees}
-  @argument[order]{an optional @symbol{graphene:euler-order-t} value for the
-    order used to apply the rotations, the default value is @code{:default}}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+  @argument[order]{an optional @sym{graphene:euler-order-t} value for the
+    order used to apply the rotations, the default value is
+    @val[graphene:euler-order-t]{:default}}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the angles contained
+    Initializes a @sym{graphene:euler-t} instance using the angles contained
     in the vector.
   @end{short}
-  If the @arg{vector} argument is @code{nil}, the @symbol{graphene:euler-t}
+  If the @arg{vector} argument is @code{nil}, the @sym{graphene:euler-t}
   instance will be initialized with all angles set to 0.
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:vec3-t}
@@ -556,15 +555,15 @@ G × B × A = R
 
 (defun euler-init-from-euler (euler source)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:euler-t} instance}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance to initialize}
+  @argument[source]{a @sym{graphene:euler-t} instance}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the angles and order
-    of another @symbol{graphene:euler-t} instance.
+    Initializes a @sym{graphene:euler-t} instance using the angles and order
+    of another @sym{graphene:euler-t} instance.
   @end{short}
-  If the @arg{source} argument is @code{nil}, the @symbol{graphene:euler-t}
+  If the @arg{source} argument is @code{nil}, the @sym{graphene:euler-t}
   instance will be initialized with all angles set to 0.
   @see-symbol{graphene:euler-t}"
   (let ((source (or source (cffi:null-pointer))))
@@ -581,19 +580,20 @@ G × B × A = R
 
 (defun euler-init-from-radians (euler x y z &optional (order :default))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @argument[x]{a number coerced to a single float for the rotation angle on the
     X axis, in radians}
   @argument[y]{a number coerced to a single float for the rotation angle on the
     Y axis, in radians}
   @argument[z]{a number coerced to a single float for the rotation angle on the
     Z axis, in radians}
-  @argument[order]{an optional @symbol{graphene:euler-order-t} value for the
-    order used to apply the rotations, the default value is @code{:default}}
-  @return{The initialized @symbol{graphene:euler-t} instance.}
+  @argument[order]{an optional @sym{graphene:euler-order-t} value for the order
+    used to apply the rotations, the default value is
+    @val[graphene:euler-order-t]{:default}}
+  @return{The initialized @sym{graphene:euler-t} instance.}
   @begin{short}
-    Initializes a @symbol{graphene:euler-t} instance using the given angles in
+    Initializes a @sym{graphene:euler-t} instance using the given angles in
     radians and the optional order of rotation.
   @end{short}
   @see-symbol{graphene:euler-t}
@@ -614,11 +614,11 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_equal" euler-equal) :bool
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[a]{a @symbol{graphene:euler-t} instance}
-  @argument[b]{another @symbol{graphene:euler-t} instance}
-  @return{@em{True} if the two @symbol{graphene:euler-t} instances are equal.}
-  @short{Checks if two @symbol{graphene:euler-t} instances are equal.}
+ "@version{2025-08-10}
+  @argument[a]{a @sym{graphene:euler-t} instance}
+  @argument[b]{another @sym{graphene:euler-t} instance}
+  @return{@em{True} if the two @sym{graphene:euler-t} instances are equal.}
+  @short{Checks if two @sym{graphene:euler-t} instances are equal.}
   @see-symbol{graphene:euler-t}"
   (a (:pointer (:struct euler-t)))
   (b (:pointer (:struct euler-t))))
@@ -631,9 +631,9 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_x" euler-x) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @return{The single float with the rotation angle.}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @return{The single float for the rotation angle.}
   @short{Retrieves the rotation angle on the X axis, in degrees.}
   @see-symbol{graphene:euler-t}"
   (euler (:pointer (:struct euler-t))))
@@ -646,9 +646,9 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_y" euler-y) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @return{The single float with the rotation angle.}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @return{The single float for the rotation angle.}
   @short{Retrieves the rotation angle on the Y axis, in degrees.}
   @see-symbol{graphene:euler-t}"
   (euler (:pointer (:struct euler-t))))
@@ -661,9 +661,9 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_z" euler-z) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @return{The single float with the rotation angle.}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @return{The single float for the rotation angle.}
   @short{Retrieves the rotation angle on the Z axis, in degrees.}
   @see-symbol{graphene:euler-t}"
   (euler (:pointer (:struct euler-t))))
@@ -676,19 +676,19 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_order" euler-order) euler-order-t
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @begin{return}
-    The @symbol{graphene:euler-order-t} value with the order to apply rotations.
+    The @sym{graphene:euler-order-t} value with the order to apply rotations.
   @end{return}
   @begin{short}
     Retrieves the order used to apply the rotations described in the
-    @symbol{graphene:euler-t} instance, when converting to and from other
-    instances, like @symbol{graphene:quaternion-t} and
-    @symbol{graphene:matrix-t} instances.
+    @sym{graphene:euler-t} instance, when converting to and from other
+    instances, like @sym{graphene:quaternion-t} and @sym{graphene:matrix-t}
+    instances.
   @end{short}
-  This function does not return the @code{:default} enumeration value. It will
-  return the effective order of rotation instead.
+  This function does not return the @val[graphene:euler-order-t]{:default}
+  enumeration value. It will return the effective order of rotation instead.
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:euler-order-t}
   @see-symbol{graphene:quaternion-t}
@@ -703,10 +703,10 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_alpha" euler-alpha) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @begin{return}
-    The single float with the first component of the Euler angle vector, in
+    The single float for the first component of the Euler angle vector, in
     radians.
   @end{return}
   @begin{short}
@@ -726,10 +726,10 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_beta" euler-beta) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @begin{return}
-    The single float with the second component of the Euler angle vector, in
+    The single float for the second component of the Euler angle vector, in
     radians.
   @end{return}
   @begin{short}
@@ -749,10 +749,10 @@ G × B × A = R
 
 (cffi:defcfun ("graphene_euler_get_gamma" euler-gamma) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
   @begin{return}
-    The single float with the third component of the Euler angle vector, in
+    The single float for the third component of the Euler angle vector, in
     radians.
   @end{return}
   @begin{short}
@@ -772,13 +772,13 @@ G × B × A = R
 
 (defun euler-to-vec3 (euler result)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance}
-  @return{The @symbol{graphene:vec3-t} instance.}
+ "@version{2025-08-09}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance}
+  @return{The @sym{graphene:vec3-t} instance.}
   @begin{short}
-    Retrieves the angles of a @symbol{graphene:euler-t} instance and initializes
-    a @symbol{graphene:vec3-t} instance with them.
+    Retrieves the angles of a @sym{graphene:euler-t} instance and initializes
+    a @sym{graphene:vec3-t} instance with them.
   @end{short}
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:vec3-t}"
@@ -796,19 +796,20 @@ G × B × A = R
 
 (defun euler-to-matrix (euler result)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[result]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[result]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance.}
   @begin{short}
-    Converts a @symbol{graphene:euler-t} instance into a transformation matrix
+    Converts a @sym{graphene:euler-t} instance into a transformation matrix
     expressing the extrinsic composition of rotations described by the Euler
     angles.
   @end{short}
 
   The rotations are applied over the reference frame axes in the order
-  associated with the @symbol{graphene:euler-t} instance. For instance, if the
-  order used to initialize @arg{euler} is the @code{:xyz} value:
+  associated with the @sym{graphene:euler-t} instance. For instance, if the
+  order used to initialize @arg{euler} is the @val[graphene:euler-order-t]{:xyz}
+  value:
   @begin{itemize}
     @item{the first rotation moves the body around the X axis with an angle φ}
     @item{the second rotation moves the body around the Y axis with an angle
@@ -834,13 +835,13 @@ G × B × A = R
 
 (defun euler-to-quaternion (euler result)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance}
-  @return{The @symbol{graphene:quaternion-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[result]{a @sym{graphene:quaternion-t} instance}
+  @return{The @sym{graphene:quaternion-t} instance.}
   @begin{short}
-    Converts a @symbol{graphene:euler-t} instance into a
-    @symbol{graphene:quaternion-t} instance.
+    Converts a @sym{graphene:euler-t} instance into a
+    @sym{graphene:quaternion-t} instance.
   @end{short}
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:quaternion-t}"
@@ -858,17 +859,17 @@ G × B × A = R
 
 (defun euler-reorder (euler order result)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @argument[order]{a @symbol{graphene:euler-order-t} value}
-  @argument[result]{a @symbol{graphene:euler-t} instance}
-  @return{The @symbol{graphene:euler-t} instance.}
+ "@version{2025-08-10}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @argument[order]{a @sym{graphene:euler-order-t} value}
+  @argument[result]{a @sym{graphene:euler-t} instance}
+  @return{The @sym{graphene:euler-t} instance.}
   @begin{short}
-    Reorders a @symbol{graphene:euler-t} instance using @arg{order}.
+    Reorders a @sym{graphene:euler-t} instance using @arg{order}.
   @end{short}
-  This function is equivalent to creating a @symbol{graphene:quaternion-t}
-  instance from the given @symbol{graphene:euler-t} instance, and then
-  converting the quaternion into another @symbol{graphene:euler-t} instance.
+  This function is equivalent to creating a @sym{graphene:quaternion-t} instance
+  from the given @sym{graphene:euler-t} instance, and then converting the
+  quaternion into another @sym{graphene:euler-t} instance.
   @see-symbol{graphene:euler-t}
   @see-symbol{graphene:quaternion-t}"
   (cffi:foreign-funcall "graphene_euler_reorder"

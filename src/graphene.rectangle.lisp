@@ -76,18 +76,18 @@
 
 (defmacro with-rect ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-09}
   @syntax{(graphene:with-rect (rect) body) => result}
   @syntax{(graphene:with-rect (rect src) body) => result}
   @syntax{(graphene:with-rect (rect x y width height) body) => result}
-  @argument[rect]{a @symbol{graphene:rect-t} instance to create and initialize}
-  @argument[src]{a @symbol{graphene:rect-t} instance to use for initialization}
+  @argument[rect]{a @sym{graphene:rect-t} instance to create and initialize}
+  @argument[src]{a @sym{graphene:rect-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @argument[y]{a number coerced to a single float for the y coordinate}
   @argument[width]{a number coerced to a single float for the width}
   @argument[height]{a number coerced to a single float for the height}
   @begin{short}
-    The @fun{graphene:with-rect} macro allocates a new @symbol{graphene:rect-t}
+    The @fun{graphene:with-rect} macro allocates a new @sym{graphene:rect-t}
     instance, initializes the rectangle with the given values and executes the
     body that uses the rectangle.
   @end{short}
@@ -145,9 +145,9 @@
 
 (defmacro with-rects (vars &body body)
  #+liber-documentation
- "@version{2025-3-8}
+ "@version{2025-08-09}
   @syntax{(graphene:with-rects (rect1 rect2 ... rectn) body) => result}
-  @argument[rect1 ... rectn]{newly created @symbol{graphene:rect-t} instances}
+  @argument[rect1 ... rectn]{newly created @sym{graphene:rect-t} instances}
   @argument[body]{a body that uses the bindings @arg{rect1 ... rectn}}
   @begin{short}
     The @fun{graphene:with-rects} macro creates new variable bindings and
@@ -181,35 +181,34 @@
 (setf (liber:alias-for-symbol 'rect-t)
       "CStruct"
       (liber:symbol-documentation 'rect-t)
- "@version{2025-3-8}
+ "@version{2025-08-09}
   @begin{declaration}
 (cffi:defcstruct rect-t
   (origin (:struct point-t))
   (size (:struct size-t)))
   @end{declaration}
   @begin{values}
-    @begin[code]{table}
-      @entry[origin]{The @symbol{graphene:point-t} instance for the coordinates
+    @begin[code]{simple-table}
+      @entry[origin]{The @sym{graphene:point-t} instance for the coordinates
         for the origin of the rectangle.}
-      @entry[size]{The @symbol{graphene:size-t} instance for the size of the
+      @entry[size]{The @sym{graphene:size-t} instance for the size of the
         rectangle.}
-    @end{table}
+    @end{simple-table}
   @end{values}
   @begin{short}
     The location and size of a rectangle region.
   @end{short}
-  The width and height of a @symbol{graphene:rect-t} instance can be negative.
-  For instance, a @symbol{graphene:rect-t} instance with an origin of
-  @code{(0,0)} and a size of @code{(10,10)} is equivalent to a
-  @symbol{graphene:rect-t} instance with an origin of @code{(10,10)} and a size
-  of @code{(-10,-10)}.
+  The width and height of a @sym{graphene:rect-t} instance can be negative. For
+  instance, a @sym{graphene:rect-t} instance with an origin of @code{(0,0)} and
+  a size of @code{(10,10)} is equivalent to a @sym{graphene:rect-t} instance
+  with an origin of @code{(10,10)} and a size of @code{(-10,-10)}.
 
   Application code can normalize rectangles using the
   @fun{graphene:rect-normalize} function. This function will ensure that the
   width and height of a rectangle are positive values. All functions taking a
-  @symbol{graphene:rect-t} instance as an argument will internally operate on a
-  normalized copy. All functions returning a @symbol{graphene:rect-t} instance
-  will always return a normalized rectangle.
+  @sym{graphene:rect-t} instance as an argument will internally operate on a
+  normalized copy. All functions returning a @sym{graphene:rect-t} instance will
+  always return a normalized rectangle.
   @begin[Examples]{dictionary}
     A rectangle with a negative size is normalized internally:
     @begin{pre}
@@ -238,15 +237,16 @@
 (setf (liber:alias-for-function 'rect-origin)
       "Accessor"
       (documentation 'rect-origin 'function)
- "@version{2025-3-8}
+ "@version{2025-08-09}
   @syntax{(graphene:rect-origin rect) => origin}
   @syntax{(setf (graphene:rect-origin rect) origin)}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[origin]{a @symbol{graphene:point-t} instance for the origin of
-    the rectangle}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[origin]{a @sym{graphene:point-t} instance for the origin of the
+    rectangle}
   @begin{short}
-    Accessor of the @code{origin} slot of the @symbol{graphene:rect-t}
-    structure.
+    The accessor for the @val[graphene:rect-t]{origin} slot of the
+    @sym{graphene:rect-t} structure gets or sets the coordinates for the origin
+    of the rectangle.
   @end{short}
   @see-symbol{graphene:rect-t}
   @see-symbol{graphene:point-t}")
@@ -262,15 +262,15 @@
 (setf (liber:alias-for-function 'rect-size)
       "Accessor"
       (documentation 'rect-size 'function)
- "@version{2025-3-8}
+ "@version{2025-08-09}
   @syntax{(graphene:rect-size rect) => size}
   @syntax{(setf (graphene:rect-size rect) size)}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[size]{a @symbol{graphene:size-t} instance for the size of
-    the rectangle}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[size]{a @sym{graphene:size-t} instance for the size of the
+    rectangle}
   @begin{short}
-    Accessor of the @code{size} slot of the @symbol{graphene:rect-t}
-    structure.
+    The accessor for the @val[graphene:rect-t]{size} slot of the
+    @sym{graphene:rect-t} structure gets or sets the size of the rectangle.
   @end{short}
   @see-symbol{graphene:rect-t}
   @see-symbol{graphene:size-t}")
@@ -283,10 +283,10 @@
 
 (cffi:defcfun ("graphene_rect_alloc" rect-alloc) (:pointer (:struct rect-t))
  #+liber-documentation
- "@version{2025-3-8}
-  @return{The new @symbol{graphene:rect-t} instance.}
+ "@version{2025-08-09}
+  @return{The new @sym{graphene:rect-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:rect-t} instance.
+    Allocates a new @sym{graphene:rect-t} instance.
   @end{short}
   The contents of the returned rectangle are undefined.
  @see-symbol{graphene:rect-t}")
@@ -299,8 +299,8 @@
 
 (cffi:defcfun ("graphene_rect_free" rect-free) :void
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:rect-alloc} function.
   @end{short}
@@ -316,13 +316,13 @@
 
 (defun rect-init (rect x y width height)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @argument[y]{a number coerced to a single float for the y coordinate}
   @argument[width]{a number coerced to a single float for the width}
   @argument[height]{a number coerced to a single float for the height}
-  @return{The initialized @symbol{graphene:rect-t} instance.}
+  @return{The initialized @sym{graphene:rect-t} instance.}
   @begin{short}
     Initializes the given rectangle with the given values.
   @end{short}
@@ -345,10 +345,10 @@
 (cffi:defcfun ("graphene_rect_init_from_rect" rect-init-from-rect)
     (:pointer (:struct rect-t))
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[src]{a @symbol{graphene:rect-t} instance}
-  @return{The initialized @symbol{graphene:rect-t} instance.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[src]{a @sym{graphene:rect-t} instance}
+  @return{The initialized @sym{graphene:rect-t} instance.}
   @begin{short}
     Initializes @arg{rect} using the given @arg{src} rectangle.
   @end{short}
@@ -366,9 +366,9 @@
 
 (cffi:defcfun ("graphene_rect_equal" rect-equal) :bool
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[a]{a @symbol{graphene:rect-t} instance}
-  @argument[b]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:rect-t} instance}
+  @argument[b]{a @sym{graphene:rect-t} instance}
   @return{@em{True} if the rectangles are equal.}
   @short{Checks whether the two given rectangle are equal.}
   @see-symbol{graphene:rect-t}"
@@ -388,10 +388,10 @@
 
 (defun rect-normalize (rect result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance for the result}
-  @return{The normalized @symbol{graphene:rect-t} instance.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance for the result}
+  @return{The normalized @sym{graphene:rect-t} instance.}
   @begin{short}
     Normalizes the passed rectangle.
   @end{short}
@@ -409,10 +409,10 @@
 
 (defun rect-center (rect point)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance.}
   @begin{short}
     Retrieves the coordinates of the center of the given rectangle.
   @end{short}
@@ -443,10 +443,10 @@
 
 (defun rect-top-left (rect point)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance.}
   @begin{short}
     Retrieves the coordinates of the top-left corner of the given rectangle.
   @end{short}
@@ -466,10 +466,10 @@
 
 (defun rect-top-right (rect point)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance.}
   @begin{short}
     Retrieves the coordinates of the top-right corner of the given rectangle.
   @end{short}
@@ -489,10 +489,10 @@
 
 (defun rect-bottom-right (rect point)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance.}
   @begin{short}
     Retrieves the coordinates of the bottom-right corner of the given rectangle.
   @end{short}
@@ -512,10 +512,10 @@
 
 (defun rect-bottom-left (rect point)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance.}
   @begin{short}
     Retrieves the coordinates of the bottom-left corner of the given rectangle.
   @end{short}
@@ -535,9 +535,9 @@
 
 (cffi:defcfun ("graphene_rect_get_x" rect-x) :float
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @return{The single float with the normalized x coordinate of the rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @return{The single float for the normalized x coordinate of the rectangle.}
   @begin{short}
     Retrieves the normalized x coordinate of the origin of the given rectangle.
   @end{short}
@@ -552,9 +552,9 @@
 
 (cffi:defcfun ("graphene_rect_get_y" rect-y) :float
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @return{The single float with the normalized y coordinate of the rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @return{The single float for the normalized y coordinate of the rectangle.}
   @begin{short}
     Retrieves the normalized y coordinate of the origin of the given rectangle.
   @end{short}
@@ -569,9 +569,9 @@
 
 (cffi:defcfun ("graphene_rect_get_width" rect-width) :float
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @return{The single float with the normalized width of the rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @return{The single float for the normalized width of the rectangle.}
   @begin{short}
     Retrieves the normalized width of the given rectangle.
   @end{short}
@@ -586,9 +586,9 @@
 
 (cffi:defcfun ("graphene_rect_get_height" rect-height) :float
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @return{The single float with the normalized height of the rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @return{The single float for the normalized height of the rectangle.}
   @begin{short}
     Retrieves the normalized height of the given rectangle.
   @end{short}
@@ -603,9 +603,9 @@
 
 (cffi:defcfun ("graphene_rect_get_area" rect-area) :float
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @return{The single float with the area of the given normalized rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @return{The single float for the area of the given normalized rectangle.}
   @begin{short}
     Compute the area of the given normalized rectangle.
   @end{short}
@@ -631,10 +631,10 @@
 
 (defun rect-vertices (rect vertices)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[vertices]{a list with 4 @symbol{graphene:vec2-t} instances}
-  @return{The list with 4 @symbol{graphene:vec2-t} instances.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[vertices]{a list with 4 @sym{graphene:vec2-t} instances}
+  @return{The list with 4 @sym{graphene:vec2-t} instances.}
   @short{Computes the four vertices of a rectangle.}
   @begin[Examples]{dictionary}
     @begin{pre}
@@ -667,11 +667,11 @@
 
 (defun rect-union (a b result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[a]{a @symbol{graphene:rect-t} instance}
-  @argument[b]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
-  @return{The @symbol{graphene:rect-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:rect-t} instance}
+  @argument[b]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
+  @return{The @sym{graphene:rect-t} instance for the result.}
   @begin{short}
     Computes the union of the two given rectangles.
   @end{short}
@@ -691,13 +691,13 @@
 
 (defun rect-intersection (a b result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[a]{a @symbol{graphene:rect-t} instance}
-  @argument[b]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:rect-t} instance}
+  @argument[b]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
   @begin{return}
-    The @symbol{graphene:rect-t} instance with the result, or @code{nil} if
-    the rectangles do not intersect.
+    The @sym{graphene:rect-t} instance for the result, or @code{nil} if the
+    rectangles do not intersect.
   @end{return}
   @begin{short}
     Computes the intersection of the two given rectangles.
@@ -720,9 +720,9 @@
 
 (cffi:defcfun ("graphene_rect_contains_point" rect-contains-point) :bool
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
   @return{@em{True} if the rectangle contains the point.}
   @short{Checks whether a rectangle contains the given coordinates.}
   @see-symbol{graphene:rect-t}
@@ -738,9 +738,9 @@
 
 (cffi:defcfun ("graphene_rect_contains_rect" rect-contains-rect) :bool
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[a]{a @symbol{graphene:rect-t} instance}
-  @argument[b]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:rect-t} instance}
+  @argument[b]{a @sym{graphene:rect-t} instance}
   @return{@em{True} if the rectangle @arg{a} fully contains @arg{b}.}
   @short{Checks whether a rectangle contains the given rectangle.}
   @see-symbol{graphene:rect-t}"
@@ -762,12 +762,12 @@
 
 (defun rect-offset (rect dx dy result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
   @argument[dx]{a number coerced to a single float for the horizontal offset}
   @argument[dy]{a number coerced to a single float for the vertical offset}
-  @argument[result]{a @symbol{graphene:rect-t} instance for the result}
-  @return{The @symbol{graphene:rect-t} instance with the offset rectangle.}
+  @argument[result]{a @sym{graphene:rect-t} instance for the result}
+  @return{The @sym{graphene:rect-t} instance for the offset rectangle.}
   @begin{short}
     Offsets the origin of the rectangle by @arg{dx} and @arg{dy}.
   @end{short}
@@ -794,12 +794,12 @@
 
 (defun rect-inset (rect dx dy result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
   @argument[dx]{a number coerced to a single float for the horizontal inset}
   @argument[dy]{a number coerced to a single float for the vertical inset}
-  @argument[result]{a @symbol{graphene:rect-t} instance for the result}
-  @return{The @symbol{graphene:rect-t} instance with the inset rectangle.}
+  @argument[result]{a @sym{graphene:rect-t} instance for the result}
+  @return{The @sym{graphene:rect-t} instance for the inset rectangle.}
   @begin{short}
     Changes the given rectangle to be smaller, or larger depending on the given
     inset parameters.
@@ -838,12 +838,11 @@
 
 (defun rect-round-extents (rect result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
   @begin{return}
-    The @symbol{graphene:rect-t} instance for the rectangle with rounded
-    extents.
+    The @sym{graphene:rect-t} instance for the rectangle with rounded extents.
   @end{return}
   @begin{short}
     Rounds the origin of the given rectangle to its nearest integers recompute
@@ -878,11 +877,11 @@
 
 (defun rect-expand (rect point result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
-  @argument[point]{a @symbol{graphene:point-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
-  @return{The @symbol{graphene:rect-t} instance with the expanded rectangle.}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
+  @argument[point]{a @sym{graphene:point-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
+  @return{The @sym{graphene:rect-t} instance for the expanded rectangle.}
   @short{Expands a rectangle to contain the given point.}
   @see-symbol{graphene:rect-t}
   @see-symbol{graphene:point-t}"
@@ -901,14 +900,14 @@
 
 (defun rect-interpolate (a b factor result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[a]{a @symbol{graphene:rect-t} instance}
-  @argument[b]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:rect-t} instance}
+  @argument[b]{a @sym{graphene:rect-t} instance}
   @argument[factor]{a number coerced to a double float for the linear
     interpolation factor}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
   @begin{return}
-    The @symbol{graphene:rect-t} instance with the interpolated rectangle.
+    The @sym{graphene:rect-t} instance for the interpolated rectangle.
   @end{return}
   @begin{short}
     Linearly interpolates the origin and size of the two given rectangles.
@@ -930,8 +929,8 @@
 
 (cffi:defcfun ("graphene_rect_zero" rect-zero) (:pointer (:struct rect-t))
  #+liber-documentation
- "@version{2025-3-8}
-  @return{The fixed @symbol{graphene:rect-t} instance.}
+ "@version{2025-08-09}
+  @return{The fixed @sym{graphene:rect-t} instance.}
   @begin{short}
     Returns a degenerate rectangle with origin fixed at @code{(0,0)} and a
     size of @code{(0,0)}.
@@ -946,14 +945,14 @@
 
 (defun rect-scale (rect sh sv result)
  #+liber-documentation
- "@version{2025-3-8}
-  @argument[rect]{a @symbol{graphene:rect-t} instance}
+ "@version{2025-08-09}
+  @argument[rect]{a @sym{graphene:rect-t} instance}
   @argument[sh]{a number coerced to a single float for the horizontal scale
     factor}
   @argument[sv]{a number coerced to a single float for the vertical scale
     factor}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
-  @return{The @symbol{graphene:rect-t} instance with the scaled rectangle.}
+  @argument[result]{a @sym{graphene:rect-t} instance}
+  @return{The @sym{graphene:rect-t} instance for the scaled rectangle.}
   @begin{short}
     Scales the size and origin of a rectangle horizontaly by @arg{sh}, and
     vertically by @arg{sv}.

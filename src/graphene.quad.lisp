@@ -53,18 +53,18 @@
 
 (defmacro with-quad ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-10}
   @syntax{(graphene:with-quad (q) body) => result}
   @syntax{(graphene:with-quad (q r) body) => result}
   @syntax{(graphene:with-quad (q p0 p1 p2 p3) body) => result}
-  @argument[q]{a @symbol{graphene:quad-t} instance to create and initialize}
-  @argument[r]{a @symbol{graphene:rect-t} instance}
-  @argument[p0]{a @symbol{graphene:point-t} instance for the first point}
-  @argument[p1]{a @symbol{graphene:point-t} instance for the second point}
-  @argument[p2]{a @symbol{graphene:point-t} instance for the third point}
-  @argument[p3]{a @symbol{graphene:point-t} instance for the fourth point}
+  @argument[q]{a @sym{graphene:quad-t} instance to create and initialize}
+  @argument[r]{a @sym{graphene:rect-t} instance}
+  @argument[p0]{a @sym{graphene:point-t} instance for the first point}
+  @argument[p1]{a @sym{graphene:point-t} instance for the second point}
+  @argument[p2]{a @sym{graphene:point-t} instance for the third point}
+  @argument[p3]{a @sym{graphene:point-t} instance for the fourth point}
   @begin{short}
-    The @fun{graphene:with-quad} macro allocates a new @symbol{graphene:quad-t}
+    The @fun{graphene:with-quad} macro allocates a new @sym{graphene:quad-t}
     instance, initializes the quadrilateral with the given values and executes
     the body that uses the quadrilateral.
   @end{short}
@@ -123,9 +123,9 @@
 
 (defmacro with-quads (vars &body body)
  #+liber-documentation
- "@version{2025-4-3}
+ "@version{2025-08-10}
   @syntax{(graphene:with-quads (q1 q2 q3 ... qn) body) => result}
-  @argument[q1 ... qn]{newly created @symbol{graphene:quad-t} instances}
+  @argument[q1 ... qn]{newly created @sym{graphene:quad-t} instances}
   @argument[body]{a body that uses the bindings @arg{q1 ... qn}}
   @begin{short}
     The @fun{graphene:with-quads} macro creates new variable bindings and
@@ -157,12 +157,12 @@
 (setf (liber:alias-for-symbol 'quad-t)
       "CStruct"
       (liber:symbol-documentation 'quad-t)
- "@version{2025-4-3}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct quad-t)
   @end{declaration}
   @begin{short}
-    A 4 vertex quadrilateral, as represented by four @symbol{graphene:point-t}
+    A 4 vertex quadrilateral, as represented by four @sym{graphene:point-t}
     instances.
   @end{short}
   @see-symbol{graphene:point-t}")
@@ -176,10 +176,10 @@
 (cffi:defcfun ("graphene_quad_alloc" quad-alloc)
     (:pointer (:struct quad-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @return{The newly allocated @symbol{graphene:quad-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:quad-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:quad-t} instance.
+    Allocates a new @sym{graphene:quad-t} instance.
   @end{short}
   The contents of the returned instance are undefined.
   @see-symbol{graphene:quad-t}
@@ -193,8 +193,8 @@
 
 (cffi:defcfun ("graphene_quad_free" quad-free) :void
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance}
+ "@version{2025-08-10}
+  @argument[q]{a @sym{graphene:quad-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:quad-alloc} function.
   @end{short}
@@ -210,13 +210,13 @@
 
 (cffi:defcfun ("graphene_quad_init" quad-init) (:pointer (:struct quad-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance}
-  @argument[p0]{a @symbol{graphene:point-t} instance for the first point}
-  @argument[p1]{a @symbol{graphene:point-t} instance for the second point}
-  @argument[p2]{a @symbol{graphene:point-t} instance for the third point}
-  @argument[p3]{a @symbol{graphene:point-t} instance for the fourth point}
-  @return{The initialized @symbol{graphene:quad-t} instance.}
+ "@version{2025-08-10}
+  @argument[q]{a @sym{graphene:quad-t} instance}
+  @argument[p0]{a @sym{graphene:point-t} instance for the first point}
+  @argument[p1]{a @sym{graphene:point-t} instance for the second point}
+  @argument[p2]{a @sym{graphene:point-t} instance for the third point}
+  @argument[p3]{a @sym{graphene:point-t} instance for the fourth point}
+  @return{The initialized @sym{graphene:quad-t} instance.}
   @begin{short}
     Initializes a quadrilateral with the given points.
   @end{short}
@@ -237,10 +237,10 @@
 (cffi:defcfun ("graphene_quad_init_from_rect" quad-init-from-rect)
     (:pointer (:struct quad-t))
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance to initialize}
-  @argument[r]{a @symbol{graphene:rect-t} instance}
-  @return{The initialized @symbol{graphene:quad-t} instance.}
+ "@version{2025-08-10}
+  @argument[q]{a @sym{graphene:quad-t} instance to initialize}
+  @argument[r]{a @sym{graphene:rect-t} instance}
+  @return{The initialized @sym{graphene:quad-t} instance.}
   @begin{short}
     Initializes a quadrilateral using the four corners of the given rectangle.
   @end{short}
@@ -257,10 +257,10 @@
 
 (defun quad-init-from-points (q values)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance to initialize}
-  @argument[values]{a list of 4 @symbol{graphene:point-t} instances}
-  @return{The initialized @symbol{graphene:quad-t} instance.}
+ "@version{2025-08-10}
+  @argument[q]{a @sym{graphene:quad-t} instance to initialize}
+  @argument[values]{a list of 4 @sym{graphene:point-t} instances}
+  @return{The initialized @sym{graphene:quad-t} instance.}
   @short{Initializes a quadrilateral using a list of points.}
   @see-symbol{graphene:quad-t}
   @see-symbol{graphene:point-t}"
@@ -274,11 +274,12 @@
 
 (cffi:defcfun ("graphene_quad_contains" quad-contains) :bool
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance}
-  @argument[p]{a @symbol{graphene:point-t} instance}
-  @return{@em{True} if the point is inside the @symbol{graphene:quad-t}
-    instance.}
+ "@version{2025-08-10}
+  @argument[q]{a @sym{graphene:quad-t} instance}
+  @argument[p]{a @sym{graphene:point-t} instance}
+  @begin{return}
+    @em{True} if the point is inside the @sym{graphene:quad-t} instance.
+  @end{return}
   @short{Checks if the given quadrilateral contains the given point.}
   @see-symbol{graphene:quad-t}
   @see-symbol{graphene:point-t}"
@@ -293,10 +294,10 @@
 
 (defun quad-bounds (q result)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance}
-  @argument[result]{a @symbol{graphene:rect-t} instance}
-  @return{The @symbol{graphene:rect-t} instance with the bounding rectangle.}
+ "@version{2025-08-09}
+  @argument[q]{a @sym{graphene:quad-t} instance}
+  @argument[result]{a @sym{graphene:rect-t} instance}
+  @return{The @sym{graphene:rect-t} instance for the bounding rectangle.}
   @short{Computes the bounding rectangle of the quadrilateral.}
   @see-symbol{graphene:quad-t}
   @see-symbol{graphene:rect-t}"
@@ -319,11 +320,11 @@
 
 (defun quad-point (q index result)
  #+liber-documentation
- "@version{2025-4-3}
-  @argument[q]{a @symbol{graphene:quad-t} instance}
+ "@version{2025-08-09}
+  @argument[q]{a @sym{graphene:quad-t} instance}
   @argument[index]{an integer for the index of the point to retrieve}
-  @argument[result]{a @symbol{graphene:point-t} instance}
-  @return{The @symbol{graphene:point-t} instance with the given @arg{index}.}
+  @argument[result]{a @sym{graphene:point-t} instance}
+  @return{The @sym{graphene:point-t} instance for the given @arg{index}.}
   @begin{short}
     Retrieves the point of a quadrilateral at the given index.
   @end{short}

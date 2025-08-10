@@ -60,21 +60,20 @@
 
 (defmacro with-point3d ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-09}
   @syntax{(graphene:with-point3d (p) body) => result}
   @syntax{(graphene:with-point3d (p p1) body) => result}
   @syntax{(graphene:with-point3d (p (v graphene:vec3-t)) body) => result}
   @syntax{(graphene:with-point3d (p x y z) body) => result}
-  @argument[p]{a @symbol{graphene:point3d-t} instance to create and initialize}
-  @argument[p1]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[v]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[p]{a @sym{graphene:point3d-t} instance to create and initialize}
+  @argument[p1]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec3-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x component}
   @argument[y]{a number coerced to a single float for the y component}
   @argument[z]{a number coerced to a single float for the z component}
   @begin{short}
     The @fun{graphene:with-point3d} macro allocates a new
-    @symbol{graphene:point3d-t} instance, initializes the point with the given
+    @sym{graphene:point3d-t} instance, initializes the point with the given
     values and executes the body that uses the point.
   @end{short}
   After execution of the body the allocated memory for the point is released.
@@ -170,9 +169,9 @@
 
 (defmacro with-point3ds (vars &body body)
  #+liber-documentation
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @syntax{(graphene:with-point3ds (p1 p2 p3 ... pn) body) => result}
-  @argument[p1 ... pn]{newly created @symbol{graphene:point3d-t} instances}
+  @argument[p1 ... pn]{newly created @sym{graphene:point3d-t} instances}
   @argument[body]{a body that uses the bindings @arg{p1 ... pn}}
   @begin{short}
     The @fun{graphene:with-point3ds} macro creates new variable bindings and
@@ -222,7 +221,7 @@
 (setf (liber:alias-for-symbol 'point3d-t)
       "CStruct"
       (liber:symbol-documentation 'point3d-t)
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @begin{declaration}
 (cffi:defcstruct point3d-t
   (x :float)
@@ -230,14 +229,14 @@
   (z :float))
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:point3d-t} structure is a data structure capable of
+    The @sym{graphene:point3d-t} structure is a data structure capable of
     describing a point with three coordinates.
   @end{short}
 
   Access the coordinates with the @fun{graphene:point3d-x},
   @fun{graphene:point3d-y} and @fun{graphene:point3d-z} functions. Use the
   @macro{graphene:with-point3d} and @macro{graphene:with-point3ds} macros to
-  allocate a new @symbol{graphene:point3d-t} instance and initialize the point
+  allocate a new @sym{graphene:point3d-t} instance and initialize the point
   with values.
   @begin[Examples]{dictionary}
     Allocate and initalize a point with values.
@@ -269,13 +268,14 @@
 (setf (liber:alias-for-function 'point3d-x)
       "Accessor"
       (documentation 'point3d-x 'function)
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @syntax{(graphene:point3d-x p) => x}
   @syntax{(setf (graphene:point3d-x p) x)}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @begin{short}
-    Accessor of the @code{x} slot of the @symbol{graphene:point3d-t} structure.
+    The accessor for the @val[graphene:point-3d]{x} slot of the
+    @sym{graphene:point3d-t} structure gets or sets the x coordinate.
   @end{short}
   The @arg{x} value is coerced to a single float before assignment.
   @begin[Examples]{dictionary}
@@ -308,13 +308,14 @@
 (setf (liber:alias-for-function 'point3d-y)
       "Accessor"
       (documentation 'point3d-y 'function)
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @syntax{(graphene:point3d-y p) => y}
   @syntax{(setf (graphene:point3d-y p) y)}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
   @argument[x]{a number coerced to a single float for the y coordinate}
   @begin{short}
-    Accessor of the @code{y} slot of the @symbol{graphene:point3d-t} structure.
+    The accessor for the @val[graphene:point-3d]{y} slot of the
+    @sym{graphene:point3d-t} structure gets or sets the y coordinate.
   @end{short}
   The @arg{y} value is coerced to a single float before assignment. See the
   @fun{graphene:point3d-x} documentation for an example.
@@ -336,13 +337,14 @@
 (setf (liber:alias-for-function 'point3d-z)
       "Accessor"
       (documentation 'point3d-z 'function)
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @syntax{(graphene:point3d-z p) => z}
   @syntax{(setf (graphene:point3d-z p) z)}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @argument[x]{a number coerced to a single float for the z coordinate}
   @begin{short}
-    Accessor of the @code{z} slot of the @symbol{graphene:point3d-t} structure.
+    The accessor for the @val[graphene:point-3d]{z} slot of the
+    @sym{graphene:point3d-t} structure gets or sets the z coordinate.
   @end{short}
   The @arg{z} value is coerced to a single float before assignment. See the
   @fun{graphene:point3d-x} documentation for an example.
@@ -358,10 +360,10 @@
 (cffi:defcfun ("graphene_point3d_alloc" point3d-alloc)
     (:pointer (:struct point3d-t))
  #+liber-documentation
- "@version{2025-4-2}
-  @return{The newly allocated @symbol{graphene:point3d-t} instance.}
+ "@version{2025-08-09}
+  @return{The newly allocated @sym{graphene:point3d-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:point3d-t} instance.
+    Allocates a new @sym{graphene:point3d-t} instance.
   @end{short}
   The coordinates of the returned point are initialized to (0.0, 0.0, 0.0). Use
   the @fun{graphene:point3d-free} function to free the resources allocated by
@@ -389,8 +391,8 @@
 
 (cffi:defcfun ("graphene_point3d_free" point3d-free) :void
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:point3d-alloc} function.
   @end{short}
@@ -407,8 +409,8 @@
 (cffi:defcfun ("graphene_point3d_zero" point3d-zero)
     (:pointer (:struct point3d-t))
  #+liber-documentation
- "@version{2025-4-2}
-  @return{The @symbol{graphene:point3d-t} instance with a zero point.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:point3d-t} instance for a zero point.}
   @begin{short}
     Returns a point with all three coordinates set to zero.
   @end{short}
@@ -432,12 +434,12 @@
 
 (defun point3d-init (p x y z)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @argument[y]{a number coerced to a single float for the y coordinate}
   @argument[z]{a number coerced to a single float for the z coordinate}
-  @return{The initialized @symbol{graphene:point3d-t} instance.}
+  @return{The initialized @sym{graphene:point3d-t} instance.}
   @begin{short}
     Initializes the point to the given @arg{x}, @arg{y}, and @arg{z}
     coordinates.
@@ -460,10 +462,10 @@
 (cffi:defcfun ("graphene_point3d_init_from_point" point3d-init-from-point)
     (:pointer (:struct point3d-t))
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
-  @argument[src]{a @symbol{graphene:point3d-t} instance to use}
-  @return{The initialized @symbol{graphene:point3d-t} instance.}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
+  @argument[src]{a @sym{graphene:point3d-t} instance to use}
+  @return{The initialized @sym{graphene:point3d-t} instance.}
   @short{Initializes the point using the coordinates of @arg{src}.}
   @see-symbol{graphene:point3d-t}"
   (p (:pointer (:struct point3d-t)))
@@ -478,10 +480,10 @@
 (cffi:defcfun ("graphene_point3d_init_from_vec3" point3d-init-from-vec3)
    (:pointer (:struct point3d-t))
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
-  @argument[v]{a @symbol{graphene:vec3-t} instance to use}
-  @return{The initialized @symbol{graphene:point3d-t} instance.}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
+  @argument[v]{a @sym{graphene:vec3-t} instance to use}
+  @return{The initialized @sym{graphene:point3d-t} instance.}
   @short{Initializes the point using the components of the given vector.}
   @see-symbol{graphene:point3d-t}
   @see-symbol{graphene:vec3-t}"
@@ -496,11 +498,11 @@
 
 (defun point3d-to-vec3 (p v)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
-  @argument[v]{a @symbol{graphene:vec3-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
+  @argument[v]{a @sym{graphene:vec3-t} instance}
   @begin{return}
-    The @symbol{graphene:vec3-t} instance with the coordinates of the point.
+    The @sym{graphene:vec3-t} instance for the coordinates of the point.
   @end{return}
   @short{Stores the coordinates of the given point into a vector.}
   @begin[Examples]{dictionary}
@@ -527,9 +529,9 @@
 
 (cffi:defcfun ("graphene_point3d_equal" point3d-equal) :bool
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
   @begin{return}
     @em{True}, if the points have the same coordinates, otherwise @em{false}.
   @end{return}
@@ -552,10 +554,10 @@
 
 (defun point3d-near (a b epsilon)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @argument[epsilon]{a number coerced to a single float with the threshold
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @argument[epsilon]{a number coerced to a single float for the threshold
     between the two points}
   @begin{return}
     @em{True}, if the distance between the points is within @arg{epsilon},
@@ -581,12 +583,12 @@
 
 (defun point3d-distance (a b delta)
  #+liber-documentation
- "@version{2025-4-2}
+ "@version{2025-08-09}
   @syntax{(graphene:point-distance a b) => dist, delta}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @argument[delta]{a @symbol{graphene:vec3-t} instance for the calculated
-    distance components on the X, Y, and Z axis}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @argument[delta]{a @sym{graphene:vec3-t} instance for the calculated distance
+    components on the X, Y, and Z axis}
   @argument[dist]{a single float for the distance between two points}
   @short{Computes the distance between the two given points.}
   @begin[Examples]{dictionary}
@@ -618,14 +620,14 @@
 
 (defun point3d-interpolate (a b factor result)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
   @argument[factor]{a number coerced to a double float for the linear
     interpolation factor}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the interpolated
+  @argument[result]{a @sym{graphene:point3d-t} instance for the interpolated
     point}
-  @return{The @symbol{graphene:point3d-t} instance with the interpolated point.}
+  @return{The @sym{graphene:point3d-t} instance for the interpolated point.}
   @begin{short}
     Linearly interpolates the coordinates of @arg{a} and @arg{b} using the
     given @arg{factor}.
@@ -659,11 +661,11 @@
 
 (defun point3d-scale (p factor result)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @argument[factor]{a number coerced to a single float for the scaling factor}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the scaled point}
-  @return{The @symbol{graphene:point3d-t} instance with the scaled point.}
+  @argument[result]{a @sym{graphene:point3d-t} instance for the scaled point}
+  @return{The @sym{graphene:point3d-t} instance for the scaled point.}
   @short{Scales the coordinates of the given point by the given factor.}
   @see-symbol{graphene:point3d-t}"
   (cffi:foreign-funcall "graphene_point3d_scale"
@@ -681,12 +683,11 @@
 
 (defun point3d-cross (a b result)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the cross
-    product}
-  @return{The @symbol{graphene:point3d-t} instance with the cross product.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance for the cross product}
+  @return{The @sym{graphene:point3d-t} instance for the cross product.}
   @short{Computes the cross product of the two given points.}
   @see-symbol{graphene:point3d-t}"
   (cffi:foreign-funcall "graphene_point3d_cross"
@@ -704,10 +705,10 @@
 
 (cffi:defcfun ("graphene_point3d_dot" point3d-dot) :float
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @return{The single float with the value of the dot product.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @return{The single float for the value of the dot product.}
   @short{Computes the dot product of the two given points.}
   @see-symbol{graphene:point3d-t}"
   (a (:pointer (:struct point3d-t)))
@@ -721,10 +722,10 @@
 
 (cffi:defcfun ("graphene_point3d_length" point3d-length) :float
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
   @begin{return}
-    The single float with the value of the length of the vector represented by
+    The single float for the value of the length of the vector represented by
     the point.
   @end{return}
   @begin{short}
@@ -742,10 +743,10 @@
 
 (defun point3d-normalize (p result)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance}
-  @return{The @symbol{graphene:point3d-t} instance with the normalized point.}
+ "@version{2025-08-09}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance}
+  @return{The @sym{graphene:point3d-t} instance for the normalized point.}
   @begin{short}
     Computes the normalization of the vector represented by the coordinates of
     the given point.
@@ -765,17 +766,15 @@
 
 (defun point3d-normalize-viewport (p viewport znear zfar result)
  #+liber-documentation
- "@version{2025-4-2}
-  @argument[p]{a @symbol{graphene:point3d-t} instance}
-  @argument[viewport]{a @symbol{graphene:rect-t} instance representing a
-    viewport}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point3d-t} instance}
+  @argument[viewport]{a @sym{graphene:rect-t} instance representing a viewport}
   @argument[znear]{a number coerced to a single float for the coordinate of the
     near clipping plane, or 0.0 for the default near clipping plane}
   @argument[zfar]{a number coerced to a single float for the coordinate of the
     far clipping plane, or 1.0 for the default far clipping plane}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the nomalized
-    point}
-  @return{The @symbol{graphene:point3d-t} instance with the normalized point.}
+  @argument[result]{a @sym{graphene:point3d-t} instance for the nomalized point}
+  @return{The @sym{graphene:point3d-t} instance for the normalized point.}
   @begin{short}
     Normalizes the coordinates of the point using the given viewport and
     clipping planes.

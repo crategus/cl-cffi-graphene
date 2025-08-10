@@ -59,26 +59,23 @@
 
 (defmacro with-triangle ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-10}
   @syntax{(graphene:with-triangle (triangle) body) => result}
   @syntax{(graphene:with-triangle (triangle p1 p2 p3) body) => result}
   @syntax{(graphene:with-triangle (triangle (v1 graphene:vec3-t) v2 v3) body)
     => result}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance to create and
+  @argument[triangle]{a @sym{graphene:triangle-t} instance to create and
     initialize}
-  @argument[p1]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[p2]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[p3]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[v1]{a @symbol{graphene:vec3-t} instance to use for initialization}
-  @argument[v2]{a @symbol{graphene:vec3-t} instance to use for initialization}
-  @argument[v3]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[p1]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[p2]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[p3]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[v1]{a @sym{graphene:vec3-t} instance to use for initialization}
+  @argument[v2]{a @sym{graphene:vec3-t} instance to use for initialization}
+  @argument[v3]{a @sym{graphene:vec3-t} instance to use for initialization}
   @begin{short}
     The @fun{graphene:with-triangle} macro allocates a new
-    @symbol{graphene:triangle-t} instance, initializes the triangle with the
-    given values and executes the body that uses the box.
+    @sym{graphene:triangle-t} instance, initializes the triangle with the given
+    values and executes the body that uses the box.
   @end{short}
   After execution of the body the allocated memory for the triangle is released.
 
@@ -135,9 +132,9 @@
 
 (defmacro with-triangles (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-triangles (triangle1 ... trianglen) body) => result}
-  @argument[triangle1 ... trianglen]{newly created @symbol{graphene:triangle-t}
+  @argument[triangle1 ... trianglen]{newly created @sym{graphene:triangle-t}
     instances}
   @argument[body]{a body that uses the bindings @arg{triangle1 ... trianglen}}
   @begin{short}
@@ -170,13 +167,12 @@
 (setf (liber:alias-for-symbol 'triangle-t)
       "CStruct"
       (liber:symbol-documentation 'triangle-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct triangle-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:triangle-t} structure represents a triangle in 3D
-    space.
+    The @sym{graphene:triangle-t} structure represents a triangle in 3D space.
   @end{short}")
 
 (export 'triangle-t)
@@ -188,10 +184,10 @@
 (cffi:defcfun ("graphene_triangle_alloc" triangle-alloc)
     (:pointer (:struct triangle-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:triangle-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:triangle-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:triangle-t} instance.
+    Allocates a new @sym{graphene:triangle-t} instance.
   @end{short}
   The contents of the returned instance are undefined. Use the
   @fun{graphene:triangle-free} function to free the resources allocated by this
@@ -207,8 +203,8 @@
 
 (cffi:defcfun ("graphene_triangle_free" triangle-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:triangle-alloc} function.
   @end{short}
@@ -225,12 +221,12 @@
 (cffi:defcfun ("graphene_triangle_init_from_point3d" triangle-init-from-point3d)
     (:pointer (:struct triangle-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @argument[c]{a @symbol{graphene:point3d-t} instance}
-  @return{The initialized @symbol{graphene:triangle-t} instance.}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @argument[c]{a @sym{graphene:point3d-t} instance}
+  @return{The initialized @sym{graphene:triangle-t} instance.}
   @short{Initializes a triangle using the three given 3D points.}
   @see-symbol{graphene:triangle-t}
   @see-symbol{graphene:point3d-t}"
@@ -248,12 +244,12 @@
 (cffi:defcfun ("graphene_triangle_init_from_vec3" triangle-init-from-vec3)
     (:pointer (:struct triangle-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[a]{a @symbol{graphene:vec3-t} instance}
-  @argument[b]{a @symbol{graphene:vec3-t} instance}
-  @argument[c]{a @symbol{graphene:vec3-t} instance}
-  @return{The initialized @symbol{graphene:triangle-t} instance.}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[a]{a @sym{graphene:vec3-t} instance}
+  @argument[b]{a @sym{graphene:vec3-t} instance}
+  @argument[c]{a @sym{graphene:vec3-t} instance}
+  @return{The initialized @sym{graphene:triangle-t} instance.}
   @short{Initializes a triangle using the three given vectors.}
   @see-symbol{graphene:sphere-t}
   @see-symbol{graphene:vec3-t}"
@@ -277,12 +273,12 @@
 
 (defun triangle-init-from-float (triangle a b c)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
   @argument[a]{a list with 3 numbers coerced to single floats}
   @argument[b]{a list with 3 numbers coerced to single floats}
   @argument[c]{a list with 3 numbers coerced to single floats}
-  @return{The initialized @symbol{graphene:triangle-t} instance.}
+  @return{The initialized @sym{graphene:triangle-t} instance.}
   @begin{short}
     Initializes a triangle using the three given list of floating point values,
     each representing the coordinates of a point in 3D space.
@@ -312,18 +308,18 @@
 
 (defun triangle-points (triangle a b c)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[a]{a @symbol{graphene:point3d-t} instance for the first vertex}
-  @argument[b]{a @symbol{graphene:point3d-t} instance for the second vertex}
-  @argument[c]{a @symbol{graphene:point3d-t} instance for the third vertex}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[a]{a @sym{graphene:point3d-t} instance for the first vertex}
+  @argument[b]{a @sym{graphene:point3d-t} instance for the second vertex}
+  @argument[c]{a @sym{graphene:point3d-t} instance for the third vertex}
   @begin{return}
-    The value list of @symbol{graphene:point3d-t} instances with the
-    coordinates of the vertices.
+    The value list of @sym{graphene:point3d-t} instances with the coordinates
+    of the vertices.
   @end{return}
   @begin{short}
     Retrieves the three vertices of the given triangle and returns their
-    coordinates as @symbol{graphene:point3d-t} instances.
+    coordinates as @sym{graphene:point3d-t} instances.
   @end{short}
   @see-symbol{graphene:triangle-t}
   @see-symbol{graphene:point3d-t}"
@@ -344,13 +340,13 @@
 
 (defun triangle-vertices (triangle a b c)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[a]{a @symbol{graphene:vec3-t} instance for the first vertex}
-  @argument[b]{a @symbol{graphene:vec3-t} instance for the second vertex}
-  @argument[c]{a @symbol{graphene:vec3-t} instance for the third vertex}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[a]{a @sym{graphene:vec3-t} instance for the first vertex}
+  @argument[b]{a @sym{graphene:vec3-t} instance for the second vertex}
+  @argument[c]{a @sym{graphene:vec3-t} instance for the third vertex}
   @begin{return}
-    The value list of @symbol{graphene:vec3-t} instances with the vertices.
+    The value list of @sym{graphene:vec3-t} instances with the vertices.
   @end{return}
   @short{Retrieves the three vertices of the given triangle.}
   @see-symbol{graphene:triangle-t}
@@ -366,9 +362,9 @@
 
 (cffi:defcfun ("graphene_triangle_get_area" triangle-area) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @return{The single float with the area of the triangle.}
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @return{The single float for the area of the triangle.}
   @short{Computes the area of the given triangle.}
   @see-symbol{graphene:triangle-t}"
   (triangle (:pointer (:struct triangle-t))))
@@ -385,13 +381,12 @@
 
 (defun triangle-midpoint (triangle result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the midpoint}
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the midpoint}
   @begin{return}
-    The @symbol{graphene:point3d-t} instance with the coordinates of the
-    midpoint.
+    The @sym{graphene:point3d-t} instance for the coordinates of the midpoint.
   @end{return}
   @begin{short}
     Computes the coordinates of the midpoint of the given triangle.
@@ -415,10 +410,10 @@
 
 (defun triangle-normal (triangle result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the normal vector}
-  @return{The @symbol{graphene:vec3-t} instance with the normal vector.}
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the normal vector}
+  @return{The @sym{graphene:vec3-t} instance for the normal vector.}
   @short{Computes the normal vector of the given triangle.}
   @see-symbol{graphene:triangle-t}
   @see-symbol{graphene:vec3-t}"
@@ -437,10 +432,10 @@
 
 (defun triangle-plane (triangle result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[result]{a @symbol{graphene:plane-t} instance for the plane}
-  @return{The @symbol{graphene:plane-t} instance with the plane.}
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[result]{a @sym{graphene:plane-t} instance for the plane}
+  @return{The @sym{graphene:plane-t} instance for the plane.}
   @short{Computes the plane based on the vertices of the given triangle.}
   @see-symbol{graphene:triangle-t}
   @see-symbol{graphene:plane-t}"
@@ -460,10 +455,10 @@
 
 (defun triangle-bounding-box (triangle result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[result]{a @symbol{graphene:box-t} instance for the box}
-  @return{The @symbol{graphene:box-t} instance with the box.}
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[result]{a @sym{graphene:box-t} instance for the box}
+  @return{The @sym{graphene:box-t} instance for the box.}
   @short{Computes the bounding box of the given triangle.}
   @see-symbol{graphene:triangle-t}
   @see-symbol{graphene:box-t}"
@@ -483,14 +478,14 @@
 
 (defun triangle-barycoords (triangle point result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:vec2-t} instance for the vector with the
+ "@version{2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:vec2-t} instance for the vector with the
     barycentric coordinates}
   @begin{return}
-    The @symbol{graphene:vec2-t} instance with the barycentric coordinates,
-    or @code{nil}  if the result is not valid.
+    The @sym{graphene:vec2-t} instance for the barycentric coordinates, or
+    @code{nil} if the result is not valid.
   @end{return}
   @begin{short}
     Computes the barycentric coordinates of the given point.
@@ -533,20 +528,20 @@
 
 (defun triangle-uv (triangle point a b c result)
  #+liber-documentation
- "@version{#2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[a]{a @symbol{graphene:vec2-t} instance for the UV coordinates
-    of the first point}
-  @argument[b]{a @symbol{graphene:vec2-t} instance for the UV coordinates
-    of the second point}
-  @argument[c]{a @symbol{graphene:vec2-t} instance for the UV coordinates
-    of the third point}
-  @argument[result]{a @symbol{graphene:vec2-t} instance containing the UV
+ "@version{#2025-08-09}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[a]{a @sym{graphene:vec2-t} instance for the UV coordinates of the
+    first point}
+  @argument[b]{a @sym{graphene:vec2-t} instance for the UV coordinates of the
+    second point}
+  @argument[c]{a @sym{graphene:vec2-t} instance for the UV coordinates of the
+    third point}
+  @argument[result]{a @sym{graphene:vec2-t} instance containing the UV
     coordinates of the given point}
   @begin{return}
-    The @symbol{graphene:vec2-t} instance with the UV coordinates of the
-    given point, of @code{nil} if the result is not valid.
+    The @sym{graphene:vec2-t} instance for the UV coordinates of the given
+    point, of @code{nil} if the result is not valid.
   @end{return}
   @begin{short}
     Computes the UV coordinates of the given point.
@@ -576,9 +571,9 @@
 
 (cffi:defcfun ("graphene_triangle_contains_point" triangle-contains-point) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[triangle]{a @symbol{graphene:triangle-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-10}
+  @argument[triangle]{a @sym{graphene:triangle-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
   @return{@em{True} if the point is inside the triangle.}
   @short{Checks whether the given triangle contains the point.}
   @see-symbol{graphene:triangle-t}
@@ -594,9 +589,9 @@
 
 (cffi:defcfun ("graphene_triangle_equal" triangle-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:triangle-t} instance}
-  @argument[b]{a @symbol{graphene:triangle-t} instance}
+ "@version{2025-08-10}
+  @argument[a]{a @sym{graphene:triangle-t} instance}
+  @argument[b]{a @sym{graphene:triangle-t} instance}
   @return{@em{True} if the triangles are equal.}
   @short{Checks whether the two given triangles are equal.}
   @see-symbol{graphene:triangle-t}"

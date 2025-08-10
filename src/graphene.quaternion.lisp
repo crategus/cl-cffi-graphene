@@ -67,7 +67,7 @@
 
 (defmacro with-quaternion ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-quaternion (q) body) => result}
   @syntax{(graphene:with-quaternion (q q1) body) => result}
   @syntax{(graphene:with-quaternion (q (v graphene:vec4-t)) body) => result}
@@ -77,20 +77,18 @@
   @syntax{(graphene:with-quaternion (q xdeg ydeg zdeg) body) => result}
   @syntax{(graphene:with-quaternion (q xrad yrad zrad) body) => result}
   @syntax{(graphene:with-quaternion (q x y z w) body) => result}
-  @argument[q]{a @symbol{graphene:quaternion-t} instance to create and
-    initialize}
-  @argument[q1]{a @symbol{graphene:quaternion-t} instance to use for
-    initialization}
-  @argument[v]{a @symbol{graphene:vec4-t} instance to use for initialization}
-  @argument[e]{a @symbol{graphene:euler-t} instance to use for initialization}
-  @argument[axis]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[q]{a @sym{graphene:quaternion-t} instance to create and initialize}
+  @argument[q1]{a @sym{graphene:quaternion-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec4-t} instance to use for initialization}
+  @argument[e]{a @sym{graphene:euler-t} instance to use for initialization}
+  @argument[axis]{a @sym{graphene:vec3-t} instance to use for initialization}
   @argument[angle]{a single float for the rotation on a given axis}
   @argument[xdeg, ydeg, zdeg]{a single float for the rotation angle, in degrees}
   @argument[xrad, yrad, zrad]{a single float for the rotation angle, in radians}
   @argument[x, y, z, w]{a single float for the component of a quaternion}
   @begin{short}
     The @fun{graphene:with-quaternion} macro allocates a new
-    @symbol{graphene:quaternion-t} instance, initializes the box with the given
+    @sym{graphene:quaternion-t} instance, initializes the box with the given
     values and executes the body that uses the box.
   @end{short}
   After execution of the body the allocated memory for the quaternion is
@@ -199,9 +197,9 @@
 
 (defmacro with-quaternions (vars &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-quaternions (q1 ... qn) body) => result}
-  @argument[q1 ... qn]{newly created @symbol{graphene:quaternion-t} instances}
+  @argument[q1 ... qn]{newly created @sym{graphene:quaternion-t} instances}
   @argument[body]{a body that uses the bindings @arg{q1 ... qn}}
   @begin{short}
     The @fun{graphene:with-quaternions} macro creates new variable bindings and
@@ -233,7 +231,7 @@
 (setf (liber:alias-for-symbol 'quaternion-t)
       "CStruct"
       (liber:symbol-documentation 'quaternion-t)
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct quaternion-t)
   @end{declaration}
@@ -254,10 +252,10 @@
 (cffi:defcfun ("graphene_quaternion_alloc" quaternion-alloc)
     (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @return{The newly allocated @symbol{graphene:quaternion-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:quaternion-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:quaternion-t} instance.
+    Allocates a new @sym{graphene:quaternion-t} instance.
   @end{short}
   The contents of the returned instance are undefined. Use the
   @fun{quaternion-free} function to free the resources allocated by this
@@ -273,8 +271,8 @@
 
 (cffi:defcfun ("graphene_quaternion_free" quaternion-free) :void
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+ "@version{2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:quaternion-alloc}
     function.
@@ -291,8 +289,8 @@
 
 (defun quaternion-init (quaternion x y z w)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @argument[x]{a number coerced to a single float for the first component of
     the quaterion}
   @argument[y]{a number coerced to a single float for the second component of
@@ -301,7 +299,7 @@
     the quaterion}
   @argument[x]{a number coerced to a single float for the fourth component of
     the quaterion}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @short{Initializes a quaternion using the given four values.}
   @see-symbol{graphene:quaternion-t}"
   (cffi:foreign-funcall "graphene_quaternion_init"
@@ -321,9 +319,9 @@
 (cffi:defcfun ("graphene_quaternion_init_identity" quaternion-init-identity)
     (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance to initialize}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance to initialize}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @short{Initializes a quaternion using the identity transformation.}
   @see-symbol{graphene:quaternion-t}"
   (quaternion (:pointer (:struct quaternion-t))))
@@ -338,10 +336,10 @@
                quaternion-init-from-quaternion)
     (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[source]{a @symbol{graphene:quaternion-t} instance}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[source]{a @sym{graphene:quaternion-t} instance}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @short{Initializes a quaternion with the values from @arg{source}.}
   @see-symbol{graphene:quaternion-t}"
   (quaternion (:pointer (:struct quaternion-t)))
@@ -356,10 +354,10 @@
 (cffi:defcfun ("graphene_quaternion_init_from_vec4" quaternion-init-from-vec4)
     (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[vec]{a @symbol{graphene:vec4-t} instance}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[vec]{a @sym{graphene:vec4-t} instance}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @short{Initializes a quaternion with the values from @arg{source}.}
   @see-symbol{graphene:quaternion-t}
   @see-symbol{graphene:vec4-t}"
@@ -375,10 +373,10 @@
 (cffi:defcfun ("graphene_quaternion_init_from_matrix"
                quaternion-init-from-matrix) (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @begin{short}
     Initializes a quaternion using the rotation components of a transformation
     matrix.
@@ -396,15 +394,15 @@
 
 (defun quaternion-init-from-angles (quaternion xdeg ydeg zdeg)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance to initialize}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance to initialize}
   @argument[xdeg]{a number coerced to a single float for the rotation angle on
     the X axis (yaw), in degrees}
   @argument[ydeg]{a number coerced to a single float for the rotation angle on
     the Y axis (pitch), in degrees}
   @argument[zdeg]{a number coerced to a single float for the rotation angle on
     the Z axis (roll), in degrees}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @begin{short}
     Initializes a quaternion using the values of the Euler angles on each axis.
   @end{short}
@@ -425,15 +423,15 @@
 
 (defun quaternion-init-from-radians (quaternion xrad yrad zrad)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance to initalize}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance to initalize}
   @argument[xrad]{a number coerced to a single float for the rotation angle on
     the X axis (yaw), in radians}
   @argument[yrad]{a number coerced to a single float for the rotation angle on
     the Y axis (pitch), in radians}
   @argument[zrad]{a number coerced to a single float for the rotation angle on
     the Z axis (roll), in radians}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @begin{short}
     Initializes a quaternion using the values of the Euler angles on each axis.
   @end{short}
@@ -454,13 +452,13 @@
 
 (defun quaternion-init-from-angle-vec3 (quaternion angle axis)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance to initalize}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance to initalize}
   @argument[angle]{a number coerced to a single float for the rotation on a
     given axis, in degrees}
-  @argument[axis]{a @symbol{graphene:vec3-t} instance for the axis of
-    rotation, expressed as a vector}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+  @argument[axis]{a @sym{graphene:vec3-t} instance for the axis of rotation,
+    expressed as a vector}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @begin{short}
     Initializes a quaternion using an angle on a specific axis.
   @end{short}
@@ -481,12 +479,12 @@
 (cffi:defcfun ("graphene_quaternion_init_from_euler" quaternion-init-from-euler)
     (:pointer (:struct quaternion-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance to initialize}
-  @argument[euler]{a @symbol{graphene:euler-t} instance}
-  @return{The initialized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance to initialize}
+  @argument[euler]{a @sym{graphene:euler-t} instance}
+  @return{The initialized @sym{graphene:quaternion-t} instance.}
   @begin{short}
-    Initializes a quaternion using the given @symbol{graphene:euler-t} instance.
+    Initializes a quaternion using the given @sym{graphene:euler-t} instance.
   @end{short}
   @see-symbol{graphene:quaternion-t}
   @see-symbol{graphene:euler-t}"
@@ -501,12 +499,12 @@
 
 (defun quaternion-to-vec4 (quaternion result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:vec4-t} instance}
-  @return{The @symbol{graphene:vec4-t} instance with the components.}
+ "@version{#2025-08-09}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:vec4-t} instance}
+  @return{The @sym{graphene:vec4-t} instance for the components.}
   @begin{short}
-    Copies the components of a quaternion into a @symbol{graphene:vec4-t}
+    Copies the components of a quaternion into a @sym{graphene:vec4-t}
     instances.
   @end{short}
   @see-symbol{graphene:quaternion-t}
@@ -525,10 +523,10 @@
 
 (defun quaternion-to-matrix (quaternion result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:matrix-t} instance}
-  @return{The @symbol{graphene:matrix-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:matrix-t} instance}
+  @return{The @sym{graphene:matrix-t} instance.}
   @begin{short}
     Converts a quaternion into a transformation matrix expressing the rotation
     defined by the quaternion.
@@ -555,9 +553,9 @@
 
 (defun quaternion-to-angles (quaternion)
  #+liber-documentation
- "@version{#2025-4-7}
+ "@version{#2025-08-10}
   @syntax{(graphene:quaternion-to-angles quaternion) => xdeg, ydeg, zdeg}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @return{The value list of single floats with the rotation angles, in degrees.}
   @begin{short}
     Converts a quaternion to its corresponding rotations on the Euler angles on
@@ -584,9 +582,9 @@
 
 (defun quaternion-to-radians (quaternion)
  #+liber-documentation
- "@version{#2025-4-7}
+ "@version{#2025-08-10}
   @syntax{(graphene:quaternion-to-angles quaternion) => xrad, yrad, zrad}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @return{The value list of single floats with the rotation angles, in radians.}
   @begin{short}
     Converts a quaternion to its corresponding rotations on the Euler angles on
@@ -613,12 +611,12 @@
 
 (defun quaternion-to-angle-vec3 (quaternion axis)
  #+liber-documentation
- "@version{#2025-4-7}
+ "@version{#2025-08-09}
   @syntax{(graphene:quaternion-to-angle-vec3 quaterion result) => angle, result}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:vec3-t} instance for the rotation axis}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:vec3-t} instance for the rotation axis}
   @begin{return}
-    The value list with the angle in degrees and the @symbol{graphene:vec3-t}
+    The value list with the angle in degrees and the @sym{graphene:vec3-t}
     instance with the rotation axis.
   @end{return}
   @short{Converts a quaternion into an angle and an axis pair.}
@@ -636,9 +634,9 @@
 
 (cffi:defcfun ("graphene_quaternion_equal" quaternion-equal) :bool
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:quaternion-t} instance}
-  @argument[b]{a @symbol{graphene:quaternion-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:quaternion-t} instance}
+  @argument[b]{a @sym{graphene:quaternion-t} instance}
   @return{@em{True} if the quaternions are equal.}
   @short{Checks whether the given quaternions are equal.}
   @see-symbol{graphene:quaternion-t}"
@@ -653,10 +651,10 @@
 
 (cffi:defcfun ("graphene_quaternion_dot" quaternion-dot) :float
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:quaternion-t} instance}
-  @argument[b]{a @symbol{graphene:quaternion-t} instance}
-  @return{The single float with the value of the dot product.}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:quaternion-t} instance}
+  @argument[b]{a @sym{graphene:quaternion-t} instance}
+  @return{The single float for the value of the dot product.}
   @short{Computes the dot product of two quaternions.}
   @see-symbol{graphene:quaternion-t}"
   (a (:pointer (:struct quaternion-t)))
@@ -674,11 +672,11 @@
 
 (defun quaternion-invert (quaternion result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the result}
+ "@version{#2025-08-09}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the result}
   @begin{return}
-    The @symbol{graphene:quaternion-t} instance with the inverted quaternion.
+    The @sym{graphene:quaternion-t} instance for the inverted quaternion.
   @end{return}
   @begin{short}
     Inverts a quaternion and returns the conjugate quaternion.
@@ -699,11 +697,11 @@
 
 (defun quaternion-normalize (quaternion result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the
-    normalized quaternion}
-  @return{The normalized @symbol{graphene:quaternion-t} instance.}
+ "@version{#2025-08-10}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the normalized
+    quaternion}
+  @return{The normalized @sym{graphene:quaternion-t} instance.}
   @short{Normalizes a quaternion.}
   @see-symbol{graphene:quaternion-normalize}"
   (%quaternion-normalize quaternion result)
@@ -722,11 +720,11 @@
 
 (defun quaternion-add (a b result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:quaternion-t} instance}
-  @argument[b]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the result}
-  @return{The @symbol{graphene:quaternion-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:quaternion-t} instance}
+  @argument[b]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the result}
+  @return{The @sym{graphene:quaternion-t} instance for the result.}
   @short{Adds two quaternions @arg{a} and @arg{b}.}
   @see-symbol{graphene:quaternion-t}"
   (%quaternion-add a b result)
@@ -745,11 +743,11 @@
 
 (defun quaternion-multiply (a b result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:quaternion-t} instance}
-  @argument[b]{a @symbol{graphene:quaternion-t} instance}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the result}
-  @return{The @symbol{graphene:quaternion-t} instance with the result.}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:quaternion-t} instance}
+  @argument[b]{a @sym{graphene:quaternion-t} instance}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the result}
+  @return{The @sym{graphene:quaternion-t} instance for the result.}
   @short{Multiplies two quaternions @arg{a} and @arg{b}.}
   @see-symbol{graphene:quaternion-t}"
   (%quaternion-multiply a b result)
@@ -768,11 +766,11 @@
 
 (defun quaternion-scale (quaternion factor result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[quaternion]{a @symbol{graphene:quaternion-t} instance}
+ "@version{#2025-08-09}
+  @argument[quaternion]{a @sym{graphene:quaternion-t} instance}
   @argument[factor]{a number coerced to a single float for the scaling factor}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the result}
-  @return{The @symbol{graphene:quaternion-t} instance with the result.}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the result}
+  @return{The @sym{graphene:quaternion-t} instance for the result.}
   @short{Scales all the elements of a quaternion using the given scalar factor.}
   @see-symbol{graphene:quaternion-t}"
   (%quaternion-scale quaternion (coerce factor 'single-float) result)
@@ -792,15 +790,14 @@
 
 (defun quaternion-slerp (a b factor result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:quaternion-t} instance}
-  @argument[b]{a @symbol{graphene:quaternion-t} instance}
+ "@version{#2025-08-09}
+  @argument[a]{a @sym{graphene:quaternion-t} instance}
+  @argument[b]{a @sym{graphene:quaternion-t} instance}
   @argument[factor]{a number coerced to a single float for the interpolation
     factor}
-  @argument[result]{a @symbol{graphene:quaternion-t} instance for the result}
+  @argument[result]{a @sym{graphene:quaternion-t} instance for the result}
   @begin{short}
-    The @symbol{graphene:quaternion-t} instance with the interpolated
-    quaternion.
+    The @sym{graphene:quaternion-t} instance with the interpolated quaternion.
   @end{short}
   @see-symbol{graphene:quaternion-t}"
   (%quaternion-slerp a b (coerce factor 'single-float) result)

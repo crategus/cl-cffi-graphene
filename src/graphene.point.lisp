@@ -54,20 +54,20 @@
 
 (defmacro with-point ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-09}
   @syntax{(graphene:with-point (p) body) => result}
   @syntax{(graphene:with-point (p p1) body) => result}
   @syntax{(graphene:with-point (p (v graphene:vec2-t)) body) => result}
   @syntax{(graphene:with-point (p x y) body) => result}
-  @argument[p]{a @symbol{graphene:point-t} instance to create and initialize}
-  @argument[p1]{a @symbol{graphene:point-t} instance to use for initialization}
-  @argument[v]{a @symbol{graphene:vec2-t} instance to use for initialization}
+  @argument[p]{a @sym{graphene:point-t} instance to create and initialize}
+  @argument[p1]{a @sym{graphene:point-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec2-t} instance to use for initialization}
   @argument[x]{a number coerced to a single float for the x component}
   @argument[y]{a number coerced to a single float for the y component}
   @begin{short}
-    The @fun{graphene:with-point} macro allocates a new
-    @symbol{graphene:point-t} instance, initializes the point with the given
-    values and executes the body that uses the point.
+    The @fun{graphene:with-point} macro allocates a new @sym{graphene:point-t}
+    instance, initializes the point with the given values and executes the body
+    that uses the point.
   @end{short}
   After execution of the body the allocated memory for the point is released.
 
@@ -151,9 +151,9 @@
 
 (defmacro with-points (vars &body body)
  #+liber-documentation
- "@version{2025-4-1}
+ "@version{2025-08-09}
   @syntax{(graphene:with-points (p1 p2 p3 ... pn) body) => result}
-  @argument[p1 ... pn]{newly created @symbol{graphene:point-t} instances}
+  @argument[p1 ... pn]{newly created @sym{graphene:point-t} instances}
   @argument[body]{a body that uses the bindings @arg{p1 ... pn}}
   @begin{short}
     The @fun{graphene:with-points} macro creates new variable bindings and
@@ -196,21 +196,21 @@
 (setf (liber:alias-for-symbol 'point-t)
       "CStruct"
       (liber:symbol-documentation 'point-t)
- "@version{2025-4-1}
+ "@version{2025-08-09}
   @begin{declaration}
 (cffi:defcstruct point-t
   (x :float)
   (y :float))
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:point-t} structure is a data structure capable of
+    The @sym{graphene:point-t} structure is a data structure capable of
     describing a point with two coordinates x and y of type single float.
   @end{short}
 
   Access the coordinates with the @fun{graphene:point-x} and
   @fun{graphene:point-y} functions. Use the @macro{graphene:with-point} and
   @macro{graphene:with-points} macros to allocate a new
-  @symbol{graphene:point-t} instance and initialize the point with values.
+  @sym{graphene:point-t} instance and initialize the point with values.
   @begin[Examples]{dictionary}
     Allocate and initialize a point with values.
     @begin{pre}
@@ -241,13 +241,14 @@
 (setf (liber:alias-for-function 'point-x)
       "Accessor"
       (documentation 'point-x 'function)
- "@version{2025-4-4}
+ "@version{2025-08-09}
   @syntax{(graphene:point-x p) => x}
   @syntax{(setf (graphene:point-x p) x)}
-  @argument[p]{a @symbol{graphene:point-t} instance}
+  @argument[p]{a @sym{graphene:point-t} instance}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @begin{short}
-    Accessor of the @code{x} slot of the @symbol{graphene:point-t} structure.
+    The accessor for the @val[graphene:point-t]{x} slot of the
+    @sym{graphene:point-t} structure gets or sets the x coordinate of the point.
   @end{short}
   The @arg{x} value is coerced to a single float before assignment.
   @begin[Examples]{dictionary}
@@ -275,13 +276,14 @@
 (setf (liber:alias-for-function 'point-y)
       "Accessor"
       (documentation 'point-y 'function)
- "@version{2025-4-4}
+ "@version{2025-08-09}
   @syntax{(graphene:point-y p) => y}
   @syntax{(setf (graphene:point-y p) y)}
-  @argument[p]{a @symbol{graphene:point-t} instance}
+  @argument[p]{a @sym{graphene:point-t} instance}
   @argument[y]{a number coerced to a single float for the y coordinate}
   @begin{short}
-    Accessor of the @code{y} slot of the @symbol{graphene:point-t} structure.
+    The accessor for the @val[graphene:point-t]{y} slot of the
+    @sym{graphene:point-t} structure gets or sets the y coordinate of the point.
   @end{short}
   The @arg{y} value is coerced to a single float before assignment.
   @begin[Examples]{dictionary}
@@ -302,10 +304,10 @@
 
 (cffi:defcfun ("graphene_point_alloc" point-alloc) (:pointer (:struct point-t))
  #+liber-documentation
- "@version{2025-4-1}
-  @return{The newly allocated @symbol{graphene:point-t} instance.}
+ "@version{2025-08-09}
+  @return{The newly allocated @sym{graphene:point-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:point-t} instance.
+    Allocates a new @sym{graphene:point-t} instance.
   @end{short}
   The coordinates of the returned point are initialized to (0.0, 0.0). Use the
   @fun{graphene:point-free} function to free the resources allocated by this
@@ -333,8 +335,8 @@
 
 (cffi:defcfun ("graphene_point_free" point-free) :void
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[p]{a @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:point-alloc} function.
   @end{short}
@@ -350,8 +352,8 @@
 
 (cffi:defcfun ("graphene_point_zero" point-zero) (:pointer (:struct point-t))
  #+liber-documentation
- "@version{2025-4-1}
-  @return{The @symbol{graphene:point-t} instance with a zero point.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:point-t} instance for a zero point.}
   @begin{short}
     Returns a point with the two coordinates set to zero.
   @end{short}
@@ -373,11 +375,11 @@
 
 (defun point-init (p x y)
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[p]{a @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point-t} instance}
   @argument[x]{a number coerced to a single float for the x coordinate}
   @argument[y]{a number coerced to a single float for the y coordinate}
-  @return{The initialized @symbol{graphene:point-t} instance.}
+  @return{The initialized @sym{graphene:point-t} instance.}
   @begin{short}
     Initializes the point to the given @arg{x} and @arg{y} coordinates.
   @end{short}
@@ -398,10 +400,10 @@
 (cffi:defcfun ("graphene_point_init_from_point" point-init-from-point)
     (:pointer (:struct point-t))
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[p]{a @symbol{graphene:point-t} instance}
-  @argument[src]{a @symbol{graphene:point-t} instance to use}
-  @return{The initialized @symbol{graphene:point-t} instance.}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point-t} instance}
+  @argument[src]{a @sym{graphene:point-t} instance to use}
+  @return{The initialized @sym{graphene:point-t} instance.}
   @short{Initializes the point using the coordinates of @arg{src}.}
   @see-symbol{graphene:point-t}"
   (p (:pointer (:struct point-t)))
@@ -416,10 +418,10 @@
 (cffi:defcfun ("graphene_point_init_from_vec2" point-init-from-vec2)
    (:pointer (:struct point-t))
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[p]{a @symbol{graphene:point-t} instance}
-  @argument[v]{a @symbol{graphene:vec2-t} instance to use}
-  @return{The initialized @symbol{graphene:point-t} instance.}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point-t} instance}
+  @argument[v]{a @sym{graphene:vec2-t} instance to use}
+  @return{The initialized @sym{graphene:point-t} instance.}
   @short{Initializes the point using the components of the given vector.}
   @see-symbol{graphene:point-t}
   @see-symbol{graphene:vec2-t}"
@@ -434,11 +436,11 @@
 
 (defun point-to-vec2 (p v)
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[p]{a @symbol{graphene:point-t} instance}
-  @argument[v]{a @symbol{graphene:vec2-t} instance}
+ "@version{2025-08-09}
+  @argument[p]{a @sym{graphene:point-t} instance}
+  @argument[v]{a @sym{graphene:vec2-t} instance}
   @begin{return}
-    The @symbol{graphene:vec2-t} instance with the coordinates of the point.
+    The @sym{graphene:vec2-t} instance for the coordinates of the point.
   @end{return}
   @short{Stores the coordinates of the given point into a vector.}
   @begin[Examples]{dictionary}
@@ -465,9 +467,9 @@
 
 (cffi:defcfun ("graphene_point_equal" point-equal) :bool
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[a]{a @symbol{graphene:point-t} instance}
-  @argument[b]{a @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point-t} instance}
+  @argument[b]{a @sym{graphene:point-t} instance}
   @begin{return}
     @em{True}, if the points have the same coordinates, otherwise @em{false}.
   @end{return}
@@ -490,10 +492,10 @@
 
 (defun point-near (a b epsilon)
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[a]{a @symbol{graphene:point-t} instance}
-  @argument[b]{a @symbol{graphene:point-t} instance}
-  @argument[epsilon]{a number coerced to a single float with the threshold
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point-t} instance}
+  @argument[b]{a @sym{graphene:point-t} instance}
+  @argument[epsilon]{a number coerced to a single float for the threshold
     between the two points}
   @begin{return}
     @em{True}, if the distance between the points is within @arg{epsilon}.
@@ -524,10 +526,10 @@
 
 (defun point-distance (a b)
  #+liber-documentation
- "@version{2025-4-1}
+ "@version{2025-08-09}
   @syntax{(graphene:point-distance a b) => dist, dx, dy}
-  @argument[a]{a @symbol{graphene:point-t} instance}
-  @argument[b]{a @symbol{graphene:point-t} instance}
+  @argument[a]{a @sym{graphene:point-t} instance}
+  @argument[b]{a @sym{graphene:point-t} instance}
   @argument[dist]{a single float for the distance between the two points}
   @argument[dx]{a single float for the distance component of the X axis}
   @argument[dy]{a single float for the distance component of the Y axis}
@@ -555,14 +557,14 @@
 
 (defun point-interpolate (a b factor result)
  #+liber-documentation
- "@version{2025-4-1}
-  @argument[a]{a @symbol{graphene:point-t} instance}
-  @argument[b]{a @symbol{graphene:point-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:point-t} instance}
+  @argument[b]{a @sym{graphene:point-t} instance}
   @argument[factor]{a number coerced to a double float for the linear
     interpolation factor}
-  @argument[result]{a @symbol{graphene:point-t} instance for the interpolated
+  @argument[result]{a @sym{graphene:point-t} instance for the interpolated
     point}
-  @return{The @symbol{graphene:point-t} instance with the interpolated point.}
+  @return{The @sym{graphene:point-t} instance for the interpolated point.}
   @begin{short}
     Linearly interpolates the coordinates of @arg{a} and @arg{b} using the
     given @arg{factor}.

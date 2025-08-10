@@ -77,21 +77,19 @@
 
 (defmacro with-box ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-09}
   @syntax{(graphene:with-box (box) body) => result}
   @syntax{(graphene:with-box (box box1) body) => result}
   @syntax{(graphene:with-box (box pmin pmax) body) => result}
   @syntax{(graphene:with-box (box (vmin graphene:vec3-t) vmax) body) => result}
-  @argument[box]{a @symbol{graphene:box-t} instance to create and initialize}
-  @argument[box1]{a @symbol{graphene:box-t} instance to use for initialization}
-  @argument[pmin]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[pmax]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[vmin]{a @symbol{graphene:vec3-t} instance to use for initialization}
-  @argument[vmax]{a @symbol{graphene:vec3-t} instance to use for initialization}
+  @argument[box]{a @sym{graphene:box-t} instance to create and initialize}
+  @argument[box1]{a @sym{graphene:box-t} instance to use for initialization}
+  @argument[pmin]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[pmax]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[vmin]{a @sym{graphene:vec3-t} instance to use for initialization}
+  @argument[vmax]{a @sym{graphene:vec3-t} instance to use for initialization}
   @begin{short}
-    The @fun{graphene:with-box} macro allocates a new @symbol{graphene:box-t}
+    The @fun{graphene:with-box} macro allocates a new @sym{graphene:box-t}
     instance, initializes the box with the given values and executes the body
     that uses the box.
   @end{short}
@@ -173,9 +171,9 @@
 
 (defmacro with-boxes (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @syntax{(graphene:with-boxes (box1 box2 ... boxn) body) => result}
-  @argument[box1 ... boxn]{newly created @symbol{graphene:box-t} instances}
+  @argument[box1 ... boxn]{newly created @sym{graphene:box-t} instances}
   @argument[body]{a body that uses the bindings @arg{box1 ... boxn}}
   @begin{short}
     The @fun{graphene:with-boxes} macro creates new variable bindings and
@@ -207,12 +205,12 @@
 (setf (liber:alias-for-symbol 'box-t)
       "CStruct"
       (liber:symbol-documentation 'box-t)
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @begin{declaration}
 (cffi:defcstruct box-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:box-t} structure provides a representation of an axis
+    The @sym{graphene:box-t} structure provides a representation of an axis
     aligned minimum bounding box using the coordinates of its minimum and
     maximum vertices.
   @end{short}")
@@ -225,10 +223,10 @@
 
 (cffi:defcfun ("graphene_box_alloc" box-alloc) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The newly allocated @sym{graphene:box-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:box-t} instance.
+    Allocates a new @sym{graphene:box-t} instance.
   @end{short}
   The contents of the returned instance are undefined. Use the
   @fun{graphene:box-free} function to free the resources allocated by this
@@ -244,8 +242,8 @@
 
 (cffi:defcfun ("graphene_box_free" box-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:box-alloc} function.
   @end{short}
@@ -261,15 +259,15 @@
 
 (cffi:defcfun ("graphene_box_init" box-init) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to initialize}
-  @argument[pmin]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the minimum vertex}
-  @argument[pmax]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the maximum vertex}
-  @return{The initialized @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to initialize}
+  @argument[pmin]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the minimum vertex}
+  @argument[pmax]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the maximum vertex}
+  @return{The initialized @sym{graphene:box-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:box-t} instance with two vertices.
+    Initializes the given @sym{graphene:box-t} instance with two vertices.
   @end{short}
   @see-symbol{graphene:box-t}
   @see-symbol{graphene:point3d-t}"
@@ -286,13 +284,13 @@
 (cffi:defcfun ("graphene_box_init_from_box" box-init-from-box)
     (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:box-t} instance}
-  @return{The initialized @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to initialize}
+  @argument[source]{a @sym{graphene:box-t} instance}
+  @return{The initialized @sym{graphene:box-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:box-t} instance with the vertices of
-    another @symbol{graphene:box-t} instance.
+    Initializes the given @sym{graphene:box-t} instance with the vertices of
+    another @sym{graphene:box-t} instance.
   @end{short}
   @see-symbol{graphene:box-t}"
   (box (:pointer (:struct box-t)))
@@ -311,15 +309,15 @@
 (cffi:defcfun ("graphene_box_init_from_vec3" box-init-from-vec3)
     (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to initialize}
-  @argument[vmin]{a @symbol{graphene:vec3-t} instance for the coordinates of
-    the minimum vertex}
-  @argument[vmax]{a @symbol{graphene:vec3-t} instance for the coordinates of
-    the maximum vertex}
-  @return{The initialized @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to initialize}
+  @argument[vmin]{a @sym{graphene:vec3-t} instance for the coordinates of the
+    minimum vertex}
+  @argument[vmax]{a @sym{graphene:vec3-t} instance for the coordinates of the
+    maximum vertex}
+  @return{The initialized @sym{graphene:box-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:box-t} instance with two vertices.
+    Initializes the given @sym{graphene:box-t} instance with two vertices.
   @end{short}
   @see-symbol{graphene:box-t}
   @see-symbol{graphene:vec3-t}"
@@ -339,9 +337,9 @@
 
 (cffi:defcfun ("graphene_box_equal" box-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:box-t} instance}
-  @argument[b]{a @symbol{graphene:box-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:box-t} instance}
+  @argument[b]{a @sym{graphene:box-t} instance}
   @return{@em{True} if the boxes are equal, otherwise @em{false}}
   @begin{short}
     Checks whether the two given boxes are equal.
@@ -358,12 +356,12 @@
 
 (defun box-expand (box point result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to expand}
-  @argument[point]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the point to include}
-  @argument[result]{a @symbol{graphene:box-t} instance for the result}
-  @return{The @symbol{graphene:box-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to expand}
+  @argument[point]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the point to include}
+  @argument[result]{a @sym{graphene:box-t} instance for the result}
+  @return{The @sym{graphene:box-t} instance for the result.}
   @begin{short}
     Expands the dimensions of @arg{box} to include the coordinates at
     @arg{point}.
@@ -385,11 +383,11 @@
 
 (defun box-expand-scalar (box scalar result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to expand}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to expand}
   @argument[scalar]{a number coerced to a single float for the scalar value}
-  @argument[result]{a @symbol{graphene:box-t} instance for the result}
-  @return{The @symbol{graphene:box-t} instance with the result.}
+  @argument[result]{a @sym{graphene:box-t} instance for the result}
+  @return{The @sym{graphene:box-t} instance for the result.}
   @begin{short}
     Expands the dimensions of @arg{box} by the given scalar value.
   @end{short}
@@ -411,12 +409,12 @@
 
 (defun box-expand-vec3 (box vector result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance to expand}
-  @argument[vector]{a @symbol{graphene:vec3-t} instance for the coordinates of
-    the vector to include}
-  @argument[result]{a @symbol{graphene:box-t} instance for the result}
-  @return{The @symbol{graphene:box-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance to expand}
+  @argument[vector]{a @sym{graphene:vec3-t} instance for the coordinates of the
+    vector to include}
+  @argument[result]{a @sym{graphene:box-t} instance for the result}
+  @return{The @sym{graphene:box-t} instance for the result.}
   @begin{short}
     Expands the dimensions of @arg{box} to include the coordinates of the
     given vector.
@@ -438,10 +436,10 @@
 
 (defun box-min (box pmin)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[pmin]{a @symbol{graphene:point3d-t} instance for the minimum point}
-  @return{The @symbol{graphene:point3d-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[pmin]{a @sym{graphene:point3d-t} instance for the minimum point}
+  @return{The @sym{graphene:point3d-t} instance for the result.}
   @begin{short}
     Retrieves the coordinates of the minimum point of the given box.
   @end{short}
@@ -461,10 +459,10 @@
 
 (defun box-max (box pmax)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[pmax]{a @symbol{graphene:point3d-t} instance for the maximum point}
-  @return{The @symbol{graphene:point3d-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[pmax]{a @sym{graphene:point3d-t} instance for the maximum point}
+  @return{The @sym{graphene:point3d-t} instance for the result.}
   @begin{short}
     Retrieves the coordinates of the maximum point of the given box.
   @end{short}
@@ -484,11 +482,11 @@
 
 (defun box-center (box center)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[center]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the center}
-  @return{The @symbol{graphene:point3d-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[center]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the center}
+  @return{The @sym{graphene:point3d-t} instance for the result.}
   @begin{short}
     Retrieves the coordinates of the center of the box.
   @end{short}
@@ -508,9 +506,9 @@
 
 (cffi:defcfun ("graphene_box_get_depth" box-depth) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @return{The single float with the depth of the box.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @return{The single float for the depth of the box.}
   @begin{short}
     Retrieves the size of the box on the Z axis.
   @end{short}
@@ -525,9 +523,9 @@
 
 (cffi:defcfun ("graphene_box_get_height" box-height) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @return{The single float with the height of the box.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @return{The single float for the height of the box.}
   @begin{short}
     Retrieves the size of the box on the Y axis.
   @end{short}
@@ -542,9 +540,9 @@
 
 (cffi:defcfun ("graphene_box_get_width" box-width) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @return{The single float with the width of the box.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @return{The single float for the width of the box.}
   @begin{short}
     Retrieves the size of the box on the X axis.
   @end{short}
@@ -559,10 +557,10 @@
 
 (defun box-size (box size)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[size]{a @symbol{graphene:vec3-t} instance for the size}
-  @return{The @symbol{graphene:vec3-t} instance with the size.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[size]{a @sym{graphene:vec3-t} instance for the size}
+  @return{The @sym{graphene:vec3-t} instance for the size.}
   @begin{short}
     Retrieves the size of the box on all three axes, and stores it into the
     given size vector.
@@ -583,11 +581,10 @@
 
 (defun box-bounding-sphere (box sphere)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance for the bounding
-    sphere}
-  @return{The @symbol{graphene:sphere-t} instance with the bounding sphere.}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance for the bounding sphere}
+  @return{The @sym{graphene:sphere-t} instance for the bounding sphere.}
   @begin{short}
     Computes the bounding sphere capable of containing the given box.
   @end{short}
@@ -607,11 +604,11 @@
 
 (defun box-vertices (box vertices)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[vertices]{a list of eigth @symbol{graphene:vec3-t} instances}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[vertices]{a list of eigth @sym{graphene:vec3-t} instances}
   @begin{return}
-    The list of eight @symbol{graphene:vec3-t} instances with the vertices.
+    The list of eight @sym{graphene:vec3-t} instances for the vertices.
   @end{return}
   @begin{short}
     Computes the vertices of the given box.
@@ -658,11 +655,11 @@
 
 (defun box-union (a b result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:box-t} instance}
-  @argument[b]{a @symbol{graphene:box-t} instance}
-  @argument[result]{a @symbol{graphene:box-t} instance for the result}
-  @return{The @symbol{graphene:box-t} instance with the result.}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:box-t} instance}
+  @argument[b]{a @sym{graphene:box-t} instance}
+  @argument[result]{a @sym{graphene:box-t} instance for the result}
+  @return{The @sym{graphene:box-t} instance for the result.}
   @begin{short}
     Unions the two given boxes.
   @end{short}
@@ -685,11 +682,11 @@
 
 (defun box-intersection (a b result)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-09}
   @syntax{(graphene:box-intersection a b result) => result, success}
-  @argument[a]{a @symbol{graphene:box-t} instance}
-  @argument[b]{a @symbol{graphene:box-t} instance}
-  @argument[result]{a @symbol{graphene:box-t} instance for the result}
+  @argument[a]{a @sym{graphene:box-t} instance}
+  @argument[b]{a @sym{graphene:box-t} instance}
+  @argument[result]{a @sym{graphene:box-t} instance for the result}
   @argument[success]{@em{true} if the two boxes intersect}
   @begin{short}
     Intersects the two given boxes.
@@ -713,9 +710,9 @@
 
 (cffi:defcfun ("graphene_box_contains_box" box-contains-box) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:box-t} instance}
-  @argument[b]{a @symbol{graphene:box-t} instance}
+ "@version{2025-08-09}
+  @argument[a]{a @sym{graphene:box-t} instance}
+  @argument[b]{a @sym{graphene:box-t} instance}
   @return{@em{True} if @arg{b} is contained in @arg{a}.}
   @begin{short}
     Checks whether the the box @arg{a} contains the given box @arg{b}.
@@ -732,10 +729,10 @@
 
 (cffi:defcfun ("graphene_box_contains_point" box-contains-point) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance for the coordinates
-    to check}
+ "@version{2025-08-09}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance for the coordinates to
+    check}
   @return{@em{True} if the point is contained in the box.}
   @begin{short}
     Checks whether the box contains the given point.
@@ -753,8 +750,8 @@
 
 (cffi:defcfun ("graphene_box_zero" box-zero) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a box with both the minimum and maximum vertices set at (0, 0, 0).
   @end{short}
@@ -769,8 +766,8 @@
 
 (cffi:defcfun ("graphene_box_one" box-one) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a box with both the minimum and maximum vertices set at (1, 1, 1).
   @end{short}
@@ -786,8 +783,8 @@
 (cffi:defcfun ("graphene_box_minus_one" box-minus-one)
     (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a box with the minimum vertex set at (-1, -1, -1) and the maximum
     vertex set at (0, 0, 0).
@@ -804,8 +801,8 @@
 (cffi:defcfun ("graphene_box_one_minus_one" box-one-minus-one)
     (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a box the minimum vertex set at (-1, -1, -1) and the maximum
     vertex set at (1, 1, 1).
@@ -821,8 +818,8 @@
 
 (cffi:defcfun ("graphene_box_empty" box-empty) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a degenerate box that can only be expanded.
   @end{short}
@@ -837,8 +834,8 @@
 
 (cffi:defcfun ("graphene_box_infinite" box-infinite) (:pointer (:struct box-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The @symbol{graphene:box-t} instance.}
+ "@version{2025-08-09}
+  @return{The @sym{graphene:box-t} instance.}
   @begin{short}
     Returns a degenerate box that cannot be expanded.
   @end{short}

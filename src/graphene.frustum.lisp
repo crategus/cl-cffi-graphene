@@ -53,23 +53,23 @@
 
 (defmacro with-frustum ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-10}
   @syntax{(graphene:with-frustum (frustum) body) => result}
   @syntax{(graphene:with-frustum (frustum frustum1) body) => result}
   @syntax{(graphene:with-frustum (frustum (matrix graphene:matrix-t)) body)
     => result}
   @syntax{(graphene:with-frustum (frustum plane0 ... plane5) body) => result}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance to create and
+  @argument[frustum]{a @sym{graphene:frustum-t} instance to create and
     initialize}
-  @argument[frustum1]{a @symbol{graphene:frustum-t} instance to use for
+  @argument[frustum1]{a @sym{graphene:frustum-t} instance to use for
     initialization}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance to use for
+  @argument[matrix]{a @sym{graphene:matrix-t} instance to use for
     initialization}
-  @argument[plane0 ... plane5]{six @symbol{graphene:plane-t} instances to use
-    for initialization}
+  @argument[plane0 ... plane5]{six @sym{graphene:plane-t} instances to use for
+    initialization}
   @begin{short}
     The @fun{graphene:with-frustum} macro allocates a new
-    @symbol{graphene:frustum-t} instance, initializes the frustum with the given
+    @sym{graphene:frustum-t} instance, initializes the frustum with the given
     values and executes the body that uses the frustum.
   @end{short}
   After execution of the body the allocated memory for the frustum is released.
@@ -135,9 +135,9 @@
 
 (defmacro with-frustums (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-frustums (frustum1 ... frustumn) body) => result}
-  @argument[frustum1 ... frustumn]{newly created @symbol{graphene:frustum-t}
+  @argument[frustum1 ... frustumn]{newly created @sym{graphene:frustum-t}
     instances}
   @argument[body]{a body that uses the bindings @arg{frustum1 ... frustumn}}
   @begin{short}
@@ -170,12 +170,12 @@
 (setf (liber:alias-for-symbol 'frustum-t)
       "CStruct"
       (liber:symbol-documentation 'frustum-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct frustum-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:frustum-t} structure represents a volume of space
+    The @sym{graphene:frustum-t} structure represents a volume of space
     delimited by planes.
   @end{short}
   It is usually employed to represent the field of view of a camera, and can be
@@ -183,7 +183,7 @@
   remove invisible objects from the render process.
 
   Use the @fun{graphene:with-frustum} and @fun{graphene:with-frustums} macros
-  to create and initalize @symbol{graphene:frustum-t} instances.
+  to create and initalize @sym{graphene:frustum-t} instances.
   @see-function{graphene:with-frustum}
   @see-function{graphene:with-frustums}")
 
@@ -196,10 +196,10 @@
 (cffi:defcfun ("graphene_frustum_alloc" frustum-alloc)
     (:pointer (:struct frustum-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:frustum-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:frustum-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:frustum-t} instance.
+    Allocates a new @sym{graphene:frustum-t} instance.
   @end{short}
   The contents of the returned structure are undefined. Use the
   @fun{graphene:frustum-free} function to free the resources allocated by this
@@ -215,8 +215,8 @@
 
 (cffi:defcfun ("graphene_frustum_free" frustum-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:frustum-alloc} function.
   @end{short}
@@ -233,14 +233,14 @@
 (cffi:defcfun ("graphene_frustum_init" frustum-init)
     (:pointer (:struct frustum-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance to initialize}
-  @argument[p0 ... p5]{six @symbol{graphene:plane-t} instances for the clipping
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance to initialize}
+  @argument[p0 ... p5]{six @sym{graphene:plane-t} instances for the clipping
     planes}
-  @return{The initialized @symbol{graphene:frustum-t} instance.}
+  @return{The initialized @sym{graphene:frustum-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:frustum-t} instance using the
-    provided clipping planes.
+    Initializes the given @sym{graphene:frustum-t} instance using the provided
+    clipping planes.
   @end{short}
   @see-symbol{graphene:frustum-t}
   @see-symbol{graphene:plane-t}"
@@ -261,13 +261,13 @@
 (cffi:defcfun ("graphene_frustum_init_from_frustum" frustum-init-from-frustum)
     (:pointer (:struct frustum-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:frustum-t} instance}
-  @return{The initialized @symbol{graphene:frustum-t} instance.}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance to initialize}
+  @argument[source]{a @sym{graphene:frustum-t} instance}
+  @return{The initialized @sym{graphene:frustum-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:frustum-t} instance using the
-    clipping planes of another @symbol{graphene:frustum-t} instance.
+    Initializes the given @sym{graphene:frustum-t} instance using the clipping
+    planes of another @sym{graphene:frustum-t} instance.
   @end{short}
   @see-symbol{graphene:frustum-t}"
   (frustum (:pointer (:struct frustum-t)))
@@ -282,12 +282,12 @@
 (cffi:defcfun ("graphene_frustum_init_from_matrix" frustum-init-from-matrix)
     (:pointer (:struct frustum-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance to initialize}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @return{The initialized @symbol{graphene:frustum-t} instance.}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance to initialize}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @return{The initialized @sym{graphene:frustum-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:frustum-t} instance using the given
+    Initializes the given @sym{graphene:frustum-t} instance using the given
     matrix.
   @end{short}
   @see-symbol{graphene:frustum-t}
@@ -310,12 +310,12 @@
 
 (defun frustum-planes (frustum planes)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance}
-  @argument[planes]{a list with six @symbol{graphene:plane-t} instances}
-  @return{The list of six @symbol{graphene:plane-t} instances.}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance}
+  @argument[planes]{a list with six @sym{graphene:plane-t} instances}
+  @return{The list of six @sym{graphene:plane-t} instances.}
   @begin{short}
-    Retrieves the planes that define the given @symbol{graphene:frustum-t}
+    Retrieves the planes that define the given @sym{graphene:frustum-t}
     instance.
   @end{short}
   @see-symbol{graphene:frustum-t}
@@ -336,9 +336,9 @@
 
 (cffi:defcfun ("graphene_frustum_contains_point" frustum-contains-point) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
   @return{@em{True} if @arg{point} is inside @arg{frustum}.}
   @begin{short}
     Checks whether a point is inside the volume defined by the given frustum.
@@ -357,9 +357,9 @@
 (cffi:defcfun ("graphene_frustum_intersects_sphere" frustum-intersects-sphere)
     :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
   @return{@em{True} if @arg{shpere} intersects @arg{frustum}.}
   @begin{short}
     Checks whether the given sphere intersects a plane of the frustum.
@@ -377,9 +377,9 @@
 
 (cffi:defcfun ("graphene_frustum_intersects_box" frustum-intersects-box) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[frustum]{a @symbol{graphene:frustum-t} instance}
-  @argument[box]{a @symbol{graphene:box-t} instance}
+ "@version{2025-08-10}
+  @argument[frustum]{a @sym{graphene:frustum-t} instance}
+  @argument[box]{a @sym{graphene:box-t} instance}
   @return{@em{True} if @arg{box} intersects @arg{frustum}.}
   @begin{short}
     Checks whether the given box intersects a plane of the frustum.
@@ -397,9 +397,9 @@
 
 (cffi:defcfun ("graphene_frustum_equal" frustum-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:frustum-t} instance}
-  @argument[b]{a @symbol{graphene:frustum-t} instance}
+ "@version{2025-08-10}
+  @argument[a]{a @sym{graphene:frustum-t} instance}
+  @argument[b]{a @sym{graphene:frustum-t} instance}
   @return{@em{True} if the given frustums are equal.}
   @begin{short}
     Checks whether the given frustums are equal.

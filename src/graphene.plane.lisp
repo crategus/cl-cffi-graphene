@@ -57,7 +57,7 @@
 
 (defmacro with-plane ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-plane (plane) body) => result}
   @syntax{(graphene:with-plane (plane plane1) body) => result}
   @syntax{(graphene:with-plane (plane (v graphene:vec4-t) body) => result}
@@ -65,21 +65,17 @@
   @syntax{(graphene:with-plane (plane normal (point graphene:point3d-t)) body)
     => result}
   @syntax{(graphene:with-plane (plane a b c) body) => result}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to create and
-    initialize}
-  @argument[plane1]{a @symbol{graphene:plane-t} instance to use for
-    initialization}
-  @argument[v]{a @symbol{graphene:vec4-t} instance to use for initialization}
-  @argument[normal]{a @symbol{graphene:vec3-t} instance to use for
-    initialization}
-  @argument[point]{a @symbol{graphene:point3d-t} instance to use for
-    initialization}
-  @argument[a, b, c]{a @symbol{graphene:point3d-t} instance}
+  @argument[plane]{a @sym{graphene:plane-t} instance to create and initialize}
+  @argument[plane1]{a @sym{graphene:plane-t} instance to use for initialization}
+  @argument[v]{a @sym{graphene:vec4-t} instance to use for initialization}
+  @argument[normal]{a @sym{graphene:vec3-t} instance to use for initialization}
+  @argument[point]{a @sym{graphene:point3d-t} instance to use for initialization}
+  @argument[a, b, c]{a @sym{graphene:point3d-t} instance}
   @argument[constant]{a single float}
   @begin{short}
-    The @fun{graphene:with-plane} macro allocates a new
-    @symbol{graphene:plane-t} instance, initializes the box with the given
-    values and executes the body that uses the box.
+    The @fun{graphene:with-plane} macro allocates a new @sym{graphene:plane-t}
+    instance, initializes the box with the given values and executes the body
+    that uses the box.
   @end{short}
   After execution of the body the allocated memory for the plane is released.
   @begin[Notes]{dictionary}
@@ -159,10 +155,9 @@
 
 (defmacro with-planes (vars &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-planes (plane1 ... planen) body) => result}
-  @argument[plane1 ... planen]{newly created @symbol{graphene:plane-t}
-    instances}
+  @argument[plane1 ... planen]{newly created @sym{graphene:plane-t} instances}
   @argument[body]{a body that uses the bindings @arg{plane1 ... planen}}
   @begin{short}
     The @fun{graphene:with-planes} macro creates new variable bindings and
@@ -199,14 +194,14 @@
 (setf (liber:alias-for-symbol 'plane-t)
       "CStruct"
       (liber:symbol-documentation 'plane-t)
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct plane-t
   (normal :float :count 4)
   (constant :float :count 4))
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:plane-t} structure is a structure representing a plane
+    The @sym{graphene:plane-t} structure is a structure representing a plane
     that extends infinitely in 3D space.
   @end{short}
   The plane is described using the Hessian normal form of a unit length normal
@@ -221,10 +216,10 @@
 
 (cffi:defcfun ("graphene_plane_alloc" plane-alloc) (:pointer (:struct plane-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @return{The newly allocated @symbol{graphene:plane-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:plane-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:plane-t} instance.
+    Allocates a new @sym{graphene:plane-t} instance.
   @end{short}
   The contents of the returned instance are undefined. Use the
   @fun{graphene:plane-free} function to free the resources allocated by this
@@ -240,8 +235,8 @@
 
 (cffi:defcfun ("graphene_plane_free" plane-free) :void
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
+ "@version{2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:plane-alloc} function.
   @end{short}
@@ -257,15 +252,15 @@
 
 (defun plane-init (plane normal constant)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[normal]{a @symbol{graphene:vec3-t} instance for a unit length
-    normal vector defining the plane pointing towards the origin, if unset,
-    the X axis is used by default}
+ "@version{2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[normal]{a @sym{graphene:vec3-t} instance for a unit length normal
+    vector defining the plane pointing towards the origin, if unset, the X axis
+    is used by default}
   @argument[constant]{a number coerced to a single float for the distance from
     the origin to the plane along the normal vector, the sign determines the
     half-space occupied by the plane}
-  @return{The initialized @symbol{graphene:plane-t} instance.}
+  @return{The initialized @sym{graphene:plane-t} instance.}
   @begin{short}
     Initializes the given plane using the given normal vector and constant
     value.
@@ -288,12 +283,12 @@
 (cffi:defcfun ("graphene_plane_init_from_vec4" plane-init-from-vec4)
     (:pointer (:struct plane-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[vector]{a @symbol{graphene:vec4-t} instance for the vector
-    containing the normal vector in its first three components, and the
-    distance in its fourth component}
-  @return{The initialized @symbol{graphene:plane-t} instance.}
+ "@version{2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[vector]{a @sym{graphene:vec4-t} instance for the vector containing
+    the normal vector in its first three components, and the distance in its
+    fourth component}
+  @return{The initialized @sym{graphene:plane-t} instance.}
   @begin{short}
     Initializes the given plane using the components of the given vector.
   @end{short}
@@ -311,10 +306,10 @@
 (cffi:defcfun ("graphene_plane_init_from_plane" plane-init-from-plane)
     (:pointer (:struct plane-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:plane-t} instance}
-  @return{The initialized @symbol{graphene:plane-t} instance.}
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[source]{a @sym{graphene:plane-t} instance}
+  @return{The initialized @sym{graphene:plane-t} instance.}
   @begin{short}
     Initializes the given plane using the normal vector and constant of
     another plane.
@@ -332,12 +327,12 @@
 (cffi:defcfun ("graphene_plane_init_from_point" plane-init-from-point)
     (:pointer (:struct plane-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[normal]{a @symbol{graphene:vec3-t} instance for the normal vector
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[normal]{a @sym{graphene:vec3-t} instance for the normal vector
     defining the plane pointing towards the origin}
-  @argument[point]{a @symbol{point3d-t} instance}
-  @return{The initialized @symbol{graphene:plane-t} instance.}
+  @argument[point]{a @sym{point3d-t} instance}
+  @return{The initialized @sym{graphene:plane-t} instance.}
   @begin{short}
     Initializes the given plane using the given normal vector and an arbitrary
     co-planar point.
@@ -358,12 +353,12 @@
 (cffi:defcfun ("graphene_plane_init_from_points" plane-init-from-points)
     (:pointer (:struct plane-t))
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[a]{a @symbol{graphene:point3d-t} instance}
-  @argument[b]{a @symbol{graphene:point3d-t} instance}
-  @argument[c]{a @symbol{graphene:point3d-t} instance}
-  @return{The initialized @symbol{graphene:plane-t} instance.}
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[a]{a @sym{graphene:point3d-t} instance}
+  @argument[b]{a @sym{graphene:point3d-t} instance}
+  @argument[c]{a @sym{graphene:point3d-t} instance}
+  @return{The initialized @sym{graphene:plane-t} instance.}
   @begin{short}
     Initializes the given plane using the 3 provided co-planar points.
   @end{short}
@@ -384,10 +379,10 @@
 
 (defun plane-normalize (plane result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[result]{a @symbol{graphene:plane-t} instance for the result}
-  @return{The normalized @symbol{graphene:plane-t} instance.}
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[result]{a @sym{graphene:plane-t} instance for the result}
+  @return{The normalized @sym{graphene:plane-t} instance.}
   @begin{short}
     Normalizes the vector of the given plane, and adjusts the constant
     accordingly.
@@ -407,10 +402,10 @@
 
 (defun plane-negate (plane result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance to initialize}
-  @argument[result]{a @symbol{graphene:plane-t} instance for the result}
-  @return{The normalized @symbol{graphene:plane-t} instance.}
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance to initialize}
+  @argument[result]{a @sym{graphene:plane-t} instance for the result}
+  @return{The normalized @sym{graphene:plane-t} instance.}
   @begin{short}
     Negates the normal vector and constant of the plane, effectively mirroring
     the plane across the origin.
@@ -430,9 +425,9 @@
 
 (cffi:defcfun ("graphene_plane_equal" plane-equal) :bool
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:plane-t} instance}
-  @argument[b]{a @symbol{graphene:plane-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:plane-t} instance}
+  @argument[b]{a @sym{graphene:plane-t} instance}
   @return{@em{True} if the given planes are equal.}
   @short{Checks whether the two given planes are equal.}
   @see-symbol{graphene:plane-t}"
@@ -447,10 +442,10 @@
 
 (cffi:defcfun ("graphene_plane_distance" plane-distance) :float
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @return{The single float with the distance of the given point from the plane.}
+ "@version{#2025-08-09}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @return{The single float for the distance of the given point from the plane.}
   @short{Computes the distance of the point from the plane.}
   @see-symbol{graphene:plane-t}
   @see-symbol{graphene:point3d-t}"
@@ -465,12 +460,12 @@
 
 (defun plane-transform (plane matrix normal result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
-  @argument[matrix]{a @symbol{graphene:matrix-t} instance}
-  @argument[normal]{a @symbol{graphene:matrix-t} instance}
-  @argument[result]{a @symbol{graphene:plane-t} instance}
-  @return{The transformed @symbol{graphene:plane-t} instance.}
+ "@version{#2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
+  @argument[matrix]{a @sym{graphene:matrix-t} instance}
+  @argument[normal]{a @sym{graphene:matrix-t} instance}
+  @argument[result]{a @sym{graphene:plane-t} instance}
+  @return{The transformed @sym{graphene:plane-t} instance.}
   @begin{short}
     Transforms a plane using the given matrix and normal matrix.
   @end{short}
@@ -497,10 +492,10 @@
 
 (defun plane-normal (plane normal)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
-  @argument[normal]{a @symbol{graphene:vec3-t} instance for the normal vector}
-  @return{The @symbol{graphene:vec3-t} instance with the normal vector.}
+ "@version{2025-08-10}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
+  @argument[normal]{a @sym{graphene:vec3-t} instance for the normal vector}
+  @return{The @sym{graphene:vec3-t} instance for the normal vector.}
   @begin{short}
     Retrieves the normal vector pointing towards the origin of the given plane.
   @end{short}
@@ -520,9 +515,9 @@
 
 (cffi:defcfun ("graphene_plane_get_constant" plane-constant) :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
-  @return{The single float with the constant value of the plane.}
+ "@version{2025-08-09}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
+  @return{The single float for the constant value of the plane.}
   @begin{short}
     Retrieves the distance along the normal vector of the given plane from the
     origin.

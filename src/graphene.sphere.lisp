@@ -56,21 +56,20 @@
 
 (defmacro with-sphere ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-05-09}
+ "@version{2025-08-10}
   @syntax{(graphene:with-sphere (sphere) body) => result}
   @syntax{(graphene:with-sphere (sphere sphere1) body) => result}
   @syntax{(graphene:with-sphere (sphere center radius) body) => result}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance to create and
-    initialize}
-  @argument[sphere1]{a @symbol{graphene:sphere-t} instance to use for
+  @argument[sphere]{a @sym{graphene:sphere-t} instance to create and initialize}
+  @argument[sphere1]{a @sym{graphene:sphere-t} instance to use for
     initialization}
-  @argument[center]{a @symbol{graphene:point3d-t} instance to use for
+  @argument[center]{a @sym{graphene:point3d-t} instance to use for
     initialization}
   @argument[radius]{a single float for the radius of the sphere}
   @begin{short}
-    The @fun{graphene:with-sphere} macro allocates a new
-    @symbol{graphene:sphere-t} instance, initializes the sphere with the given
-    values and executes the body that uses the sphere.
+    The @fun{graphene:with-sphere} macro allocates a new @sym{graphene:sphere-t}
+    instance, initializes the sphere with the given values and executes the body
+    that uses the sphere.
   @end{short}
   After execution of the body the allocated memory for the sphere is released.
 
@@ -138,9 +137,9 @@
 
 (defmacro with-spheres (vars &body body)
  #+liber-documentation
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @syntax{(graphene:with-spheres (sphere1 sphere2 ... spheren) body) => result}
-  @argument[sphere1 ... spheren]{newly created @symbol{graphene:sphere-t}
+  @argument[sphere1 ... spheren]{newly created @sym{graphene:sphere-t}
     instances}
   @argument[body]{a body that uses the bindings @arg{sphere1 ... spheren}}
   @begin{short}
@@ -173,13 +172,13 @@
 (setf (liber:alias-for-symbol 'sphere-t)
       "CStruct"
       (liber:symbol-documentation 'sphere-t)
- "@version{2025-4-5}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct sphere-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:sphere-t} structure provides a representation of a
-    sphere using its center and radius.
+    The @sym{graphene:sphere-t} structure provides a representation of a sphere
+    using its center and radius.
   @end{short}")
 
 (export 'sphere-t)
@@ -191,10 +190,10 @@
 (cffi:defcfun ("graphene_sphere_alloc" sphere-alloc)
     (:pointer (:struct sphere-t))
  #+liber-documentation
- "@version{2025-4-5}
-  @return{The newly allocated @symbol{graphene:sphere-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:sphere-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:sphere-t} instance.
+    Allocates a new @sym{graphene:sphere-t} instance.
   @end{short}
   The contents of the returned instance are undefined. Use the
   @fun{graphene:sphere-free} function to free the resources allocated by this
@@ -210,8 +209,8 @@
 
 (cffi:defcfun ("graphene_sphere_free" sphere-free) :void
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:sphere-alloc} function.
   @end{short}
@@ -227,16 +226,16 @@
 
 (defun sphere-init (sphere center radius)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance to initialize}
-  @argument[center]{a @symbol{graphene:point3d-t} instance for the coordinates
-    of the center of the sphere}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance to initialize}
+  @argument[center]{a @sym{graphene:point3d-t} instance for the coordinates of
+    the center of the sphere}
   @argument[radius]{a number coerced to a single float for the radius of the
     sphere}
-  @return{The initialized @symbol{graphene:sphere-t} instance.}
+  @return{The initialized @sym{graphene:sphere-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:sphere-t} instance with the given
-    center and radius.
+    Initializes the given @sym{graphene:sphere-t} instance with the given center
+    and radius.
   @end{short}
   @see-symbol{graphene:sphere-t}
   @see-symbol{graphene:point3d-t}"
@@ -261,12 +260,12 @@
 
 (defun sphere-init-from-points (sphere points center)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance to initialize}
-  @argument[points]{a list of @symbol{graphene:point3d-t} instances}
-  @argument[center]{a @symbol{graphne:point3d-t} instance for the center of
-    the sphere, or @code{nil}}
-  @return{The initialized @symbol{graphene:sphere-t} instance.}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance to initialize}
+  @argument[points]{a list of @sym{graphene:point3d-t} instances}
+  @argument[center]{a @sym{graphne:point3d-t} instance for the center of the
+    sphere, or @code{nil}}
+  @return{The initialized @sym{graphene:sphere-t} instance.}
   @begin{short}
     Initializes the given sphere using the given list of 3D coordinates so that
     the sphere includes them.
@@ -299,12 +298,12 @@
 
 (defun sphere-init-from-vectors (sphere vectors center)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance to initialize}
-  @argument[vectors]{a list of @symbol{graphene:vec3-t} instances}
-  @argument[center]{a @symbol{graphne:point3d-t} instance for the center of
-    the sphere, or @code{nil}}
-  @return{The initialized @symbol{graphene:sphere-t} instance.}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance to initialize}
+  @argument[vectors]{a list of @sym{graphene:vec3-t} instances}
+  @argument[center]{a @sym{graphne:point3d-t} instance for the center of the
+    sphere, or @code{nil}}
+  @return{The initialized @sym{graphene:sphere-t} instance.}
   @begin{short}
     Initializes the given sphere using the given list of 3D coordinates so that
     the sphere includes them.
@@ -331,10 +330,10 @@
 
 (defun sphere-init-from-sphere (sphere source)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:sphere-t} instance for initialization}
-  @return{The initialized @symbol{graphene:sphere-t} instance.}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance to initialize}
+  @argument[source]{a @sym{graphene:sphere-t} instance for initialization}
+  @return{The initialized @sym{graphene:sphere-t} instance.}
   @short{Initialize a sphere from another sphere.}
   @begin[Notes]{dictionary}
     This implementation is added to the Lisp library and not present in the
@@ -352,13 +351,12 @@
 
 (defun sphere-center (sphere center)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[center]{a @symbol{graphene:point3d-t} instance for the coordinates
+ "@version{2025-08-09}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[center]{a @sym{graphene:point3d-t} instance for the coordinates
     of the center}
   @begin{return}
-    The @symbol{graphene:point3d-t} instance with the coordinates of the
-    center.
+    The @sym{graphene:point3d-t} instance for the coordinates of the center.
   @end{return}
   @short{Retrieves the coordinates of the center of a sphere.}
   @see-symbol{graphene:sphere-t}
@@ -377,9 +375,9 @@
 
 (cffi:defcfun ("graphene_sphere_get_radius" sphere-radius) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @return{The single float with the radius.}
+ "@version{2025-08-09}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @return{The single float for the radius.}
   @short{Retrieves the radius of a sphere.}
   @see-symbol{graphene:sphere-t}"
   (sphere (:pointer (:struct sphere-t))))
@@ -396,10 +394,10 @@
 
 (defun sphere-bounding-box (sphere box)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[box]{a @symbol{graphene:box-t} instance for the bounding box}
-  @return{The @symbol{graphene:box-t} instance with the bounding box.}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[box]{a @sym{graphene:box-t} instance for the bounding box}
+  @return{The @sym{graphene:box-t} instance for the bounding box.}
   @short{Computes the bounding box capable of containing the given sphere.}
   @see-symbol{graphene:sphere-t}
   @see-symbol{graphene:box-t}"
@@ -414,8 +412,8 @@
 
 (cffi:defcfun ("graphene_sphere_is_empty" sphere-is-empty) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
   @return{@em{True} if the sphere is empty.}
   @short{Checks whether the sphere has a zero radius.}
   @see-symbol{graphene:sphere-t}"
@@ -429,10 +427,10 @@
 
 (cffi:defcfun ("graphene_sphere_distance" sphere-distance) :float
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @return{The single float with the distance of the point.}
+ "@version{2025-08-09}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @return{The single float for the distance of the point.}
   @begin{short}
     Computes the distance of the given point from the surface of a sphere.
   @end{short}
@@ -449,9 +447,9 @@
 
 (cffi:defcfun ("graphene_sphere_contains_point" sphere-contains-point) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
+ "@version{2025-08-10}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
   @return{@em{True} if the sphere contains the point.}
   @begin{short}
     Checks whether the given point is contained in the volume of a sphere.
@@ -474,13 +472,13 @@
 
 (defun sphere-translate (sphere point result)
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance for the deltas of
-    the translation}
-  @argument[result]{a @symbol{graphene:sphere-t} instance for the translated
+ "@version{2025-08-09}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance for the deltas of the
+    translation}
+  @argument[result]{a @sym{graphene:sphere-t} instance for the translated
     sphere}
-  @return{The @symbol{graphene:sphere-t} instance with the translated sphere.}
+  @return{The @sym{graphene:sphere-t} instance for the translated sphere.}
   @begin{short}
     Translates the center of the given sphere using the point coordinates as
     the delta of the translation.
@@ -498,9 +496,9 @@
 
 (cffi:defcfun ("graphene_sphere_equal" sphere-equal) :bool
  #+liber-documentation
- "@version{2025-4-5}
-  @argument[a]{a @symbol{graphene:sphere-t} instance}
-  @argument[b]{a @symbol{graphene:sphere-t} instance}
+ "@version{2025-08-10}
+  @argument[a]{a @sym{graphene:sphere-t} instance}
+  @argument[b]{a @sym{graphene:sphere-t} instance}
   @return{@em{True} if the spheres are equal.}
   @short{Checks whether two spheres are equal.}
   @see-symbol{graphene:sphere-t}"

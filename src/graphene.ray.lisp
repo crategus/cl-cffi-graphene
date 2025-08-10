@@ -62,20 +62,20 @@
 
 (defmacro with-ray ((var &rest args) &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-ray (ray) body) => result}
   @syntax{(graphene:with-ray (ray ray1) body) => result}
   @syntax{(graphene:with-ray (ray origin direction) body) => result}
   @syntax{(graphene:with-ray (ray (origin graphene:vec3-t) direction) body)
     => result}
-  @argument[ray]{a @symbol{graphene:ray-t} instance to create and initialize}
-  @argument[ray1]{a @symbol{graphene:ray-t} instance to use for initialization}
-  @argument[origin]{a @symbol{graphene:point3d-t} or a @symbol{graphene:vec3-t}
+  @argument[ray]{a @sym{graphene:ray-t} instance to create and initialize}
+  @argument[ray1]{a @sym{graphene:ray-t} instance to use for initialization}
+  @argument[origin]{a @sym{graphene:point3d-t} or a @sym{graphene:vec3-t}
     instance to use for initialization}
-  @argument[direction]{a @symbol{graphene:vec3-t} instance to use for
+  @argument[direction]{a @sym{graphene:vec3-t} instance to use for
     initialization}
   @begin{short}
-    The @fun{graphene:with-ray} macro allocates a new @symbol{graphene:ray-t}
+    The @fun{graphene:with-ray} macro allocates a new @sym{graphene:ray-t}
     instance, initializes the box with the given values and executes the body
     that uses the ray.
   @end{short}
@@ -147,9 +147,9 @@
 
 (defmacro with-rays (vars &body body)
  #+liber-documentation
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @syntax{(graphene:with-rays (ray1 ... rayn) body) => result}
-  @argument[ray1 ... rayn]{newly created @symbol{graphene:ray-t} instances}
+  @argument[ray1 ... rayn]{newly created @sym{graphene:ray-t} instances}
   @argument[body]{a body that uses the bindings @arg{ray1 ... rayn}}
   @begin{short}
     The @fun{graphene:with-rays} macro creates new variable bindings and
@@ -192,11 +192,11 @@
   :leave)
   @end{declaration}
   @begin{values}
-    @begin[code]{table}
+    @begin[code]{simple-table}
       @entry[:none]{No intersection.}
       @entry[:enter]{The ray is entering the intersected object.}
       @entry[:leave]{The ray is leaving the intersected object.}
-    @end{table}
+    @end{simple-table}
   @end{values}
   @short{The type of intersection.}
   @see-symbol{graphene:ray-t}")
@@ -213,18 +213,18 @@
 (setf (liber:alias-for-symbol 'ray-t)
       "CStruct"
       (liber:symbol-documentation 'ray-t)
- "@version{2025-4-7}
+ "@version{2025-08-10}
   @begin{declaration}
 (cffi:defcstruct ray-t)
   @end{declaration}
   @begin{short}
-    The @symbol{graphene:ray-t} structure is a structure representing a ray
-    emitted by an origin, identified by a point in 3D space, in a given
-    direction, identified by a vector with 3 components.
+    The @sym{graphene:ray-t} structure is a structure representing a ray emitted
+    by an origin, identified by a point in 3D space, in a given direction,
+    identified by a vector with 3 components.
   @end{short}
 
-  A common use of the @symbol{graphene:ray-t} implementation is ray-casting to
-  find which objects in a 3D scene are under the coordinates of the pointer.")
+  A common use of the @sym{graphene:ray-t} implementation is ray-casting to find
+  which objects in a 3D scene are under the coordinates of the pointer.")
 
 (export 'ray-t)
 
@@ -235,10 +235,10 @@
 (cffi:defcfun ("graphene_ray_alloc" ray-alloc)
     (:pointer (:struct ray-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @return{The newly allocated @symbol{graphene:ray-t} instance.}
+ "@version{2025-08-10}
+  @return{The newly allocated @sym{graphene:ray-t} instance.}
   @begin{short}
-    Allocates a new @symbol{graphene:ray-t} instance.
+    Allocates a new @sym{graphene:ray-t} instance.
   @end{short}
   The contents of the returned structure are undefined. Use the
   @fun{graphene:ray-free} function to free the resources allocated by this
@@ -254,8 +254,8 @@
 
 (cffi:defcfun ("graphene_ray_free" ray-free) :void
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
+ "@version{2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
   @begin{short}
     Frees the resources allocated by the @fun{graphene:ray-alloc} function.
   @end{short}
@@ -271,16 +271,16 @@
 
 (cffi:defcfun ("graphene_ray_init" ray-init) (:pointer (:struct ray-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance to be initialized}
-  @argument[origin]{a @symbol{graphene:point3d-t} instance for the origin of
-    the ray}
-  @argument[direction]{a @symbol{graphene:vec3-t} instance for the direction
+ "@version{2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance to be initialized}
+  @argument[origin]{a @sym{graphene:point3d-t} instance for the origin of the
+    ray}
+  @argument[direction]{a @sym{graphene:vec3-t} instance for the direction
     vector}
-  @return{The initialized @symbol{graphene:ray-t} instance.}
+  @return{The initialized @sym{graphene:ray-t} instance.}
   @begin{short}
-    Initializes the given @symbol{graphene:ray-t} instance using the given
-    origin and direction values.
+    Initializes the given @sym{graphene:ray-t} instance using the given origin
+    and direction values.
   @end{short}
   The direction vector is normalized.
   @see-symbol{graphene:ray-t}
@@ -299,10 +299,10 @@
 (cffi:defcfun ("graphene_ray_init_from_ray" ray-init-from-ray)
     (:pointer (:struct ray-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance to initialize}
-  @argument[source]{a @symbol{graphene:ray-t} instance}
-  @return{The initialized @symbol{graphene:ray-t} instance.}
+ "@version{2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance to initialize}
+  @argument[source]{a @sym{graphene:ray-t} instance}
+  @return{The initialized @sym{graphene:ray-t} instance.}
   @begin{short}
     Initializes the given ray using the origin and direction values of another
     ray.
@@ -320,11 +320,11 @@
 (cffi:defcfun ("graphene_ray_init_from_vec3" ray-init-from-vec3)
     (:pointer (:struct ray-t))
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance to initialize}
-  @argument[origin]{a @symbol{graphene:vec3-t} instance}
-  @argument[direction]{a @symbol{graphene:vec3-t}_instance}
-  @return{The initialized @symbol{graphene:ray-t} instance.}
+ "@version{2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance to initialize}
+  @argument[origin]{a @sym{graphene:vec3-t} instance}
+  @argument[direction]{a @sym{graphene:vec3-t}_instance}
+  @return{The initialized @sym{graphene:ray-t} instance.}
   @short{Initializes the given ray using the given vectors.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:vec3-t}"
@@ -340,10 +340,10 @@
 
 (defun ray-origin (ray origin)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[origin]{a @symbol{graphene:point3d-t} instance for the origin}
-  @return{The @symbol{graphene:point3d-t} instance with the origin.}
+ "@version{2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[origin]{a @sym{graphene:point3d-t} instance for the origin}
+  @return{The @sym{graphene:point3d-t} instance for the origin.}
   @short{Retrieves the origin of the given ray.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:point3d-t}"
@@ -361,10 +361,10 @@
 
 (defun ray-direction (ray direction)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[direction]{a @symbol{graphene:vec3-t} instance for the direction}
-  @return{The @symbol{graphene:vec3-t} instance with the direction.}
+ "@version{2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[direction]{a @sym{graphene:vec3-t} instance for the direction}
+  @return{The @sym{graphene:vec3-t} instance for the direction.}
   @short{Retrieves the direction of the given ray.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:vec3-t}"
@@ -382,12 +382,12 @@
 
 (defun ray-position-at (ray parameter pos)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
+ "@version{2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
   @argument[parameter]{a number coerced to a single float for the distance
     along the ray}
-  @argument[pos]{a @symbol{graphene:point3d-t} instance for the position}
-  @return{The @symbol{graphene:point3d-t} instance with the position}
+  @argument[pos]{a @sym{graphene:point3d-t} instance for the position}
+  @return{The @sym{graphene:point3d-t} instance for the position.}
   @begin{short}
     Retrieves the coordinates of a point at the distance @arg{parameter} along
     the given ray.
@@ -410,10 +410,10 @@
 (cffi:defcfun ("graphene_ray_get_distance_to_point" ray-distance-to-point)
     :float
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @return{The single float with the distance of the point.}
+ "@version{2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @return{The single float for the distance of the point.}
   @begin{short}
     Computes the distance of the closest approach between the given ray and the
     point.
@@ -434,11 +434,11 @@
 (cffi:defcfun ("graphene_ray_get_distance_to_plane" ray-distance-to-plane)
     :float
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[plane]{a @symbol{graphene:plane-t} instance}
+ "@version{#2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[plane]{a @sym{graphene:plane-t} instance}
   @begin{return}
-    The single float with the distance of the origin of the ray from the plane.
+    The single float for the distance of the origin of the ray from the plane.
   @end{return}
   @begin{short}
     Computes the distance of the origin of the given ray from the given plane.
@@ -458,11 +458,11 @@
 
 (defun ray-closest-point-to-point (ray point result)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[point]{a @symbol{graphene:point3d-t} instance}
-  @argument[result]{a @symbol{graphene:point3d-t} instance for the result}
-  @return{The @symbol{graphene:point3d-t} instance with the closest point.}
+ "@version{#2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[point]{a @sym{graphene:point3d-t} instance}
+  @argument[result]{a @sym{graphene:point3d-t} instance for the result}
+  @return{The @sym{graphene:point3d-t} instance for the closest point.}
   @begin{short}
     Computes the point on the given ray that is closest to the given point.
   @end{short}
@@ -483,9 +483,9 @@
 
 (cffi:defcfun ("graphene_ray_equal" ray-equal) :bool
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[a]{a @symbol{graphene:ray-t} instance}
-  @argument[b]{a @symbol{graphene:ray-t} instance}
+ "@version{#2025-08-10}
+  @argument[a]{a @sym{graphene:ray-t} instance}
+  @argument[b]{a @sym{graphene:ray-t} instance}
   @return{@em{True} if the given are equal.}
   @short{Checks whether the two given rays are equal.}
   @see-symbol{graphene:ray-t}"
@@ -500,14 +500,13 @@
 
 (defun ray-intersect-sphere (ray sphere)
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
-  @begin{return}
-    @arg{kind} -- a @symbol{graphene:ray-intersection-kind-t} value @br{}
-    @arg{dist} -- a single float with the distance of the point on the ray that
-      intersects the sphere
-  @end{return}
+ "@version{2025-08-10}
+  @syntax{(graphene:ray-intersect-sphere ray sphere) => kind, dist}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
+  @argument[kind]{a @sym{graphene:ray-intersection-kind-t} value}
+  @argument[dist]{a single float for the distance of the point on the ray that
+    intersects the sphere}
   @short{Intersects the given ray with the given sphere.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:sphere-t}
@@ -528,9 +527,9 @@
 
 (cffi:defcfun ("graphene_ray_intersects_sphere" ray-intersects-sphere) :bool
  #+liber-documentation
- "@version{2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[sphere]{a @symbol{graphene:sphere-t} instance}
+ "@version{2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[sphere]{a @sym{graphene:sphere-t} instance}
   @return{@em{True} if the ray intersects the sphere.}
   @short{Checks if the given ray intersects the given sphere.}
   @see-symbol{graphene:ray-t}
@@ -546,14 +545,13 @@
 
 (defun ray-intersect-box (ray box)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[box]{a @symbol{graphene:box-t} instance}
-  @begin{return}
-    @arg{kind} -- a @symbol{graphene:ray-intersection-kind-t} value @br{}
-    @arg{dist} -- a single float with the distance of the point on the ray
-      that intersects the box
-  @end{return}
+ "@version{#2025-08-09}
+  @syntax{(graphene:ray-intersect-box ray box) => kind, dist}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[box]{a @sym{graphene:box-t} instance}
+  @argument[kind}{a @sym{graphene:ray-intersection-kind-t} value}
+  @argument[dist]{a single float for the distance of the point on the ray that
+    intersects the box}
   @short{Intersects the given ray with the given box.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:box-t}
@@ -574,9 +572,9 @@
 
 (cffi:defcfun ("graphene_ray_intersects_box" ray-intersects-box) :bool
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[box]{a @symbol{graphene:box-t} instance}
+ "@version{#2025-08-10}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[box]{a @sym{graphene:box-t} instance}
   @return{@em{True} if the ray intersects the box.}
   @short{Checks if the given ray intersects the given box.}
   @see-symbol{graphene:ray-t}
@@ -592,14 +590,13 @@
 
 (defun ray-intersect-triangle (ray triangle)
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[box]{a @symbol{graphene:triangle-t} instance}
-  @begin{return}
-    @arg{kind} -- a @symbol{graphene:ray-intersection-kind-t} value @br{}
-    @arg{dist} -- a single float with the distance of the point on the ray
-      that intersects the triangle
-  @end{return}
+ "@version{#2025-08-09}
+  @syntax{(graphene:ray-intersect-triangle ray triangle) => kind, dist}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[box]{a @sym{graphene:triangle-t} instance}
+  @argument[kind]{a @sym{graphene:ray-intersection-kind-t} value}
+  @argument[dist]{a single float for the distance of the point on the ray that
+    intersects the triangle}
   @short{Intersects the given ray with the given triangle.}
   @see-symbol{graphene:ray-t}
   @see-symbol{graphene:triangle-t}
@@ -620,9 +617,9 @@
 
 (cffi:defcfun ("graphene_ray_intersects_triangle" ray-intersects-triangle) :bool
  #+liber-documentation
- "@version{#2025-4-7}
-  @argument[ray]{a @symbol{graphene:ray-t} instance}
-  @argument[box]{a @symbol{graphene:triangle-t} instance}
+ "@version{#2025-08-09}
+  @argument[ray]{a @sym{graphene:ray-t} instance}
+  @argument[box]{a @sym{graphene:triangle-t} instance}
   @return{@em{True} if the ray intersects the triangle.}
   @short{Checks if the given ray intersects the given triangle.}
   @see-symbol{graphene:ray-t}
