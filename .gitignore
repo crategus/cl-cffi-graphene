@@ -1,4 +1,6 @@
-*.tmp
-*.gresource
 TODO
-
+doc/pages/*
+doc/single-page/*
+index.*
+lambda.icon
+generate-book.lisp
