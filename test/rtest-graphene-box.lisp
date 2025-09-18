@@ -438,6 +438,7 @@
 
 ;;;     graphene_box_empty
 
+#+sbcl
 (test graphene-box-empty
   (graphene:with-point3ds (min max)
     (is (= sb-ext:single-float-positive-infinity
@@ -455,6 +456,7 @@
 
 ;;;     graphene_box_infinite
 
+#+sbcl
 (test graphene-box-infinite
   (graphene:with-point3ds (min max)
     (is (= sb-ext:single-float-negative-infinity
@@ -470,4 +472,4 @@
     (is (= sb-ext:single-float-positive-infinity
            (graphene:point3d-z (graphene:box-max (graphene:box-infinite) max))))))
 
-;;; 2025-4-5
+;;; 2025-09-17

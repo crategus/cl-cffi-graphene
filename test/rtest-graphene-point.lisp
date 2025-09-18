@@ -10,7 +10,8 @@
 (test graphene-point-t-structure
   (is (= 8 (cffi:foreign-type-size '(:struct graphene:point-t))))
   (is (equal '(graphene::x graphene::y)
-             (cffi:foreign-slot-names '(:struct graphene:point-t))))
+             (sort (cffi:foreign-slot-names '(:struct graphene:point-t))
+                   #'string<)))
   (cffi:with-foreign-object (point '(:struct graphene:point-t))
     (is (= 0 (setf (graphene:point-x point) 0)))
     (is (= 0 (graphene:point-x point)))
@@ -229,4 +230,4 @@
     (is (= 0.0 (graphene:point-x result)))
     (is (= 0.1 (graphene:point-y result)))))
 
-;;; 2025-4-2
+;;; 2025-09-17

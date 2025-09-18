@@ -10,7 +10,8 @@
 (test graphene-rect-structure
   (is (= 16 (cffi:foreign-type-size '(:struct graphene:rect-t))))
   (is (equal '(graphene::origin graphene::size)
-             (cffi:foreign-slot-names '(:struct graphene:rect-t))))
+             (sort (cffi:foreign-slot-names '(:struct graphene:rect-t))
+                   #'string<)))
   (cffi:with-foreign-object (rect '(:struct graphene:rect-t))
     (is (cffi:pointerp (graphene:rect-init rect 1 2 3 4)))
     (is (cffi:pointerp (graphene:rect-origin rect)))
@@ -416,4 +417,4 @@
       (is (=  6.0 (graphene:rect-width result)))
       (is (= 12.0 (graphene:rect-height result)))))
 
-;;; 2025-4-3
+;;; 2025-09-17
