@@ -184,7 +184,7 @@
 (setf (liber:alias-for-symbol 'ray-intersection-kind-t)
       "CEnum"
       (liber:symbol-documentation 'ray-intersection-kind-t)
- "@version{#2025-4-7}
+ "@version{#2025-04-07}
   @begin{declaration}
 (cffi:defcenum ray-intersection-kind-t
   :none
