@@ -1,7 +1,7 @@
 ;;; ----------------------------------------------------------------------------
 ;;; cl-cffi-graphene.asd
 ;;;
-;;; Copyright (C) 2022 - 2025 Dieter Kaiser
+;;; Copyright (C) 2022 - 2026 Dieter Kaiser
 ;;;
 ;;; Permission is hereby granted, free of charge, to any person obtaining a
 ;;; copy of this software and associated documentation files (the "Software"),
@@ -24,46 +24,39 @@
 
 (defsystem :cl-cffi-graphene
   :name "cl-cffi-graphene"
-  :version "0.4.0"
+  :version "0.9.0"
   :author  "Dieter Kaiser"
   :license "MIT"
-  :depends-on (:cffi :iterate)
-  :in-order-to ((asdf:test-op (test-op "cl-cffi-graphene/test")))
   :components
   ((:module src
     :serial t
-    :components
-    ((:file "graphene.package")
-     (:file "graphene.init")
-     (:file "graphene.point")
-     (:file "graphene.size")
-     (:file "graphene.point3d")
-     (:file "graphene.vector")
-     (:file "graphene.rectangle")
-     (:file "graphene.matrix")
-     (:file "graphene.quad")
-     (:file "graphene.box")
-     (:file "graphene.plane")
-     (:file "graphene.triangle")
-     (:file "graphene.sphere")
-     (:file "graphene.frustum")
-     (:file "graphene.quaternion")
-     (:file "graphene.euler")
-     (:file "graphene.ray")
-     ))))
+    :components ((:file "graphene.package")
+                 (:file "graphene.init")
+                 (:file "graphene.point")
+                 (:file "graphene.size")
+                 (:file "graphene.point3d")
+                 (:file "graphene.vector")
+                 (:file "graphene.rectangle")
+                 (:file "graphene.matrix")
+                 (:file "graphene.quad")
+                 (:file "graphene.box")
+                 (:file "graphene.plane")
+                 (:file "graphene.triangle")
+                 (:file "graphene.sphere")
+                 (:file "graphene.frustum")
+                 (:file "graphene.quaternion")
+                 (:file "graphene.euler")
+                 (:file "graphene.ray"))))
+  :in-order-to ((asdf:test-op (test-op "cl-cffi-graphene/test")))
+  :depends-on (:cffi :iterate))
 
-;; Definine a test operation for the library
+;; Define a test operation for the library
 
 (defsystem :cl-cffi-graphene/test
   :name "cl-cffi-graphene/test"
-  :version "0.4.0"
+  :version "0.9.0"
   :author  "Dieter Kaiser"
   :license "MIT"
-  :depends-on (:cl-cffi-graphene :fiveam)
-  :perform (test-op (o c)
-               (uiop:symbol-call :fiveam :run!
-                                 (uiop:find-symbol* :graphene-suite
-                                                    :graphene-test)))
   :pathname "test/"
   :serial t
   :components ((:file "rtest-graphene")
@@ -82,6 +75,11 @@
                (:file "rtest-graphene-sphere")
                (:file "rtest-graphene-triangle")
                (:file "rtest-graphene-vector")
-               (:file "rtest-graphene-utils")))
+               (:file "rtest-graphene-utils"))
+  :perform (test-op (o c)
+               (uiop:symbol-call :fiveam :run!
+                                 (uiop:find-symbol* :graphene-suite
+                                                    :graphene-test)))
+  :depends-on (:cl-cffi-graphene :cl-cffi-glib/test :fiveam))
 
 ;;; --- End of file cl-cffi-graphene.asd ---------------------------------------
